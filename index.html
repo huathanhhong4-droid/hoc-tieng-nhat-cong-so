@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EFE8FF">
+<title>Học tiếng Nhật công sở · 12 tuần</title>
+<style>
+:root{--bg:#FAF6FD;--card:#fff;--ink:#3A3856;--mute:#8884A6;--line:#EEE8F5;--verb:#F28B96;--doc:#7BA7F0;--time:#F5B97A;--kana:#A99BF0;--office:#6FCDB9;--phrase:#F2A0CE;--ok:#52BE8F;--lav:#E9E2FF;--pink:#FFE3EE;--mint:#DDF4EA;--sky:#E1EDFF;--peach:#FFEBD6;--shadow:0 8px 26px rgba(150,130,200,.15)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#FBF7FF 0%,#FFF7F4 100%) fixed;color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic UI","Noto Sans JP","Meiryo",sans-serif;-webkit-tap-highlight-color:transparent;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+select,input{font:inherit;color:inherit}
+#shell{display:block}
+#side,#rail{display:none}
+#app{max-width:480px;margin:0 auto;padding:0 0 100px;min-height:100vh}
+.jp{font-family:inherit}
+.hero{padding:20px 18px 24px;background:linear-gradient(135deg,#E8DFFF 0%,#FFE1EE 55%,#DDF4EA 100%);border-radius:0 0 34px 34px;position:relative;overflow:hidden}
+.hero:before{content:"桜";position:absolute;right:-10px;top:-34px;font-size:170px;opacity:.16;font-weight:800;pointer-events:none;color:#fff}
+.hero h1{margin:0;font-size:22px;letter-spacing:.2px}
+.hero .sub{color:#6f6a93;font-size:13px;margin-top:2px}
+.heroRow{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;line-height:1}
+.ring b small{font-size:10px;font-weight:600;color:var(--mute);margin-top:2px}
+.bar{height:10px;background:rgba(255,255,255,.7);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#B9A8F7,#F7A9C8);border-radius:99px;transition:width .5s}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav button{flex:1;padding:10px;border-radius:14px;background:rgba(255,255,255,.8);font-weight:700;font-size:14px}
+.nav button:disabled{opacity:.4}
+.pad{padding:16px 16px 0}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.banner{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--shadow);border-left:6px solid var(--time)}
+.banner .e{font-size:26px}
+.banner b{display:block;font-size:14px}
+.banner span{font-size:12.5px;color:var(--mute)}
+.banner button{margin-left:auto;background:var(--lav);color:#4a3fa0;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.banner.warn{border-color:var(--verb);background:#FFF3F4}
+.banner.blue{border-color:var(--doc)}
+.banner.green{border-color:var(--ok)}
+.block{background:#fff;border-radius:22px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;position:relative}
+.bh{display:flex;align-items:center;gap:10px;padding:14px 14px 10px}
+.bico{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.bh h3{margin:0;font-size:16px}
+.bh small{color:var(--mute);font-size:12px}
+.bh .cnt{margin-left:auto;font-size:12px;font-weight:700;background:#F3EEFA;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.block.done .cnt{background:var(--mint);color:#2a8a62}
+.block.done .bico{background:var(--mint)!important}
+.link{height:14px;width:3px;background:repeating-linear-gradient(#DCD3EE 0 4px,transparent 4px 8px);margin:-8px auto 6px 36px;border-radius:2px}
+.steps{padding:0 12px 12px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 6px;border-radius:12px;cursor:pointer}
+.step+.step{border-top:1px dashed var(--line)}
+.step:hover{background:#FBF8FE}
+.ck{width:24px;height:24px;border-radius:8px;border:2.5px solid #D6CCEA;flex:none;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;transition:.15s}
+.step.on .ck{background:var(--ok);border-color:var(--ok)}
+.step.on .tx{color:var(--mute);text-decoration:line-through;text-decoration-color:#d3c9e6}
+.tx{font-size:14.5px;flex:1}
+.mini{background:#F3EEFA;border-radius:10px;padding:5px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.mini.p{background:#CFC4F8;color:#352c7a}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 12px 12px}
+.tile{border-radius:16px;padding:10px 4px 8px;text-align:center;background:#FAF7FE;border-top:4px solid var(--c);position:relative;cursor:pointer}
+.tile .em{font-size:24px;line-height:1.1}
+.tile .j{font-size:21px;font-weight:700;margin-top:2px;word-break:keep-all}
+.tile .j.s{font-size:15px}
+.tile .r{font-size:11.5px;color:var(--mute)}
+.tile .v{font-size:11px;color:#6a6590;margin-top:1px;min-height:14px}
+.tile button{position:absolute;right:2px;top:2px;font-size:14px;padding:3px}
+.rows{padding:0 12px 12px}
+.row{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:14px;background:#FAF7FE;margin-bottom:6px;border-left:5px solid var(--c);cursor:pointer}
+.row .em{font-size:24px}
+.row .j{font-size:15.5px;font-weight:700;line-height:1.35}
+.row .v{font-size:12px;color:var(--mute)}
+.row button{margin-left:auto;font-size:18px;padding:4px 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#CFC4F8;color:#2f2770;border-radius:16px;padding:13px 18px;font-weight:800;font-size:15px;transition:.15s}
+.btn:hover{filter:brightness(1.03);transform:translateY(-1px)}
+.btn.full{width:100%}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #E3DAF3}
+.btn.red{background:#FFC9D0;color:#8a2a38}
+.btn.grn{background:#BDEBD3;color:#1f6a48}
+.btn.sky{background:#CFE2FF;color:#244b8f}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:12px}
+.btn:disabled{opacity:.45;transform:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.tabbar>div{display:flex;width:100%;max-width:520px}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;color:var(--mute);padding:5px 0;border-radius:14px;font-weight:700;position:relative}
+.tabbar button .i{font-size:20px;line-height:1.2}
+.tabbar button.on{color:#4a3fa0;background:var(--lav)}
+.dot{position:absolute;top:2px;right:16%;background:#F28B96;color:#fff;border-radius:99px;font-size:10px;min-width:17px;height:17px;padding:0 4px;display:flex;align-items:center;justify-content:center}
+h2.t{margin:4px 2px 10px;font-size:19px}
+.sub2{color:var(--mute);font-size:13px;margin:-6px 2px 12px}
+.week{background:#fff;border-radius:22px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.wh{display:flex;align-items:center;gap:12px;padding:14px;width:100%;text-align:left}
+.wn{width:46px;height:46px;border-radius:15px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.05;flex:none}
+.wn small{font-size:9.5px;font-weight:600;opacity:.95}
+.wn span{font-size:19px}
+.wh b{font-size:15px;display:block}
+.wh em{font-style:normal;font-size:12px;color:var(--mute)}
+.wh .pg{margin-left:auto;font-size:12px;font-weight:800;color:var(--mute);white-space:nowrap}
+.wbody{padding:0 14px 14px}
+.io{display:grid;gap:6px;margin-bottom:10px}
+.io div{background:#FAF7FE;border-radius:12px;padding:8px 10px;font-size:13px}
+.io b{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
+.can{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:5px 0;cursor:pointer}
+.dayrow{display:flex;gap:10px;align-items:center;padding:9px 6px;border-radius:12px;width:100%;text-align:left;border-top:1px dashed var(--line)}
+.dayrow:hover{background:#FBF8FE}
+.dn{width:34px;height:34px;border-radius:11px;background:#F3EEFA;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.dayrow.done .dn{background:var(--ok);color:#fff}
+.dayrow.cur .dn{background:#CFC4F8;color:#2f2770}
+.dayrow .dt{font-size:13.5px;flex:1}
+.dayrow .dt small{display:block;color:var(--mute);font-size:11.5px}
+.badge{font-size:10.5px;font-weight:800;background:#FFEBD0;color:#a2640f;border-radius:8px;padding:2px 7px;white-space:nowrap}
+.badge.big{background:#FFD9DF;color:#b3394a}
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deck{border-radius:20px;background:#fff;box-shadow:var(--shadow);padding:14px;text-align:left;border-top:6px solid var(--c);position:relative;transition:.15s}
+.deck:hover{transform:translateY(-2px)}
+.deck .e{font-size:30px}
+.deck b{display:block;font-size:14.5px;margin-top:4px}
+.deck small{color:var(--mute);font-size:12px}
+.deck .due{position:absolute;right:10px;top:10px;background:#F28B96;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:2px 8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:12px 6px;text-align:center}
+.stat b{font-size:24px;display:block;line-height:1.1}
+.stat span{font-size:11.5px;color:var(--mute)}
+.g84{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.g84 button{aspect-ratio:1;border-radius:11px;background:#F1ECF8;font-size:12px;font-weight:800;color:#8c86a8;position:relative}
+.g84 button.done{background:var(--ok);color:#fff}
+.g84 button.cur{outline:3px solid #B9A8F7;outline-offset:1px}
+.g84 button.t:after{content:"★";position:absolute;right:2px;top:-1px;font-size:10px;color:#F5A25A}
+.tr{display:flex;align-items:center;gap:10px;padding:11px 4px;border-top:1px dashed var(--line)}
+.tr:first-child{border-top:0}
+.tr .n{flex:1;font-size:14px}
+.tr .n small{display:block;color:var(--mute);font-size:12px}
+.sc{font-weight:800;font-size:14px;padding:3px 9px;border-radius:9px;background:#F1ECF8}
+.sc.ok{background:var(--mint);color:#2a8a62}
+.sc.no{background:#FFE1E4;color:#c0434f}
+input[type=time],input[type=text],select{padding:8px 10px;border-radius:12px;border:2px solid #E3DAF3;background:#fff;max-width:100%}
+input[type=range]{accent-color:#B9A8F7;width:150px}
+.set{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.note{font-size:12.5px;color:var(--mute)}
+#ov{position:fixed;inset:0;background:var(--bg);z-index:50;overflow:auto;display:none}
+#ov.show{display:block}
+.ovin{max-width:480px;margin:0 auto;padding:14px 16px 40px;min-height:100%;display:flex;flex-direction:column}
+.ovtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.x{width:40px;height:40px;border-radius:13px;background:#fff;box-shadow:var(--shadow);font-size:18px;font-weight:800;flex:none}
+.pb{flex:1;height:10px;background:#EEE6F8;border-radius:99px;overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B9A8F7,#F7A9C8);border-radius:99px;transition:width .3s}
+.pn{font-size:12.5px;font-weight:800;color:var(--mute)}
+.fcwrap{perspective:1100px;height:370px;margin:6px 0 14px;cursor:pointer}
+.fcin{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.fcin.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:30px;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;border-top:9px solid var(--c);gap:6px}
+.face.back{transform:rotateY(180deg)}
+.face .big{font-size:96px;line-height:1.1}
+.face .bj{font-size:76px;font-weight:700;line-height:1.15}
+.face .bj.m{font-size:46px}
+.face .bj.l{font-size:30px;line-height:1.4}
+.face .kj{font-size:22px;color:var(--mute)}
+.face .ro{font-size:20px;color:color-mix(in srgb,var(--c) 55%,#2b2540);font-weight:800}
+.face .vi{font-size:18px;font-weight:700}
+.face .ex{font-size:14px;color:var(--mute);max-width:320px}
+.face .hint{font-size:13px;color:var(--mute);margin-top:4px}
+.face .vi0{font-size:17px;color:#625d86;font-weight:700}
+.sound{background:#F1ECF8;border-radius:99px;padding:8px 16px;font-weight:800;font-size:14px;margin-top:6px}
+.sound:hover{background:var(--lav)}
+.rate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rate button{padding:15px;border-radius:18px;font-weight:800;font-size:16px}
+.rate .no{background:#FFE1E4;color:#b13a48}
+.rate .yes{background:var(--mint);color:#23805a}
+.rate button:disabled{opacity:.35}
+.qbig{font-size:60px;font-weight:700;text-align:center;line-height:1.2;margin:8px 0}
+.qbig.m{font-size:36px}
+.qbig.l{font-size:23px;line-height:1.5}
+.qbig.e{font-size:84px}
+.qp{text-align:center;color:var(--mute);font-weight:700;font-size:14px;margin:10px 0 4px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:14px;font-size:16px;font-weight:700;text-align:left;border:3px solid transparent}
+.opt:hover:not(:disabled){border-color:#D9CFF3}
+.opt.j{font-size:22px;text-align:center}
+.opt.ok{border-color:var(--ok);background:#EAF8F1}
+.opt.no{border-color:var(--verb);background:#FFEFF0}
+.opt:disabled{opacity:1}
+.fb{margin-top:12px;border-radius:16px;padding:12px;font-size:14px;background:#fff;box-shadow:var(--shadow)}
+.fb b.g{color:#2a8a62}
+.fb b.r{color:#c0434f}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mt button{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px 6px;font-size:18px;font-weight:700;border:3px solid transparent;min-height:58px}
+.mt button.sel{border-color:#B9A8F7}
+.mt button.ok{border-color:var(--ok);background:#EAF8F1}
+.mt button.bad{animation:sh .35s;border-color:var(--verb)}
+@keyframes sh{20%{transform:translateX(-6px)}60%{transform:translateX(6px)}}
+.res{text-align:center;padding:20px 8px}
+.res .big{font-size:84px}
+.res h2{margin:6px 0}
+.ctx{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;margin:10px 0;font-weight:700;text-align:center;line-height:1.5;font-size:16px}
+.opt.j.L{font-size:16px;line-height:1.45}
+.ordbox{min-height:58px;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center;border:3px solid transparent}
+.ordbox.okb{border-color:var(--ok);background:#EAF8F1}
+.ordbox.nob{border-color:var(--verb);background:#FFEFF0}
+.ordbox .tk:disabled{opacity:1}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.tk{background:#EFE9FB;border-radius:12px;padding:9px 13px;font-size:18px;font-weight:700}
+.tk:disabled{opacity:.3}
+.outbox{margin:10px 14px 14px;background:#FFF7DD;border-radius:16px;padding:10px 14px;font-size:13.5px;text-align:left}
+.outbox ul{margin:6px 0 0 18px;padding:0}
+.outbox li{margin:3px 0}
+.dly{padding:0 12px 12px}
+.dlyh{font-weight:800;font-size:13px;color:var(--mute);margin:6px 2px 8px}
+.dlyh small{font-weight:600}
+.dly .row .r{font-size:12px;color:var(--mute)}
+.tin{width:100%;box-sizing:border-box;font-size:20px;padding:12px;border-radius:14px;border:3px solid #D9CFF3;margin:10px 0;background:#fff}
+.sent{font-size:22px;text-align:center;font-weight:700;line-height:1.6;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#4a4670;color:#fff;padding:10px 16px;border-radius:14px;font-size:13.5px;font-weight:700;z-index:99;max-width:88vw;text-align:center;animation:fa 3.2s forwards}
+@keyframes fa{0%{opacity:0;transform:translate(-50%,10px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.conf{position:fixed;top:-30px;font-size:24px;z-index:98;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.8}}
+.empty{text-align:center;color:var(--mute);padding:26px 10px}
+.cat{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--c);border-radius:8px;padding:2px 8px}
+.danger{color:#c0434f}
+/* hội thoại + shadowing */
+.dcard{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.dcard .e{font-size:34px;width:56px;height:56px;border-radius:18px;background:var(--lav);display:flex;align-items:center;justify-content:center;flex:none}
+.dcard.lock{opacity:.55}
+.dcard b{font-size:15px;display:block}
+.dcard small{color:var(--mute);font-size:12.5px;display:block}
+.dcard .btn{margin-left:auto}
+.dctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.seg{display:inline-flex;background:#F1ECF8;border-radius:12px;padding:3px}
+.seg button{padding:6px 11px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mute)}
+.seg button.on{background:#fff;color:#4a3fa0;box-shadow:0 2px 6px rgba(120,100,180,.15)}
+.dmodes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.dlst{margin:10px 0 6px;padding:10px 14px;border-radius:14px;background:var(--lav);font-weight:800;font-size:14.5px;text-align:center;color:#3d3392;min-height:42px}
+.dlst.speak{background:var(--pink);color:#a0345d}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.bub{max-width:92%;padding:10px 12px;border-radius:18px;position:relative;transition:.2s;border:3px solid transparent}
+.bub.T{align-self:flex-start;background:var(--sky);border-bottom-left-radius:6px}
+.bub.R{align-self:flex-end;background:var(--pink);border-bottom-right-radius:6px}
+.bub.cur{border-color:#B9A8F7;transform:scale(1.015);box-shadow:0 6px 18px rgba(150,130,220,.3)}
+.bub .who{font-size:11px;font-weight:800;color:var(--mute);margin-bottom:2px}
+.bub .bj{font-size:19px;font-weight:700;line-height:1.5}
+.bub .bv{font-size:13px;color:#625d86;margin-top:2px}
+.bub .bbtn{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.bub .bbtn button{background:rgba(255,255,255,.85);border-radius:10px;padding:4px 9px;font-size:13px;font-weight:700}
+.bub .bbtn button.rec{background:#FFD9DF;color:#b3394a}
+.bub .br{font-size:14px;font-weight:600;color:#4a3fa0;line-height:1.4;margin-top:1px;overflow-wrap:anywhere}
+.hidevi .bv{display:none}
+.hidero .br{display:none}
+.bsc{display:none;margin-top:6px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.85);font-size:17px;font-weight:700;line-height:1.6}
+.bsc.show{display:block}
+.bsc .g{color:#1f8f4e}.bsc .r{color:#d1344a;text-decoration:underline wavy}
+.bsc .pc{display:block;font-size:13px;color:#4a3fa0;margin-top:2px}
+.row .trybtn{font-size:13px;font-weight:700;background:#fff;border:2px solid #E3D9F7;border-radius:12px;padding:4px 9px;white-space:nowrap}
+.row .trybtn.rec{background:#FFD9DF;color:#b3394a;border-color:#f3a3b0}
+.row .bsc{font-size:16px}
+.row .rb{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.row .rb button{margin:0;font-size:13px;font-weight:700;padding:5px 8px;border-radius:12px;background:#fff;border:2px solid #E3D9F7;white-space:nowrap}
+.row .rb button.on{background:#E9E0FB;border-color:#B9A8F7;color:#4a3fa0}
+.row .rb .trybtn{border-color:#f3c2cf}
+.row>div{flex:1;min-width:0}
+.prnote{margin:8px 0;padding:8px 12px;border-radius:12px;background:#FFF6D6;color:#6b5600;font-size:13px;line-height:1.45}
+.rc{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.rc h4{margin:0 0 8px;font-size:14px}
+.rl{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0}
+.rl .d{width:10px;height:10px;border-radius:50%;background:#E4DCF2;flex:none}
+.rl.on .d{background:var(--ok)}
+.sn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border-radius:14px;font-weight:700;color:var(--mute);margin-bottom:4px;position:relative}
+.sn .i{font-size:20px}
+.sn:hover{background:#F6F1FC}
+.sn.on{background:var(--lav);color:#3d3392}
+.sn .dot{position:static;margin-left:auto}
+.logo{display:flex;align-items:center;gap:10px;padding:6px 8px 16px}
+.logo .lg{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,#CFC4F8,#FFC9DB);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
+.logo b{font-size:15px;line-height:1.2;display:block}
+.logo small{color:var(--mute);font-size:11.5px}
+@media (min-width:700px){
+  #app{max-width:680px}
+  .tiles{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+  .decks{grid-template-columns:repeat(3,1fr)}
+  .ovin{max-width:560px}
+}
+@media (min-width:1000px){
+  #shell{display:grid;grid-template-columns:232px minmax(0,1fr) 300px;gap:24px;max-width:1420px;margin:0 auto;padding:22px 22px 30px}
+  #side,#rail{display:block;position:sticky;top:22px;align-self:start;max-height:calc(100vh - 44px);overflow:auto}
+  #side{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:16px 12px}
+  #app{max-width:none;padding-bottom:20px;min-height:0}
+  .tabbar{display:none}
+  .hero{border-radius:28px;padding:26px 28px 28px}
+  .hero h1{font-size:28px}
+  .pad{padding:18px 0 0}
+  .week{break-inside:avoid}
+  .decks{grid-template-columns:repeat(4,1fr)}
+  .fcwrap{height:430px}
+  .face .big{font-size:120px}
+  .ovin{max-width:640px;margin:28px auto;border-radius:30px;background:var(--bg);box-shadow:0 20px 60px rgba(120,100,180,.25);min-height:0}
+  .ovin.wide{max-width:880px}
+  #ov{background:rgba(226,216,248,.85);backdrop-filter:blur(8px)}
+  .toast{bottom:40px}
+  .dmodes{grid-template-columns:repeat(4,1fr)}
+  .tiles{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+}
+</style>
+</head>
+<body>
+<div id="shell"><aside id="side"></aside><main id="app"></main><aside id="rail"></aside></div>
+<div id="ov"></div>
+<nav class="tabbar"><div id="tabs"></div></nav>
+<script src="audio-data.js"></script>
+<script>
+/* =====================================================================
+   DỮ LIỆU — dễ sửa: thẻ (DECK_SRC), lộ trình 84 ngày (D(...)), tuần (WEEKS), câu điền (FILLS)
+   ===================================================================== */
+var CATS = {
+  kana:   {c:'#A99BF0', n:'Chữ cái'},
+  office: {c:'#6FCDB9', n:'Từ công sở'},
+  doc:    {c:'#7BA7F0', n:'Giấy tờ'},
+  verb:   {c:'#F28B96', n:'Động từ'},
+  time:   {c:'#F5B97A', n:'Thời hạn'},
+  phrase: {c:'#F2A0CE', n:'Câu giao tiếp'}
+};
+
+// --- Hiragana: chữ|romaji|từ ví dụ|emoji|nghĩa ---
+var HIRA = [
+"あ|a|あめ|🌧️|mưa","い|i|いぬ|🐶|con chó","う|u|うみ|🌊|biển","え|e|えき|🚉|nhà ga","お|o|おかね|💴|tiền",
+"か|ka|かさ|☂️|cái ô","き|ki|き|🌳|cái cây","く|ku|くるま|🚗|xe hơi","け|ke|けしゴム|🧽|cục tẩy","こ|ko|こども|🧒|trẻ em",
+"さ|sa|さかな|🐟|con cá","し|shi|しお|🧂|muối","す|su|すし|🍣|sushi","せ|se|せんせい|👩‍🏫|giáo viên","そ|so|そら|☁️|bầu trời",
+"た|ta|たまご|🥚|quả trứng","ち|chi|ちず|🗺️|bản đồ","つ|tsu|つき|🌙|mặt trăng","て|te|て|✋|bàn tay","と|to|とけい|⏰|đồng hồ",
+"な|na|なつ|☀️|mùa hè","に|ni|にく|🥩|thịt","ぬ|nu|ぬの|🧵|vải","ね|ne|ねこ|🐱|con mèo","の|no|のみもの|🥤|đồ uống",
+"は|ha|はな|🌸|hoa","ひ|hi|ひこうき|✈️|máy bay","ふ|fu|ふゆ|❄️|mùa đông","へ|he|へや|🚪|căn phòng","ほ|ho|ほし|⭐|ngôi sao",
+"ま|ma|まど|🪟|cửa sổ","み|mi|みず|💧|nước","む|mu|むし|🐛|côn trùng","め|me|め|👁️|con mắt","も|mo|もも|🍑|quả đào",
+"や|ya|やま|⛰️|ngọn núi","ゆ|yu|ゆき|⛄|tuyết","よ|yo|よる|🌃|ban đêm",
+"ら|ra|らーめん|🍜|mì ramen","り|ri|りんご|🍎|quả táo","る|ru|るす|🏚️|vắng nhà","れ|re|れいぞうこ|🧊|tủ lạnh","ろ|ro|ろうそく|🕯️|cây nến",
+"わ|wa|わに|🐊|cá sấu","を|wo|ほんを|📖|trợ từ を (đọc là 'o')","ん|n|ほん|📖|quyển sách (ん nằm cuối từ)",
+// 46-70 âm đục / bán đục
+"が|ga|がっこう|🏫|trường học","ぎ|gi|ぎんこう|🏦|ngân hàng","ぐ|gu|ぐるぐる|🌀|quay vòng vòng","げ|ge|げんき|💪|khỏe mạnh","ご|go|ごはん|🍚|cơm",
+"ざ|za|ざっし|📰|tạp chí","じ|ji|じしょ|📖|từ điển","ず|zu|ずぼん|👖|quần dài","ぜ|ze|ぜんぶ|💯|tất cả","ぞ|zo|ぞう|🐘|con voi",
+"だ|da|だいどころ|🍳|nhà bếp","ぢ|ji|—|✨|ít gặp, đọc như じ","づ|zu|—|✨|ít gặp, đọc như ず","で|de|でんわ|📞|điện thoại","ど|do|どあ|🚪|cửa",
+"ば|ba|ばす|🚌|xe buýt","び|bi|びょういん|🏥|bệnh viện","ぶ|bu|ぶた|🐷|con heo","べ|be|べんきょう|📚|học bài","ぼ|bo|ぼうし|🧢|cái mũ",
+"ぱ|pa|ぱん|🍞|bánh mì","ぴ|pi|ぴあの|🎹|đàn piano","ぷ|pu|ぷりん|🍮|bánh pudding","ぺ|pe|ぺん|🖊️|cây bút","ぽ|po|ぽすと|📮|hòm thư",
+// 71-91 âm ghép (chữ to + ゃ ゅ ょ nhỏ)
+"きゃ|kya|きゃく|🧑‍💼|khách","きゅ|kyu|きゅうり|🥒|dưa leo","きょ|kyo|きょう|📆|hôm nay",
+"しゃ|sha|しゃしん|📸|bức ảnh","しゅ|shu|しゅみ|🎨|sở thích","しょ|sho|しょるい|🗂️|giấy tờ, hồ sơ",
+"ちゃ|cha|おちゃ|🍵|trà","ちゅ|chu|ちゅうしゃ|🅿️|đỗ xe","ちょ|cho|ちょうちょ|🦋|con bướm",
+"にゃ|nya|—|✨|ít gặp, chỉ cần nhận ra","にゅ|nyu|ぎゅうにゅう|🥛|sữa bò","にょ|nyo|—|✨|ít gặp, chỉ cần nhận ra",
+"ひゃ|hya|ひゃく|💯|một trăm","ひゅ|hyu|—|✨|ít gặp, chỉ cần nhận ra","ひょ|hyo|ひょう|🐆|con báo",
+"みゃ|mya|みゃく|🫀|mạch","みゅ|myu|—|✨|ít gặp, chỉ cần nhận ra","みょ|myo|みょうじ|📛|họ (tên họ)",
+"りゃ|rya|—|✨|ít gặp, chỉ cần nhận ra","りゅ|ryu|りゅう|🐉|con rồng","りょ|ryo|りょうり|🍳|nấu ăn, món ăn",
+// 92
+"っ|(ngắt)|がっこう|🏫|っ nhỏ: ngắt một nhịp ngắn trước chữ sau"
+];
+
+// --- Katakana ---
+var KATA = [
+"ア|a|アイス|🍦|kem","イ|i|インターネット|🌐|internet","ウ|u|ウエイター|🧑‍🍳|người phục vụ","エ|e|エアコン|❄️|máy lạnh","オ|o|オレンジ|🍊|quả cam",
+"カ|ka|カメラ|📷|máy ảnh","キ|ki|キウイ|🥝|quả kiwi","ク|ku|クラス|🏫|lớp học","ケ|ke|ケーキ|🍰|bánh kem","コ|ko|コーヒー|☕|cà phê",
+"サ|sa|サラダ|🥗|salad","シ|shi|シャツ|👕|áo sơ mi","ス|su|スープ|🍲|súp","セ|se|セーター|🧥|áo len","ソ|so|ソファ|🛋️|ghế sofa",
+"タ|ta|タクシー|🚕|taxi","チ|chi|チーズ|🧀|phô mai","ツ|tsu|ツアー|🧳|tour du lịch","テ|te|テレビ|📺|tivi","ト|to|トイレ|🚻|nhà vệ sinh",
+"ナ|na|ナイフ|🔪|con dao","ニ|ni|ニュース|📰|tin tức","ヌ|nu|ヌードル|🍜|mì sợi","ネ|ne|ネクタイ|👔|cà vạt","ノ|no|ノート|📓|quyển vở",
+"ハ|ha|ハンバーガー|🍔|hamburger","ヒ|hi|ヒーター|🔥|máy sưởi","フ|fu|フォーク|🍴|cái nĩa","ヘ|he|ヘリコプター|🚁|trực thăng","ホ|ho|ホテル|🏨|khách sạn",
+"マ|ma|マスク|😷|khẩu trang","ミ|mi|ミルク|🥛|sữa","ム|mu|ムービー|🎬|phim","メ|me|メール|✉️|email","モ|mo|モニター|📟|màn hình",
+"ヤ|ya|タイヤ|🛞|bánh xe (ヤ nằm cuối từ)","ユ|yu|ユニフォーム|🥋|đồng phục","ヨ|yo|ヨーグルト|🍨|sữa chua",
+"ラ|ra|ラジオ|📻|radio","リ|ri|リボン|🎀|cái nơ","ル|ru|ルール|📏|quy tắc","レ|re|レモン|🍋|quả chanh","ロ|ro|ロボット|🤖|rô-bốt",
+"ワ|wa|ワイン|🍷|rượu vang","ヲ|wo|—|✨|rất ít dùng, chỉ cần nhận ra","ン|n|パン|🍞|bánh mì (ン nằm cuối từ)",
+// 46-70
+"ガ|ga|ガソリン|⛽|xăng","ギ|gi|ギター|🎸|đàn guitar","グ|gu|グラス|🥃|cái ly","ゲ|ge|ゲーム|🎮|trò chơi","ゴ|go|ゴルフ|⛳|golf",
+"ザ|za|ザック|🎒|ba lô","ジ|ji|ジュース|🧃|nước ép","ズ|zu|ズボン|👖|quần dài","ゼ|ze|ゼリー|🍧|thạch","ゾ|zo|ゾーン|🚧|khu vực",
+"ダ|da|ダンス|💃|nhảy múa","ヂ|ji|—|✨|ít gặp, đọc như ジ","ヅ|zu|—|✨|ít gặp, đọc như ズ","デ|de|デパート|🏬|trung tâm thương mại","ド|do|ドア|🚪|cửa",
+"バ|ba|バナナ|🍌|chuối","ビ|bi|ビール|🍺|bia","ブ|bu|ブーツ|👢|giày bốt","ベ|be|ベッド|🛏️|cái giường","ボ|bo|ボール|⚽|quả bóng",
+"パ|pa|パソコン|💻|máy tính","ピ|pi|ピアノ|🎹|đàn piano","プ|pu|プリント|🖨️|bản in","ペ|pe|ペン|🖊️|cây bút","ポ|po|ポスト|📮|hòm thư",
+// 71-75 ký hiệu đặc biệt
+"ー|(kéo dài)|コーヒー|☕|ー kéo dài nguyên âm trước nó (コーヒー đọc 'kô-hi')","ッ|(ngắt)|ベッド|🛏️|ッ nhỏ: ngắt một nhịp ngắn","ファ|fa|ファイル|📁|tệp, hồ sơ","ティ|ti|パーティー|🎉|bữa tiệc","ディ|di|ディスク|💿|đĩa"
+];
+
+// --- Từ công sở (katakana): chữ|-|romaji|emoji|nghĩa|ghi chú ---
+var OFFICE = [
+"ビザ||biza|🛂|thị thực (visa)","パスポート||pasupōto|📘|hộ chiếu","メール||mēru|✉️|email","ファイル||fairu|📁|tệp, hồ sơ (file)","コピー||kopī|📄|photocopy, bản sao",
+"プリント||purinto|🖨️|in ra, tờ in","ミーティング||mītingu|👥|cuộc họp","スケジュール||sukejūru|📅|lịch trình","カード||kādo|💳|thẻ","サイン||sain|✍️|chữ ký",
+"パソコン||pasokon|💻|máy tính","レポート||repōto|📝|báo cáo","フォーム||fōmu|📋|mẫu đơn","システム||shisutemu|⚙️|hệ thống","データ||dēta|📊|dữ liệu",
+"ルール||rūru|📏|quy tắc","オンライン||onrain|🌐|trực tuyến"
+];
+
+// --- Từ hồ sơ: đọc|kanji|romaji|emoji|nghĩa|ghi chú ---
+var DOCS = [
+"しょるい|書類|shorui|🗂️|giấy tờ, hồ sơ|","しんせい|申請|shinsei|📝|đăng ký, xin (làm thủ tục)|","ていしゅつ|提出|teishutsu|📤|nộp|","きげん|期限|kigen|⏳|thời hạn, hạn chót|","ビザ||biza|🛂|thị thực (visa)|",
+"ワークパーミット|労働許可証|wākupāmitto|🪪|giấy phép lao động|","いちじきょじゅうカード|一時居住カード|ichiji kyojū kādo|💳|thẻ tạm trú (TRC)|","こうしん|更新|kōshin|🔄|gia hạn, cập nhật|","けっか|結果|kekka|✅|kết quả|","たんとう|担当|tantō|🧑‍💼|người phụ trách|",
+"まどぐち|窓口|madoguchi|🪟|quầy tiếp nhận|","パスポート||pasupōto|📘|hộ chiếu|","しゃしん|写真|shashin|📸|ảnh|","しょめい|署名|shomei|🖋️|ký tên|","しょうめいしょ|証明書|shōmeisho|📜|giấy chứng nhận|"
+];
+
+// --- Động từ: đọc|kanji|romaji|emoji|nghĩa|dạng て ---
+var VERBS = [
+"かきます|書きます|kakimasu|✍️|viết, điền|Dạng て: かいて → フォームをかいてください","だします|出します|dashimasu|📤|nộp, đưa ra|Dạng て: だして → しょるいをだしてください","まちます|待ちます|machimasu|⏳|chờ|Dạng て: まって → ここでまってください",
+"おくります|送ります|okurimasu|📨|gửi|Dạng て: おくって → メールをおくってください","もってきます|持ってきます|motte kimasu|🎒|mang đến|Dạng て: もってきて → パスポートをもってきてください","かくにんします|確認します|kakunin shimasu|✔️|xác nhận, kiểm tra|Dạng て: かくにんして → きげんをかくにんしてください",
+"もらいます|もらいます|moraimasu|🎁|nhận|Dạng て: もらって → カードをもらってください"
+];
+
+// --- Câu giao tiếp: câu|romaji|emoji|nghĩa|ghi chú ---
+var PHRASE = [
+"おはようございます。|ohayō gozaimasu|🌅|Chào buổi sáng (chào đồng nghiệp đầu ngày)|",
+"おつかれさまです。|otsukare sama desu|🙌|Chào / cảm ơn sự vất vả (dùng rất nhiều ở công sở)|",
+"ありがとうございます。|arigatō gozaimasu|🙏|Cảm ơn|",
+"すみません。|sumimasen|🙇|Xin lỗi / xin phép / xin hỏi|",
+"よろしくおねがいします。|yoroshiku onegai shimasu|🤝|Mong được giúp đỡ / nhờ anh chị|",
+"はじめまして。|hajimemashite|👋|Chào lần đầu gặp mặt|",
+"もういちどおねがいします。|mō ichido onegai shimasu|🔁|Xin nhắc lại một lần nữa|Câu cứu nguy 1",
+"ゆっくりおねがいします。|yukkuri onegai shimasu|🐢|Xin nói chậm lại|Câu cứu nguy 2",
+"わかりません。|wakarimasen|🤷|Tôi không hiểu|Câu cứu nguy 3",
+"わかりました。|wakarimashita|👍|Tôi đã hiểu|Câu cứu nguy 4",
+"ちょっとまってください。|chotto matte kudasai|✋|Xin chờ một chút|",
+"まず、|mazu|1️⃣|Trước tiên,|Mở đầu quy trình",
+"つぎに、|tsugi ni|2️⃣|Tiếp theo,|",
+"そのあと、|sono ato|➡️|Sau đó,|",
+"それから、|sorekara|➕|Và sau đó,|",
+"さいごに、|saigo ni|🏁|Cuối cùng,|",
+"わたしはベトナムじんです。|watashi wa Betonamu-jin desu|🇻🇳|Tôi là người Việt Nam|Mẫu A は B です",
+"これはなんですか。|kore wa nan desu ka|❓|Đây là cái gì?|",
+"これはビザです。|kore wa biza desu|🛂|Đây là visa|",
+"しょるいをください。|shorui o kudasai|🗂️|Cho tôi (xin) hồ sơ|",
+"しょるいをおねがいします。|shorui o onegai shimasu|🙏|Nhờ anh/chị (đưa/nộp) hồ sơ|",
+"しめきりはじゅうにがつはつかです。|shimekiri wa jūnigatsu hatsuka desu|⏳|Hạn chót là ngày 20 tháng 12|Mẫu hạn nộp",
+"ごじまでにおねがいします。|goji made ni onegai shimasu|🕔|Nhờ anh/chị (làm) trước 5 giờ|",
+"はい、そうです。|hai, sō desu|⭕|Vâng, đúng vậy|",
+"いいえ、ちがいます。|iie, chigaimasu|❌|Không, không phải|",
+"ビザじゃありません。|biza ja arimasen|🚫|Không phải visa|",
+"かいてから、だしてください。|kaite kara, dashite kudasai|📋|Viết xong rồi hãy nộp|Mẫu Vてから",
+"これはパスポートですか。|kore wa pasupōto desu ka|📘|Đây là hộ chiếu phải không?|"
+];
+
+// --- Kịch bản: câu|romaji|emoji|nghĩa|ghi chú|câu để đọc (nếu khác) ---
+var SCRIPT = [
+"まず、パスポートとしゃしんをもってきてください。|mazu, pasupōto to shashin o motte kite kudasai|🎒|Trước tiên, xin mang hộ chiếu và ảnh đến.|Kịch bản A · câu 1",
+"つぎに、フォームをかいてください。|tsugi ni, fōmu o kaite kudasai|📋|Tiếp theo, xin điền mẫu đơn.|Kịch bản A · câu 2",
+"しょめいをしてください。|shomei o shite kudasai|🖋️|Xin ký tên.|Kịch bản A · câu 3",
+"それから、しょるいをていしゅつしてください。|sorekara, shorui o teishutsu shite kudasai|📤|Sau đó, xin nộp hồ sơ.|Kịch bản A · câu 4",
+"きげんはじゅうにがつはつかです。|kigen wa jūnigatsu hatsuka desu|⏳|Hạn chót là ngày 20 tháng 12.|Kịch bản A · câu 5",
+"さいごに、けっかをまってください。|saigo ni, kekka o matte kudasai|✅|Cuối cùng, xin chờ kết quả.|Kịch bản A · câu 6",
+"まず、ビザのきげんをかくにんします。|mazu, biza no kigen o kakunin shimasu|🛂|Trước tiên, kiểm tra hạn visa.|Kịch bản B · câu 1",
+"つぎに、しょるいをかいてください。|tsugi ni, shorui o kaite kudasai|✍️|Tiếp theo, xin điền hồ sơ.|Kịch bản B · câu 2",
+"それから、しょるいをていしゅつしてください。|sorekara, shorui o teishutsu shite kudasai|📨|Sau đó, xin nộp hồ sơ.|Kịch bản B · câu 3",
+"そのあと、けっかをまってください。|sono ato, kekka o matte kudasai|⏰|Sau đó, xin chờ kết quả.|Kịch bản B · câu 4",
+"さいごに、いちじきょじゅうカードをもらいます。|saigo ni, ichiji kyojū kādo o moraimasu|💳|Cuối cùng, nhận thẻ tạm trú.|Kịch bản B · câu 5",
+"きげんはじゅうにがつはつかですね。|kigen wa jūnigatsu hatsuka desu ne|🔎|Hạn chót là ngày 20 tháng 12, đúng không ạ?|Câu xác nhận lại (gợi ý) [cần xác nhận với đồng nghiệp Nhật]",
+"だいじょうぶですか。|daijōbu desu ka|🆗|Như vậy ổn chưa ạ? / Có vấn đề gì không ạ?|Câu xác nhận lại (gợi ý) [cần xác nhận với đồng nghiệp Nhật]"
+];
+
+// --- Số & thời gian (tạo bằng code, thứ tự cố định) ---
+function buildNum(){
+  var L=[];
+  var n10=[["ぜろ","0","0️⃣","0 (cũng đọc れい)"],["いち","1","1️⃣","1"],["に","2","2️⃣","2"],["さん","3","3️⃣","3"],["よん","4","4️⃣","4 (し dễ nhầm nghĩa 'chết', nên dùng よん)"],["ご","5","5️⃣","5"],["ろく","6","6️⃣","6"],["なな","7","7️⃣","7 (しち cũng đúng)"],["はち","8","8️⃣","8"],["きゅう","9","9️⃣","9 (く cũng đúng)"],["じゅう","10","🔟","10"]];
+  n10.forEach(function(x){L.push([x[0],x[0],x[2],x[3],'Số '+x[1]]);});
+  var tens=[["にじゅう","20"],["さんじゅう","30"],["よんじゅう","40"],["ごじゅう","50"],["ろくじゅう","60"],["ななじゅう","70"],["はちじゅう","80"],["きゅうじゅう","90"],["ひゃく","100"]];
+  tens.forEach(function(x){L.push([x[0],x[0],'🔢',x[1],'Số '+x[1]]);});
+  var js=[["いちじ","1 giờ"],["にじ","2 giờ"],["さんじ","3 giờ"],["よじ","4 giờ (ngoại lệ: không đọc よんじ)"],["ごじ","5 giờ"],["ろくじ","6 giờ"],["しちじ","7 giờ (ngoại lệ: không đọc ななじ)"],["はちじ","8 giờ"],["くじ","9 giờ (ngoại lệ: không đọc きゅうじ)"],["じゅうじ","10 giờ"],["じゅういちじ","11 giờ"],["じゅうにじ","12 giờ"]];
+  js.forEach(function(x){L.push([x[0],x[0],'🕒',x[1],'Giờ']);});
+  L.push(["〜はん","はん",'🕧',"rưỡi (vd: さんじはん = 3 giờ 30)",'Giờ']);
+  L.push(["なんじですか。","なんじですか",'⏰',"Mấy giờ ạ?",'Hỏi giờ']);
+  var wd=[["げつようび","🌙","thứ Hai"],["かようび","🔥","thứ Ba"],["すいようび","💧","thứ Tư"],["もくようび","🌳","thứ Năm"],["きんようび","🪙","thứ Sáu"],["どようび","🪨","thứ Bảy"],["にちようび","☀️","Chủ nhật"]];
+  wd.forEach(function(x){L.push([x[0],x[0],x[1],x[2],'Thứ']);});
+  L.push(["なんようびですか。","なんようびですか",'📆',"Thứ mấy ạ?",'Hỏi thứ']);
+  var ms=["いちがつ","にがつ","さんがつ","しがつ","ごがつ","ろくがつ","しちがつ","はちがつ","くがつ","じゅうがつ","じゅういちがつ","じゅうにがつ"];
+  ms.forEach(function(x,i){L.push([x,x,'🗓️',"tháng "+(i+1)+(i==3?" (し, ngoại lệ)":i==6?" (しち, ngoại lệ)":i==8?" (く, ngoại lệ)":""),'Tháng']);});
+  var ds=[["ついたち","ngày 1"],["ふつか","ngày 2"],["みっか","ngày 3"],["よっか","ngày 4"],["いつか","ngày 5"],["むいか","ngày 6"],["なのか","ngày 7"],["ようか","ngày 8"],["ここのか","ngày 9"],["とおか","ngày 10"],["はつか","ngày 20 (hạn nộp hay gặp!)"]];
+  ds.forEach(function(x){L.push([x[0],x[0],'📅',x[1],'Ngày trong tháng']);});
+  L.push(["しめきり","〆切",'⏳',"hạn chót",'Thời hạn']);
+  return L;
+}
+
+// --- Câu điền từ (xuất hiện trong bài tập từ ngày d trở đi) ---
+var FILLS = [
+ {d:27,s:"これは【　】です。",vi:"Đây là cái thẻ.",a:"カード",o:["カード","ルール","データ"]},
+ {d:34,s:"しめきりは　じゅうにがつ【　】です。",vi:"Hạn chót là ngày 20 tháng 12.",a:"はつか",o:["はつか","ふつか","とおか"]},
+ {d:36,s:"わたしは　ベトナムじん【　】。",vi:"Tôi là người Việt Nam.",a:"です",o:["です","ですか","じゃありません"]},
+ {d:37,s:"これは　ビザ【　】。",vi:"Đây không phải là visa.",a:"じゃありません",o:["です","じゃありません","ですか"]},
+ {d:38,s:"これは　パスポート【　】。",vi:"Đây là hộ chiếu phải không?",a:"ですか",o:["ですか","です","じゃありません"]},
+ {d:40,s:"しょるいを【　】。",vi:"Cho tôi (xin) hồ sơ.",a:"ください",o:["ください","です","ます"]},
+ {d:43,s:"しょるいを【　】。",vi:"Tôi viết hồ sơ.",a:"かきます",o:["かきます","まちます","だします"]},
+ {d:47,s:"フォームを【　】ください。",vi:"Xin hãy viết mẫu đơn.",a:"かいて",o:["かいて","だして","まって"]},
+ {d:48,s:"ここで【　】ください。",vi:"Xin hãy chờ ở đây.",a:"まって",o:["まって","かいて","おくって"]},
+ {d:48,s:"メールを【　】ください。",vi:"Xin hãy gửi email.",a:"おくって",o:["おくって","まって","かいて"]},
+ {d:50,s:"【　】、パスポートをもってきてください。",vi:"Trước tiên, xin mang hộ chiếu đến.",a:"まず",o:["まず","さいごに","そのあと"]},
+ {d:52,s:"【　】、けっかをまってください。",vi:"Cuối cùng, xin chờ kết quả.",a:"さいごに",o:["さいごに","まず","つぎに"]},
+ {d:55,s:"かいて【　】、だしてください。",vi:"Viết xong rồi hãy nộp.",a:"から",o:["から","まで","と"]},
+ {d:64,s:"パスポート【　】しゃしんをもってきてください。",vi:"Xin mang hộ chiếu và ảnh đến.",a:"と",o:["と","の","を"]},
+ {d:65,s:"ビザ【　】きげん",vi:"Hạn của visa.",a:"の",o:["の","と","を"]},
+ {d:66,s:"つぎに、フォームを【　】ください。",vi:"Tiếp theo, xin điền mẫu đơn.",a:"かいて",o:["かいて","まって","もらって"]},
+ {d:67,s:"しょるいを【　】してください。",vi:"Xin hãy nộp hồ sơ.",a:"ていしゅつ",o:["ていしゅつ","きげん","けっか"]},
+ {d:72,s:"ビザの【　】をかくにんします。",vi:"Kiểm tra hạn visa.",a:"きげん",o:["きげん","しゃしん","けっか"]},
+ {d:74,s:"いちじきょじゅう【　】をもらいます。",vi:"Nhận thẻ tạm trú.",a:"カード",o:["カード","ファイル","フォーム"]}
+];
+
+// --- Tuần ---
+var WEEKS = [null,
+ {t:'Hiragana あ〜は + chào hỏi',inn:'Chưa biết chữ nào',out:'Đọc 30 chữ hiragana (hàng あ〜は), nói 3 câu chào',can:['Đọc được 30 chữ あ〜は không nhìn romaji','Nói được おはようございます・ありがとうございます・すみません','Viết được 6 hàng あ か さ た な は từ trí nhớ']},
+ {t:'Hiragana hết bảng + tự giới thiệu',inn:'30 chữ あ〜は',out:'Đọc toàn bộ hiragana, âm đục, âm ghép, っ; tự giới thiệu 4 câu',can:['Đọc được toàn bộ hiragana, kể cả が・ぱ・きゃ','Nói được おつかれさまです・よろしくおねがいします','Tự giới thiệu: はじめまして。わたしは〇〇です…']},
+ {t:'Katakana ア〜ン',inn:'Đã đọc hiragana',out:'Đọc 46 chữ katakana cơ bản',can:['Đọc được 46 katakana cơ bản','Phân biệt シ/ツ và ソ/ン','Nhìn hình đoán từ ngoại lai (コーヒー, ホテル…)']},
+ {t:'Katakana nâng cao + 17 từ công sở',inn:'46 katakana',out:'Đọc âm đục, ー, ッ, ファ; nói 17 từ công sở; hỏi đáp これは…',can:['Đọc và nghe hiểu 17 từ công sở','Nói được これはビザです。','Hỏi được これはなんですか。']},
+ {t:'Số, giờ, thứ, tháng, ngày',inn:'17 từ công sở',out:'Nói số, giờ, thứ, tháng, ngày; báo hạn nộp',can:['Nói số 0–100','Hỏi và nói giờ: なんじですか / 〜じ','Nói được しめきりはじゅうにがつはつかです。']},
+ {t:'Câu ngắn: です・か・ください',inn:'Số, ngày, 17 từ',out:'Nói câu A は B です, hỏi か, nhờ 〜をください/〜をおねがいします',can:['Nói được 〜です / 〜じゃありません','Hỏi và trả lời はい、そうです / いいえ、ちがいます','Nhờ: しょるいをください。ちょっとまってください。']},
+ {t:'Động từ + Vてください',inn:'Câu ngắn',out:'Dùng 7 động từ: NをVます, Vてください',can:['Nói được 7 động từ dạng ます','Chuyển sang dạng て đúng 7 động từ','Nói được フォームをかいてください。']},
+ {t:'Nói theo trình tự',inn:'Động từ',out:'Nối câu: まず・つぎに・そのあと・それから・さいごに・Vてから',can:['Nói 3 bước liên tiếp với まず・つぎに・さいごに','Dùng Vてから','Ghi âm 1 quy trình ngắn']},
+ {t:'15 từ hồ sơ',inn:'Trình tự',out:'Biết 15 từ hồ sơ: しょるい, しんせい, ていしゅつ, きげん…',can:['Nói được 15 từ hồ sơ','Đặt câu với しょるい・きげん・けっか','Ghi lại thuật ngữ công ty đang dùng']},
+ {t:'Kịch bản A: nộp hồ sơ GPLĐ',inn:'15 từ hồ sơ, trình tự',out:'Nói trọn Kịch bản A (6 câu)',can:['Dùng と và の','Nói trọn 6 câu Kịch bản A không nhìn','Ghi âm và nghe lại Kịch bản A']},
+ {t:'Kịch bản B + cứu nguy',inn:'Kịch bản A',out:'Nói trọn Kịch bản B (5 câu), 4 câu cứu nguy, câu xác nhận lại',can:['Dùng 4 câu cứu nguy khi nghe không kịp','Nói trọn 5 câu Kịch bản B','Dùng câu xác nhận lại hạn nộp']},
+ {t:'Sửa lỗi + Kịch bản C + role-play',inn:'Kịch bản A, B',out:'Tự soạn Kịch bản C từ việc thật, role-play trọn vẹn',can:['Tự sửa các lỗi từ bản ghi âm','Viết và nói Kịch bản C','Role-play hướng dẫn 1 đồng nghiệp từ đầu đến cuối']}
+];
+
+// --- Lộ trình 84 ngày ---
+/* =====================================================================
+   BÀI TẬP VẬN DỤNG + CÂU GIAO TIẾP HÀNG NGÀY
+   Cú pháp: "/" tách từ, "%" đứng trước trợ từ (%は = wa, %を = o, %へ = e), "|" tách nghĩa tiếng Việt.
+   Tất cả câu do Claude soạn, cần người Nhật/giáo viên đọc lại [cần xác nhận].
+   ===================================================================== */
+// --- 3 câu giao tiếp hàng ngày cho mỗi ngày (DAILY[ngày] = 3 câu) ---
+var DAILY = [null,
+ ["こんにち%は。|Xin chào (ban ngày)","こんばん%は。|Chào buổi tối","さようなら。|Tạm biệt"],
+ ["おげんき/ですか。|Anh/chị khỏe không ạ?","はい、/げんき/です。|Vâng, tôi khỏe","また/あした。|Hẹn mai gặp lại"],
+ ["おつかれさま/でした。|Vất vả rồi (khi xong việc, tan ca)","おさき/に/しつれい/します。|Tôi xin phép về trước","どうぞ。|Xin mời"],
+ ["どういたしまして。|Không có gì ạ","ほんとう/に/ありがとう/ございます。|Thật sự cảm ơn anh/chị","たすかります。|Anh/chị giúp tôi nhiều quá"],
+ ["しつれい/します。|Xin phép (khi vào phòng, ngắt lời)","いただきます。|Xin mời (nói trước khi ăn)","ごちそうさま/でした。|Cảm ơn bữa ăn (nói sau khi ăn)"],
+ ["ごめん/なさい。|Xin lỗi (thân mật)","もうしわけ/ありません。|Thành thật xin lỗi (trang trọng)","だいじょうぶ/です。|Không sao ạ / Tôi ổn ạ"],
+ ["はい。|Vâng","いいえ。|Không","そう/ですか。|Vậy à"],
+ ["おかえりなさい。|Anh/chị về rồi ạ (chào người vừa về)","ただいま/もどりました。|Tôi đã quay lại (về văn phòng)","いってきます。|Tôi đi đây (rồi sẽ quay lại)"],
+ ["いってらっしゃい。|Anh/chị đi nhé","おだいじ/に。|Chúc anh/chị mau khỏe","おめでとう/ございます。|Xin chúc mừng"],
+ ["こちら/こそ、/よろしく/おねがい/します。|Tôi mới là người mong được giúp đỡ","はい、/おねがい/します。|Vâng, nhờ anh/chị","おさき/に/どうぞ。|Mời anh/chị đi trước"],
+ ["おなまえ%は/なん/ですか。|Tên anh/chị là gì ạ?","おなまえ%を/おしえて/ください。|Xin cho tôi biết tên","おひさしぶり/です。|Lâu rồi không gặp"],
+ ["こちら%は/たなかさん/です。|Đây là anh/chị Tanaka","おあい/できて/うれしい/です。|Rất vui được gặp anh/chị","どうぞ/よろしく。|Rất mong được giúp đỡ"],
+ ["わたし%は/ベトナム%から/きました。|Tôi đến từ Việt Nam","にほんご%は/まだ/へた/です。|Tiếng Nhật của tôi còn kém","ゆっくり/はなして/ください。|Xin hãy nói chậm"],
+ ["にほんご%を/べんきょう/して/います。|Tôi đang học tiếng Nhật","がんばります。|Tôi sẽ cố gắng","これ/から/よろしく/おねがい/します。|Từ nay mong được giúp đỡ"],
+ ["コーヒー%を/ください。|Cho tôi cà phê","トイレ%は/どこ/ですか。|Nhà vệ sinh ở đâu ạ?","おちゃ%を/ください。|Cho tôi trà"],
+ ["タクシー%を/よんで/ください。|Xin gọi taxi giúp tôi","スーパー%は/どこ/ですか。|Siêu thị ở đâu ạ?","ここ%で/とまって/ください。|Xin dừng ở đây"],
+ ["バス%は/いつ/きますか。|Khi nào xe buýt đến ạ?","ホテル%は/ちかい/ですか。|Khách sạn có gần không ạ?","ひとり/です。|Một người ạ"],
+ ["テーブル%を/おねがい/します。|Nhờ cho tôi một bàn","メニュー%を/ください。|Cho tôi xem thực đơn","これ%を/ください。|Cho tôi cái này"],
+ ["ラーメン%を/ください。|Cho tôi mì ramen","ビール%は/のみません。|Tôi không uống bia","おいしい/です。|Ngon quá"],
+ ["レストラン%は/あそこ/です。|Nhà hàng ở đằng kia","ワイファイ%は/ありますか。|Có wifi không ạ?","ありがとう、/おいしかった/です。|Cảm ơn, rất ngon ạ"],
+ ["ちょっと/やすみましょう。|Nghỉ một chút nhé","トイレ%に/いってきます。|Tôi đi vệ sinh một chút","すこし/やすみます。|Tôi nghỉ một lát"],
+ ["カード%を/もって/います。|Tôi có thẻ","ここ%に/サイン%を/おねがい/します。|Nhờ ký tên vào đây","サイン%を/しました。|Tôi đã ký tên rồi"],
+ ["パスポート%を/みせて/ください。|Xin cho xem hộ chiếu","ビザ%は/だいじょうぶ/です。|Visa ổn ạ","パソコン%を/つかいます。|Tôi dùng máy tính"],
+ ["メール%を/みました。|Tôi đã xem email","ファイル%を/おくります。|Tôi gửi tệp","コピー%を/おねがい/します。|Nhờ anh/chị photocopy giúp"],
+ ["ミーティング%は/なんじ%から/ですか。|Họp từ mấy giờ ạ?","スケジュール%を/おしえて/ください。|Xin cho tôi biết lịch trình","プリント%を/どうぞ。|Mời anh/chị cầm bản in"],
+ ["フォーム%を/ください。|Cho tôi mẫu đơn","システム%が/うごきません。|Hệ thống không chạy","データ%を/おくります。|Tôi gửi dữ liệu"],
+ ["レポート%を/おねがい/します。|Nhờ anh/chị làm báo cáo","ルール%を/おしえて/ください。|Xin cho tôi biết quy tắc","オンライン%で/はなします。|Chúng ta nói chuyện trực tuyến"],
+ ["ちょっと/しつもん%が/あります。|Tôi có một câu hỏi","しつもん/しても/いい/ですか。|Tôi hỏi một chút được không ạ?","いま、/いい/ですか。|Bây giờ anh/chị có tiện không ạ?"],
+ ["いくら/ですか。|Bao nhiêu tiền ạ?","でんわばんごう%を/おしえて/ください。|Xin cho tôi biết số điện thoại","ぜんぶ/で/いくら/ですか。|Tổng cộng bao nhiêu ạ?"],
+ ["これ%は/ひゃく/えん/です。|Cái này 100 yên","ふたり/です。|Hai người ạ","さんにん/です。|Ba người ạ"],
+ ["いま/なんじ/ですか。|Bây giờ là mấy giờ ạ?","ミーティング%は/くじ%から/です。|Họp từ 9 giờ","ひるやすみ%は/じゅうにじ%から/です。|Nghỉ trưa từ 12 giờ"],
+ ["きょう%は/なんようび/ですか。|Hôm nay là thứ mấy ạ?","あした%は/どようび/です。|Ngày mai là thứ Bảy","にちようび%は/やすみ/です。|Chủ nhật là ngày nghỉ"],
+ ["いま/なんがつ/ですか。|Bây giờ là tháng mấy ạ?","らいげつ%は/いそがしい/です。|Tháng sau bận lắm","らいしゅう/また/きます。|Tuần sau tôi lại đến"],
+ ["きょう%は/なんにち/ですか。|Hôm nay là ngày mấy ạ?","しめきり%は/いつ/ですか。|Hạn chót là khi nào ạ?","しめきり%に/まにあいます。|Tôi sẽ kịp hạn chót"],
+ ["あした%の/ごご、/ひま/ですか。|Chiều mai anh/chị rảnh không ạ?","ごじ/まで/に/おわります。|Tôi sẽ xong trước 5 giờ","すみません、/おくれます。|Xin lỗi, tôi sẽ đến trễ"],
+ ["わたし%は/しゃいん/です。|Tôi là nhân viên công ty","たなかさん%は/ぶちょう/です。|Anh Tanaka là trưởng bộ phận","これ%は/わたし%の/パスポート/です。|Đây là hộ chiếu của tôi"],
+ ["ちがいます。|Không phải ạ","それ%は/ビザ/じゃ/ありません。|Cái đó không phải visa","いいえ、/まだ/です。|Chưa ạ"],
+ ["これ%で/いい/ですか。|Như thế này được không ạ?","ほか%に/ありますか。|Còn gì khác không ạ?","はい、/あります。|Vâng, có ạ"],
+ ["これ%は/いくら/ですか。|Cái này bao nhiêu tiền ạ?","あれ%を/ください。|Cho tôi cái kia","それ%は/なん/ですか。|Cái đó là gì vậy ạ?"],
+ ["おみず%を/ください。|Cho tôi nước","ペン%を/かして/ください。|Cho tôi mượn bút","ちょっと/てつだって/ください。|Xin giúp tôi một chút"],
+ ["てつだい%を/おねがい/します。|Nhờ anh/chị giúp tôi","しゃしん%を/とって/ください。|Xin chụp ảnh giúp tôi","すこし/まって/ください。|Xin chờ một chút (nhẹ nhàng)"],
+ ["はい、/すぐ/します。|Vâng, tôi làm ngay","もう/すこし/おねがい/します。|Nhờ thêm một chút nữa","いそがなくて/いい/です。|Không cần vội đâu ạ"],
+ ["なまえ%を/かきます。|Tôi viết tên","しょるい%を/だします。|Tôi nộp hồ sơ","ここ%に/かいて/ください。|Xin hãy viết vào đây"],
+ ["ここ%で/まちます。|Tôi chờ ở đây","メール%を/おくります。|Tôi gửi email","あと/で/おくります。|Lát nữa tôi sẽ gửi"],
+ ["あした/もって/きます。|Ngày mai tôi sẽ mang đến","もう/いちど/かくにん/します。|Tôi sẽ kiểm tra lại một lần nữa","かくにん/おねがい/します。|Nhờ anh/chị kiểm tra"],
+ ["カード%を/もらいました。|Tôi đã nhận thẻ","メール%を/もらいました。|Tôi đã nhận email","しょるい%を/だしました。|Tôi đã nộp hồ sơ"],
+ ["これ%を/かいて/ください。|Xin hãy viết cái này","ここ%に/だして/ください。|Xin hãy nộp ở đây","ちょっと/みて/ください。|Xin hãy xem giúp tôi"],
+ ["ここ%で/まって/ください。|Xin hãy chờ ở đây","あと/で/おくって/ください。|Xin hãy gửi sau","あした/もって/きて/ください。|Xin hãy mang đến vào ngày mai"],
+ ["よく/かくにん/して/ください。|Xin hãy kiểm tra kỹ","わすれないで/ください。|Xin đừng quên","き%を/つけて/ください。|Xin hãy cẩn thận"],
+ ["まず、/これ%を/かいて/ください。|Trước tiên, xin hãy viết cái này","まず、/ひとつ/おしえて/ください。|Trước tiên, cho tôi biết một điều","まず、/れんらく/します。|Trước tiên, tôi sẽ liên lạc"],
+ ["つぎ/に、/これ%を/だして/ください。|Tiếp theo, xin hãy nộp cái này","つぎ%は/なん/ですか。|Tiếp theo là gì ạ?","つぎ/に、/いきます。|Tiếp theo, tôi đi"],
+ ["さいご/に、/サイン%を/おねがい/します。|Cuối cùng, nhờ anh/chị ký tên","さいご/まで/がんばります。|Tôi sẽ cố gắng đến cuối cùng","これ/で/おわり/です。|Xong rồi ạ"],
+ ["その/あと、/メール%を/おくります。|Sau đó, tôi sẽ gửi email","その/あと、/れんらく/します。|Sau đó, tôi sẽ liên lạc","その/あと、/どう/しますか。|Sau đó làm thế nào ạ?"],
+ ["それから、/ちょっと/まって/ください。|Rồi sau đó, xin chờ một chút","それから、/ファイル%を/おくります。|Sau đó, tôi gửi tệp","それから/どう/なりましたか。|Sau đó thế nào rồi ạ?"],
+ ["よんで/から/だして/ください。|Hãy đọc rồi nộp","かくにん/して/から/おくります。|Kiểm tra xong tôi sẽ gửi","おわって/から/れんらく/します。|Xong việc tôi sẽ liên lạc"],
+ ["じゅんばん/に/しましょう。|Cùng làm theo thứ tự nhé","わかりやすく/おねがい/します。|Nhờ anh/chị nói dễ hiểu","もう/いちど/はじめ/から/おねがい/します。|Nhờ làm lại từ đầu"],
+ ["しょるい%は/ここ/です。|Hồ sơ ở đây ạ","しょるい%を/ていしゅつ/します。|Tôi nộp hồ sơ","しんせい%は/おわりました。|Việc đăng ký đã xong"],
+ ["きげん%は/いつ/ですか。|Hạn là khi nào ạ?","ビザ%の/きげん%は/らいげつ/です。|Hạn visa là tháng sau","ワークパーミット%は/もって/いますか。|Anh/chị có giấy phép lao động chưa ạ?"],
+ ["カード%は/いつ/できますか。|Khi nào thì có thẻ ạ?","けっか%は/まだ/です。|Kết quả vẫn chưa có","こうしん%は/おわりました。|Việc gia hạn đã xong"],
+ ["たんとう%は/だれ/ですか。|Ai phụ trách ạ?","まどぐち%は/どこ/ですか。|Quầy tiếp nhận ở đâu ạ?","パスポート%を/ここ%に/おいて/ください。|Xin đặt hộ chiếu ở đây"],
+ ["しゃしん%を/もって/きました。|Tôi đã mang ảnh đến","しょめい%を/おねがい/します。|Nhờ anh/chị ký tên","しょうめいしょ%は/ありますか。|Có giấy chứng nhận không ạ?"],
+ ["ぜんぶ/そろいました。|Đã đủ hết rồi","ふそく%は/ありません。|Không thiếu gì ạ","ひとつ/たりません。|Còn thiếu một cái"],
+ ["しょるい%を/かくにん/して/ください。|Xin hãy kiểm tra hồ sơ","もんだい%は/ありません。|Không có vấn đề gì ạ","また/れんらく/します。|Tôi sẽ liên lạc lại"],
+ ["パスポート%と/しゃしん%を/おねがい/します。|Nhờ anh/chị đưa hộ chiếu và ảnh","しょるい%と/メール%を/おくります。|Tôi gửi hồ sơ và email","フォーム%と/しょうめいしょ/です。|Mẫu đơn và giấy chứng nhận ạ"],
+ ["ビザ%の/きげん%は/いつ/ですか。|Hạn visa là khi nào ạ?","カード%の/けっか%を/まって/います。|Tôi đang chờ kết quả thẻ","これ%は/わたし%の/しょるい/です。|Đây là hồ sơ của tôi"],
+ ["もう/いちど/いって/ください。|Xin hãy nói lại một lần nữa","ゆっくり/いって/ください。|Xin hãy nói chậm","ここ/まで/わかりました。|Tôi hiểu đến đây rồi"],
+ ["すみません、/きこえません。|Xin lỗi, tôi không nghe rõ","もう/すこし/おおきく/おねがい/します。|Nhờ anh/chị nói to hơn một chút","これ%は/にほんご%で/なんと/いいますか。|Cái này tiếng Nhật gọi là gì ạ?"],
+ ["ここ%は/わかりません。|Chỗ này tôi không hiểu","せつめい/して/ください。|Xin hãy giải thích","えいご%で/おねがい/します。|Nhờ anh/chị nói bằng tiếng Anh"],
+ ["はい、/できます。|Vâng, tôi làm được","すこし/むずかしい/です。|Hơi khó ạ","やって/みます。|Tôi sẽ thử làm"],
+ ["がんばりました。|Tôi đã cố gắng","しけん%は/どう/でしたか。|Bài kiểm tra thế nào ạ?","ありがとう/ございます、/がんばります。|Cảm ơn, tôi sẽ cố gắng"],
+ ["もう/いちど、/ゆっくり/おねがい/します。|Xin nhắc lại, nói chậm hơn","かいて/ください。|Xin hãy viết ra giúp tôi","すみません、/わかりません/でした。|Xin lỗi, tôi đã không hiểu"],
+ ["ビザ%の/きげん%は/いつ/まで/ですか。|Visa có hạn đến khi nào ạ?","きげん%が/きれます。|Hạn sắp hết (hoặc đã hết)","もうすぐ/きげん/です。|Sắp đến hạn rồi"],
+ ["しょるい%を/そろえて/ください。|Xin hãy chuẩn bị đủ hồ sơ","ふそく%が/ありました。|Đã có thiếu sót","なおして/ください。|Xin hãy sửa lại"],
+ ["ちがって/いますか。|Có sai không ạ?","ごかくにん/ください。|Kính nhờ anh/chị xác nhận","そう/です/ね。|Đúng vậy nhỉ"],
+ ["じゅんび%は/できましたか。|Anh/chị chuẩn bị xong chưa ạ?","はい、/できました。|Vâng, xong rồi ạ","まだ/できて/いません。|Tôi vẫn chưa xong"],
+ ["ちょっと/いい/ですか。|Anh/chị có tiện không ạ?","ごそうだん/したい/です。|Tôi muốn xin ý kiến anh/chị","あと/で/はなしましょう。|Lát nữa ta nói chuyện nhé"],
+ ["しんぱい/しないで/ください。|Xin đừng lo","たすかりました。|Anh/chị đã giúp tôi nhiều quá","おまたせ/しました。|Xin lỗi đã để anh/chị đợi"],
+ ["にがて/です。|Tôi không giỏi việc này","むずかしい/です/が、/がんばります。|Khó nhưng tôi sẽ cố gắng","まちがえました。|Tôi đã nhầm"],
+ ["まちがい%を/なおします。|Tôi sẽ sửa lỗi","もう/いちど/やります。|Tôi sẽ làm lại một lần nữa","おしえて/いただいて、/ありがとう/ございます。|Cảm ơn anh/chị đã chỉ dạy"],
+ ["じぶん%の/ことば%で/はなします。|Tôi sẽ nói bằng lời của mình","れい%を/あげます。|Tôi sẽ đưa ví dụ","つぎ%の/れんしゅう/です。|Đến phần luyện tập tiếp theo"],
+ ["れんしゅう/しましょう。|Cùng luyện tập nhé","もう/いっかい/やりましょう。|Làm lại một lần nữa nhé","じょうず/に/なりました。|Giỏi lên rồi"],
+ ["ご/いっしょ/に/やりましょう。|Cùng làm nhé","ごあんない/します。|Tôi xin hướng dẫn","こちら%へ/どうぞ。|Mời đi lối này"],
+ ["ごせつめい/します。|Tôi xin giải thích","ごしつもん%は/ありますか。|Anh/chị có câu hỏi nào không ạ?","また/いつ/でも/どうぞ。|Cứ đến bất cứ lúc nào nhé"],
+ ["ここ/まで/よく/がんばりました。|Anh/chị đã cố gắng rất tốt đến đây","これ/から/も/よろしく/おねがい/します。|Từ nay về sau cũng mong được giúp đỡ","にほんご%が/すこし/はなせます。|Tôi nói được một chút tiếng Nhật"]
+];
+
+// --- Câu để sắp xếp (ngoài các câu giao tiếp hàng ngày): [ngày mở, câu, nghĩa] ---
+var SENT = [
+ [2,"おはよう/ございます。","Chào buổi sáng."],
+ [4,"ありがとう/ございます。","Cảm ơn."],
+ [10,"よろしく/おねがい/します。","Mong được giúp đỡ."],
+ [13,"わたし%は/ベトナム/じん/です。","Tôi là người Việt Nam."],
+ [27,"これ%は/カード/です。","Đây là cái thẻ."],
+ [27,"これ%は/なん/ですか。","Đây là cái gì?"],
+ [34,"しめきり%は/じゅうにがつ/はつか/です。","Hạn chót là ngày 20 tháng 12."],
+ [37,"これ%は/ビザ/じゃ/ありません。","Đây không phải visa."],
+ [38,"これ%は/パスポート/ですか。","Đây là hộ chiếu phải không ạ?"],
+ [40,"しょるい%を/ください。","Cho tôi hồ sơ."],
+ [41,"しょるい%を/おねがい/します。","Nhờ anh/chị (đưa/nộp) hồ sơ."],
+ [43,"しょるい%を/かきます。","Tôi viết hồ sơ."],
+ [47,"フォーム%を/かいて/ください。","Xin hãy viết mẫu đơn."],
+ [48,"ここ%で/まって/ください。","Xin hãy chờ ở đây."],
+ [50,"まず、/パスポート%を/もって/きて/ください。","Trước tiên, xin mang hộ chiếu đến."],
+ [51,"つぎ/に、/フォーム%を/かいて/ください。","Tiếp theo, xin điền mẫu đơn."],
+ [52,"さいご/に、/けっか%を/まって/ください。","Cuối cùng, xin chờ kết quả."],
+ [55,"かいて/から、/だして/ください。","Viết xong rồi hãy nộp."],
+ [67,"しょめい%を/して/ください。","Xin hãy ký tên."],
+ [67,"それから、/しょるい%を/ていしゅつ/して/ください。","Sau đó, xin hãy nộp hồ sơ."],
+ [68,"きげん%は/じゅうにがつ/はつか/です。","Hạn chót là ngày 20 tháng 12."],
+ [72,"まず、/ビザ%の/きげん%を/かくにん/します。","Trước tiên, tôi kiểm tra hạn visa."],
+ [74,"さいご/に、/いちじ/きょじゅう/カード%を/もらいます。","Cuối cùng, nhận thẻ tạm trú."],
+ [74,"きげん%は/じゅうにがつ/はつか/です/ね。","Hạn chót là ngày 20 tháng 12, đúng không ạ?"]
+];
+
+// --- Tình huống văn phòng: [tình huống, câu ĐÚNG, sai 1, sai 2]. Ngày mở = ngày muộn nhất trong 3 câu. ---
+var SIT = [
+ ["Sáng sớm, chị vào văn phòng và gặp đồng nghiệp. Chị nói:","おはようございます。","こんばんは。","さようなら。"],
+ ["Đồng nghiệp vừa giúp chị việc nhỏ. Chị nói:","ありがとうございます。","どういたしまして。","さようなら。"],
+ ["Đồng nghiệp cảm ơn chị. Chị đáp:","どういたしまして。","ありがとうございます。","はい。"],
+ ["Chị lỡ làm đổ nước ra bàn đồng nghiệp. Chị nói:","ごめんなさい。","ありがとうございます。","おはようございます。"],
+ ["Chị muốn gọi một người để hỏi, chị mở lời:","すみません。","さようなら。","いただきます。"],
+ ["Chị sắp ăn cơm trưa cùng đồng nghiệp. Chị nói:","いただきます。","ごちそうさまでした。","さようなら。"],
+ ["Đồng nghiệp vừa làm xong việc cuối ngày. Chị nói:","おつかれさまです。","おはようございます。","こんにちは。"],
+ ["Chị muốn ra về trước đồng nghiệp. Chị nói:","おさきにしつれいします。","いってきます。","おかえりなさい。"],
+ ["Chị vừa đi gặp khách về, bước vào văn phòng. Chị nói:","ただいまもどりました。","おかえりなさい。","いってきます。"],
+ ["Đồng nghiệp vừa gặp khách về. Chị nói:","おかえりなさい。","ただいまもどりました。","いってきます。"],
+ ["Chị sắp ra ngoài gặp khách. Chị nói:","いってきます。","いってらっしゃい。","おかえりなさい。"],
+ ["Đồng nghiệp bị ốm. Chị chúc:","おだいじに。","おめでとうございます。","ごめんなさい。"],
+ ["Đồng nghiệp được thăng chức. Chị nói:","おめでとうございます。","おだいじに。","さようなら。"],
+ ["Chị gặp đồng nghiệp mới lần đầu. Chị nói:","はじめまして。","おつかれさまです。","さようなら。"],
+ ["Chị nhờ đồng nghiệp làm hộ việc, kết lại bằng:","よろしくおねがいします。","いただきます。","さようなら。"],
+ ["Chị nghe chưa kịp. Chị xin họ nhắc lại:","もういちどおねがいします。","わかりました。","ありがとうございます。"],
+ ["Đồng nghiệp nói quá nhanh. Chị xin họ nói chậm:","ゆっくりおねがいします。","わかりました。","ちょっとまってください。"],
+ ["Chị không hiểu họ nói gì. Chị nói:","わかりません。","わかりました。","おはようございます。"],
+ ["Chị đã hiểu rõ rồi. Chị nói:","わかりました。","わかりません。","ごめんなさい。"],
+ ["Chị đang bận, muốn đồng nghiệp chờ một chút. Chị nói:","ちょっとまってください。","ありがとうございます。","おかえりなさい。"],
+ ["Chị muốn nhờ đồng nghiệp đưa hồ sơ. Chị nói:","しょるいをおねがいします。","しょるいをかきます。","しょるいをだしました。"],
+ ["Chị muốn hỏi \"Đây là cái gì?\". Chị nói:","これはなんですか。","これはカードです。","ここでまちます。"],
+ ["Chị muốn nói \"Cho tôi cà phê\". Chị nói:","コーヒーをください。","トイレはどこですか。","ビールはのみません。"],
+ ["Chị muốn hỏi nhà vệ sinh ở đâu. Chị nói:","トイレはどこですか。","スーパーはどこですか。","ここでとまってください。"],
+ ["Chị muốn hỏi giờ hiện tại. Chị nói:","いまなんじですか。","いまなんがつですか。","ミーティングはくじからです。"],
+ ["Chị muốn hỏi hôm nay là thứ mấy. Chị nói:","きょうはなんようびですか。","しめきりはいつですか。","いまなんじですか。"],
+ ["Chị muốn hỏi hạn nộp hồ sơ là khi nào. Chị nói:","しめきりはいつですか。","きょうはなんようびですか。","いくらですか。"],
+ ["Chị muốn hỏi giá tiền. Chị nói:","いくらですか。","いまなんじですか。","しめきりはいつですか。"],
+ ["Chị muốn nói \"Cho tôi cái này\". Chị nói:","これをください。","あれをください。","それはなんですか。"],
+ ["Chị muốn xin phép hỏi một câu. Chị nói:","しつもんしてもいいですか。","ごちそうさまでした。","ただいまもどりました。"],
+ ["Chị sắp đến trễ cuộc họp. Chị nói:","すみません、おくれます。","ごちそうさまでした。","いってらっしゃい。"],
+ ["Chị muốn nhờ đồng nghiệp viết vào mẫu. Chị nói:","ここにかいてください。","ここにだしてください。","ここでまってください。"],
+ ["Chị muốn bảo họ chờ ở đây. Chị nói:","ここでまってください。","ここにかいてください。","あとでおくってください。"],
+ ["Chị muốn nhờ gửi email sau. Chị nói:","あとでおくってください。","あしたもってきてください。","ここでまってください。"],
+ ["Chị muốn nhờ họ kiểm tra lại. Chị nói:","かくにんおねがいします。","しんせいはおわりました。","またれんらくします。"],
+ ["Chị nói trước tiên cần mang hộ chiếu. Chị mở bằng:","まず、パスポートをもってきてください。","つぎに、フォームをかいてください。","さいごに、けっかをまってください。"],
+ ["Chị nói bước cuối cùng là chờ kết quả. Chị nói:","さいごに、けっかをまってください。","まず、パスポートをもってきてください。","つぎに、フォームをかいてください。"],
+ ["Chị muốn hỏi ai phụ trách. Chị nói:","たんとうはだれですか。","まどぐちはどこですか。","けっかはまだです。"],
+ ["Chị muốn hỏi quầy tiếp nhận ở đâu. Chị nói:","まどぐちはどこですか。","たんとうはだれですか。","トイレはどこですか。"],
+ ["Chị muốn nói kết quả vẫn chưa có. Chị nói:","けっかはまだです。","こうしんはおわりました。","しんせいはおわりました。"],
+ ["Chị muốn nói hồ sơ đã đủ. Chị nói:","ぜんぶそろいました。","ひとつたりません。","ふそくがありました。"],
+ ["Chị muốn nói còn thiếu một giấy. Chị nói:","ひとつたりません。","ぜんぶそろいました。","もんだいはありません。"],
+ ["Chị muốn hỏi hạn chót là khi nào. Chị nói:","きげんはいつですか。","けっかはまだです。","たんとうはだれですか。"],
+ ["Chị muốn xác nhận lại hạn nộp với đồng nghiệp. Chị nói:","きげんはじゅうにがつはつかですね。","けっかはまだです。","ふそくがありました。"],
+ ["Chị muốn hỏi \"Như vậy ổn chưa ạ?\". Chị nói:","だいじょうぶですか。","ありがとうございます。","おはようございます。"],
+ ["Chị muốn nhờ họ nói bằng tiếng Anh. Chị nói:","えいごでおねがいします。","ゆっくりいってください。","もういちどいってください。"],
+ ["Chị không nghe rõ giọng đồng nghiệp. Chị nói:","すみません、きこえません。","すみません、おくれます。","ここまでわかりました。"],
+ ["Chị muốn nhờ giải thích chỗ không hiểu. Chị nói:","せつめいしてください。","わかりました。","よくかくにんしてください。"],
+ ["Chị muốn nói \"Tôi sẽ thử làm\". Chị nói:","やってみます。","がんばりました。","ごあんないします。"],
+ ["Đồng nghiệp vừa chỉ cho chị cách làm. Chị nói:","おしえていただいて、ありがとうございます。","おまたせしました。","しんぱいしないでください。"],
+ ["Chị để đồng nghiệp đợi lâu. Chị nói:","おまたせしました。","たすかりました。","いってきます。"]
+];
+
+// --- Câu điền từ bổ sung (cùng định dạng FILLS, d = ngày mở) ---
+var FILLS2 = [
+ {d:2,s:"おはよう【　】。",vi:"Chào buổi sáng.",a:"ございます",o:["ございます","ください","おねがいします"]},
+ {d:4,s:"ありがとう【　】。",vi:"Cảm ơn.",a:"ございます",o:["ございます","ください","ありません"]},
+ {d:10,s:"よろしく【　】します。",vi:"Mong được giúp đỡ.",a:"おねがい",o:["おねがい","ありがとう","しつれい"]},
+ {d:15,s:"コーヒー【　】ください。",vi:"Cho tôi cà phê.",a:"を",o:["を","の","と"]},
+ {d:16,s:"スーパー【　】どこですか。",vi:"Siêu thị ở đâu ạ?",a:"は",o:["は","を","と"]},
+ {d:23,s:"パスポート【　】みせてください。",vi:"Xin cho xem hộ chiếu.",a:"を",o:["を","の","と"]},
+ {d:24,s:"メール【　】おくります。",vi:"Tôi gửi email.",a:"を",o:["を","と","の"]},
+ {d:31,s:"いま【　】ですか。",vi:"Bây giờ là mấy giờ?",a:"なんじ",o:["なんじ","なんようび","いくら"]},
+ {d:32,s:"きょうは【　】ですか。",vi:"Hôm nay là thứ mấy?",a:"なんようび",o:["なんようび","なんじ","いくら"]},
+ {d:34,s:"しめきりは【　】ですか。",vi:"Hạn chót là khi nào ạ?",a:"いつ",o:["いつ","いくら","だれ"]},
+ {d:44,s:"メールを【　】ます。",vi:"Tôi gửi email.",a:"おくり",o:["おくり","まち","かき"]},
+ {d:45,s:"ビザを【　】します。",vi:"Tôi kiểm tra visa.",a:"かくにん",o:["かくにん","ていしゅつ","しんせい"]},
+ {d:51,s:"【　】、フォームをかいてください。",vi:"Tiếp theo, xin hãy điền mẫu đơn.",a:"つぎに",o:["つぎに","まず","さいごに"]},
+ {d:53,s:"【　】、けっかをまってください。",vi:"Sau đó, xin hãy chờ kết quả.",a:"そのあと",o:["そのあと","まず","さいごに"]},
+ {d:57,s:"しょるいを【　】します。",vi:"Tôi nộp hồ sơ.",a:"ていしゅつ",o:["ていしゅつ","きげん","けっか"]},
+ {d:60,s:"【　】はだれですか。",vi:"Người phụ trách là ai ạ?",a:"たんとう",o:["たんとう","まどぐち","しゃしん"]},
+ {d:61,s:"しゃしん【　】もってきました。",vi:"Tôi đã mang ảnh đến.",a:"を",o:["を","の","と"]},
+ {d:71,s:"もういちど【　】します。",vi:"Xin nhắc lại một lần nữa.",a:"おねがい",o:["おねがい","ありがとう","ごめん"]},
+ {d:75,s:"じゅんびは【　】ましたか。",vi:"Anh/chị chuẩn bị xong chưa ạ?",a:"でき",o:["でき","まち","かき"]},
+ {d:78,s:"おしえて【　】、ありがとうございます。",vi:"Cảm ơn anh/chị đã chỉ dạy.",a:"いただいて",o:["いただいて","ください","もらいます"]}
+];
+
+var DAYS = [null];
+function D(n,t,nw,learn,speak){DAYS[n]={n:n,t:t,nw:nw||[],learn:learn||[],speak:speak||[]};}
+function KL(name,extra){return ['Nghe từng chữ của '+name+', đọc theo to 3 lần','Viết mỗi chữ 3 lần ra giấy, vừa viết vừa đọc to','Che romaji, tự đọc lại cả '+name+' theo thứ tự, rồi đảo thứ tự'].concat(extra||[]);}
+function KS(name,extra){return ['Đọc to '+name+' 5 lần: chậm rồi nhanh dần','Nhìn hình ví dụ, nói từ tương ứng (không nhìn chữ)'].concat(extra||[],['Ghi âm 1 lần đọc, nghe lại và so với giọng mẫu']);}
+function WL(names,extra){return ['Mở thẻ, nghe từng từ ('+names+') rồi đọc theo 3 lần','Chép mỗi từ 2 lần, đọc to từng chữ katakana','Tự hỏi: từ này dùng ở công ty lúc nào? Nói 1 ví dụ bằng tiếng Việt'].concat(extra||[]);}
+function WS(names,extra){return ['Nhìn hình, nói từ trước khi lật thẻ (không nhìn chữ)','Shadowing: nghe từ, nói theo ngay, mỗi từ 5 lần'].concat(extra||[],['Ghi âm '+names+', nghe lại một lần']);}
+function REV(extra){return extra||[];}
+
+D(1,'Làm quen あ・い・う・え・お',[['hira',0,4]],KL('hàng あ'),KS('hàng あ (あ い う え お)',['Học cách dùng app: 3 ô tick = xong 1 ngày, thẻ lật được, bấm 🔊 để nghe']));
+D(2,'Hàng か + chào buổi sáng',[['hira',5,9],['phrase',0]],KL('hàng か',['Mở thẻ おはようございます, nghe 3 lần']),KS('hàng か',['Nói おはようございます 5 lần, như đang chào đồng nghiệp ở cửa văn phòng']));
+D(3,'Hàng さ',[['hira',10,14]],KL('hàng さ',['Chú ý: し đọc "shi", す đọc "su"']),KS('hàng さ'));
+D(4,'Hàng た + cảm ơn',[['hira',15,19],['phrase',2]],KL('hàng た',['Chú ý: ち đọc "chi", つ đọc "tsu"; nghe ありがとうございます 3 lần']),KS('hàng た',['Nói ありがとうございます 5 lần, tưởng tượng đồng nghiệp vừa giúp chị']));
+D(5,'Hàng な',[['hira',20,24]],KL('hàng な'),KS('hàng な'));
+D(6,'Hàng は + xin lỗi',[['hira',25,29],['phrase',3]],KL('hàng は',['Lưu ý: は khi là trợ từ đọc "wa", へ khi là trợ từ đọc "e"; nghe すみません 3 lần']),KS('hàng は',['Nói すみません 5 lần: lúc xin lỗi, lúc xin phép hỏi']));
+D(7,'Ôn tuần 1 + kiểm tra',[],['Lật lại 30 thẻ あ〜は, đánh dấu chữ nào hay nhầm','Viết lại cả 6 hàng từ trí nhớ, rồi đối chiếu bảng','Tick "Tôi có thể…" của tuần 1 trong tab Lộ trình'],['Đọc to cả 6 hàng liên tục, không nhìn romaji','Nói 3 câu chào: おはようございます・ありがとうございます・すみません','Ghi âm cả đoạn, nghe lại']);
+D(8,'Hàng ま + chào cuối ngày',[['hira',30,34],['phrase',1]],KL('hàng ま',['Nghe おつかれさまです 3 lần: dùng khi đồng nghiệp làm xong việc hoặc lúc tan ca']),KS('hàng ま',['Nói おつかれさまです 5 lần với giọng thân thiện']));
+D(9,'や・ゆ・よ và hàng ら',[['hira',35,42]],KL('や・ゆ・よ và hàng ら (8 chữ)',['Dễ nhầm: る/ろ, ね/れ/わ — viết 3 lần mỗi cặp dễ nhầm']),KS('や・ゆ・よ và hàng ら',['Tập phát âm ら hàng: lưỡi chạm nhẹ vòm miệng, giữa "r" và "l"']));
+D(10,'わ・を・ん + nhờ vả',[['hira',43,45],['phrase',4]],KL('わ・を・ん',['を đọc "o", chỉ dùng làm trợ từ; ん đọc "n"; nghe よろしくおねがいします 3 lần']),KS('わ・を・ん',['Nói よろしくおねがいします 5 lần: dùng khi nhờ việc hoặc mới làm quen']));
+D(11,'Âm đục が〜ぞ',[['hira',46,55]],['Quy tắc: thêm dấu ゛ (hai gạch) vào か さ た は để đổi âm: か→が, さ→ざ','Nghe và đọc theo 10 chữ が ぎ ぐ げ ご ざ じ ず ぜ ぞ','Viết mỗi chữ 2 lần: chữ gốc rồi chữ có ゛'],KS('âm đục が〜ぞ',['Đọc cặp đối lập: か-が, さ-ざ, 3 lần']));
+D(12,'Âm đục だ〜ぽ + chào lần đầu',[['hira',56,70],['phrase',5]],['Quy tắc: は→ば (゛) và は→ぱ (゜ vòng tròn nhỏ)','Nghe và đọc theo だ ぢ づ で ど ば び ぶ べ ぼ ぱ ぴ ぷ ぺ ぽ (ぢ, づ ít gặp)','Viết ば và ぱ, so sánh dấu ゛ và ゜'],KS('âm đục だ〜ぽ',['Nói はじめまして 5 lần, cúi đầu nhẹ']));
+D(13,'Âm ghép và っ + tự giới thiệu',[['hira',71,79],['hira',92],['phrase',16]],['Quy tắc âm ghép: chữ to (き し ち…) + ゃ ゅ ょ nhỏ = đọc liền 1 âm (き+ゃ = kya)','Quy tắc っ nhỏ: ngắt một nhịp ngắn trước chữ sau (がっこう = ga-k-ko-u)','Nghe わたしはベトナムじんです。 3 lần, tập viết câu này'],['Đọc to きゃ きゅ きょ しゃ しゅ しょ ちゃ ちゅ ちょ 5 lần','Tự giới thiệu: はじめまして。わたしはベトナムじんです。よろしくおねがいします。','Ghi âm bài tự giới thiệu']);
+D(14,'Ôn tuần 2 + kiểm tra lớn',[['hira',80,91]],['Học nốt âm ghép còn lại: にゃ ひゃ みゃ りゃ… (chỉ cần nhận ra)','Ôn toàn bộ hiragana: đảo thứ tự thẻ, tìm chữ hay nhầm','Tick "Tôi có thể…" của tuần 2'],['Tự giới thiệu 4 câu: はじめまして。わたしは〇〇です(chị tự điền tên)。ベトナムじんです。よろしくおねがいします。','Ghi âm bài tự giới thiệu hoàn chỉnh','Nói 5 câu chào hỏi liền nhau']);
+D(15,'Katakana ア・カ',[['kata',0,9]],KL('katakana hàng ア và カ',['Katakana thường dùng cho từ mượn: nhìn hình emoji để đoán từ']),KS('katakana hàng ア và カ'));
+D(16,'Katakana サ・タ',[['kata',10,19]],KL('katakana hàng サ và タ',['Dễ nhầm: シ/ツ (シ chấm nằm ngang, ツ chấm nằm dọc) — viết mỗi chữ 5 lần']),KS('katakana hàng サ và タ'));
+D(17,'Katakana ナ・ハ',[['kata',20,29]],KL('katakana hàng ナ và ハ'),KS('katakana hàng ナ và ハ'));
+D(18,'Katakana マ + ôn',[['kata',30,34]],KL('katakana hàng マ',['Ôn lại ア〜ハ 15 phút đầu bằng flashcard']),KS('katakana hàng マ'));
+D(19,'Katakana ヤ・ユ・ヨ・ラ',[['kata',35,42]],KL('katakana ヤ・ユ・ヨ và hàng ラ',['Dễ nhầm: ラ/フ, ル/レ']),KS('katakana ヤ・ユ・ヨ và hàng ラ'));
+D(20,'Katakana ワ・ヲ・ン',[['kata',43,45]],KL('katakana ワ・ヲ・ン',['Dễ nhầm: ソ/ン (ソ nét chấm từ trên, ン nét chấm từ bên)','ヲ rất ít dùng, chỉ cần nhận ra']),KS('katakana ワ・ヲ・ン'));
+D(21,'Ôn tuần 3 + kiểm tra',[],['Lật lại 46 thẻ katakana, đánh dấu chữ hay nhầm','Viết lại cả bảng katakana từ trí nhớ','Tick "Tôi có thể…" của tuần 3'],['Đọc to cả bảng katakana, rồi đọc 10 từ ví dụ nhìn hình','Đọc các từ mượn: コーヒー, ホテル, テレビ, メール','Ghi âm, nghe lại']);
+D(22,'Âm đục katakana + ー + 2 từ',[['kata',46,60],['kata',71],['office',8],['office',9]],['Âm đục katakana giống hiragana: thêm ゛ vào カ サ タ ハ','Học ー: kéo dài nguyên âm (カード = "kâ-do")','Học 2 từ: カード (thẻ), サイン (chữ ký)'],WS('カード・サイン'));
+D(23,'Âm bán đục + ッ + 3 từ',[['kata',61,70],['kata',72],['office',0],['office',1],['office',10]],['Học バ〜ボ và パ〜ポ (゛ và ゜)','Học ッ: ngắt nhịp (ベッド)','Học 3 từ: ビザ (visa), パスポート (hộ chiếu), パソコン (máy tính)'],WS('ビザ・パスポート・パソコン'));
+D(24,'ファ・ティ・ディ + 3 từ',[['kata',73,75],['office',3],['office',2],['office',4]],['Học tổ hợp ファ ティ ディ (chữ nhỏ ァ ィ ghép với chữ trước)','Học 3 từ: ファイル (hồ sơ), メール (email), コピー (photocopy)'],WS('ファイル・メール・コピー'));
+D(25,'3 từ: họp, lịch, in ấn',[['office',6],['office',7],['office',5]],WL('ミーティング・スケジュール・プリント'),WS('ミーティング・スケジュール・プリント',['Tập nói: "ミーティングは〇じです" (chỉ thay giờ, chưa cần đúng ngữ pháp)']));
+D(26,'3 từ: mẫu, hệ thống, dữ liệu',[['office',12],['office',13],['office',14]],WL('フォーム・システム・データ',['Tổ hợp フォ: フ + ォ nhỏ → "fo"']),WS('フォーム・システム・データ'));
+D(27,'3 từ + mẫu これは〜です',[['office',11],['office',15],['office',16],['phrase',17],['phrase',18]],['Học レポート, ルール, オンライン','Học mẫu これは〇〇です。(Đây là …) và これはなんですか。(Đây là gì?)','Thay 〇〇 bằng 5 từ công sở, nói to'],['Cầm 5 vật trên bàn: hỏi これはなんですか。rồi tự trả lời これは〇〇です。','Ghi âm 5 cặp hỏi–đáp','Nói to cả 17 từ công sở liên tục']);
+D(28,'Ôn tuần 4 + kiểm tra lớn',[],['Ôn 17 từ công sở bằng flashcard (đảo thứ tự)','Ôn âm đục katakana và ー, ッ, ファ','Tick "Tôi có thể…" của tuần 4'],['Hỏi đáp これはなんですか。/ これは〇〇です。với 10 từ','Nhìn hình, nói 17 từ không nhìn chữ','Ghi âm, nghe lại']);
+D(29,'Số 0–10',[['num',0,10]],['Nghe và đọc theo số 0–10','Mẹo: dùng よん (4), なな (7), きゅう (9) cho dễ nghe, tránh nhầm','Đếm xuôi 0→10, rồi ngược 10→0'],['Đếm số theo thứ tự ngẫu nhiên khi nhìn ngón tay hoặc số điện thoại','Đọc số điện thoại của chị bằng tiếng Nhật','Ghi âm đếm 0–10']);
+D(30,'Số 11–100',[['num',11,19]],['Quy tắc ghép số: じゅう + số lẻ (11 = じゅういち, 25 = にじゅうご)','Nghe và đọc theo 20, 30 … 100','Tự ghép: 12, 18, 35, 47, 64, 99 rồi đối chiếu'],['Đọc 10 số bất kỳ từ 11 đến 99 bằng tiếng Nhật','Đọc số trên màn hình điện thoại hoặc lịch','Ghi âm']);
+D(31,'Giờ: 〜じ, 〜はん',[['num',20,33],['phrase',22]],['Quy tắc: số + じ (いちじ, にじ…). Ngoại lệ: よじ (4), しちじ (7), くじ (9)','Học 〜はん (rưỡi) và hỏi なんじですか。','Học câu ごじまでにおねがいします。(Nhờ làm trước 5 giờ)'],['Hỏi–đáp: なんじですか。→ 〇〇じです。 với 6 giờ khác nhau','Nói 3 deadline: さんじまでに / ごじまでに / じゅうにじまでにおねがいします。','Ghi âm']);
+D(32,'Thứ trong tuần',[['num',34,41]],['Nghe và đọc theo げつようび … にちようび','Mẹo nhớ: 🌙月 🔥火 💧水 🌳木 🪙金 🪨土 ☀️日','Học hỏi なんようびですか。'],['Hỏi–đáp: なんようびですか。→ 〇ようびです。 7 lần','Nói lịch tuần này của chị: mỗi ngày làm gì (chỉ cần nói thứ)','Ghi âm']);
+D(33,'Tháng 1–12',[['num',42,53]],['Quy tắc: số + がつ. Ngoại lệ: しがつ (4), しちがつ (7), くがつ (9)','Nghe và đọc theo 12 tháng','Tự đọc: tháng hiện tại, tháng sinh nhật của chị, tháng nộp hồ sơ gần nhất'],['Đọc 12 tháng liên tục, 3 vòng','Nói: 〇がつです cho 5 tháng ngẫu nhiên','Ghi âm']);
+D(34,'Ngày trong tháng + hạn nộp',[['num',54,65],['phrase',21]],['Ngày 1–10 và 20 đọc riêng: ついたち, ふつか … とおか, はつか','Học mẫu しめきりはじゅうにがつはつかです。(Hạn chót là 20/12)','Thay tháng và ngày để tạo 5 câu khác'],['Nói 5 câu hạn nộp khác nhau: しめきりは〇がつ〇にちです。','Nghe và nhại câu mẫu 5 lần','Ghi âm']);
+D(35,'Ôn tuần 5 + kiểm tra',[],['Ôn flashcard số, giờ, thứ, tháng, ngày','Tự viết 3 hạn nộp thật bằng chữ Nhật, kiểm tra bằng thẻ','Tick "Tôi có thể…" của tuần 5'],['Nói trọn: しめきりは〇がつ〇にち、〇ようびです。〇じまでにおねがいします。','Ghi âm 3 deadline khác nhau','Nghe lại, đối chiếu thẻ']);
+D(36,'Mẫu A は B です',[],['Công thức: A は B です (A là B). Lưu ý は đọc "wa"','Ví dụ: わたしはベトナムじんです。これはビザです。しめきりはきんようびです。','Thay B bằng 5 từ đã học (カード, パスポート, レポート…)'],['Nói 10 câu A は B です với từ công sở','Nhìn hình, nói câu: これは〇〇です。','Ghi âm']);
+D(37,'じゃありません (không phải)',[['phrase',25]],['Công thức: A は B じゃありません (A không phải B)','Nghe ビザじゃありません。3 lần','Biến 5 câu của hôm qua thành câu phủ định'],['Hỏi–đáp: これはビザですか。→ いいえ、ビザじゃありません。パスポートです。','Nói 5 cặp câu khẳng định/phủ định','Ghi âm']);
+D(38,'Hỏi với か',[['phrase',27],['phrase',23],['phrase',24]],['Thêm か cuối câu = câu hỏi (です → ですか)','Học đáp: はい、そうです。/ いいえ、ちがいます。','Tự hỏi–đáp 5 cặp với đồ vật trên bàn'],['Đóng 2 vai: người hỏi và người trả lời, 5 lượt','Hỏi これはパスポートですか。rồi trả lời đúng/sai','Ghi âm']);
+D(39,'これ・それ・あれ',[],['これ = cái này (gần chị), それ = cái đó (gần người nghe), あれ = cái kia (xa cả hai)','Chỉ vào vật ở 3 khoảng cách, nói これ/それ/あれ','Hỏi それはなんですか。あれはなんですか。'],['Chỉ 6 vật bất kỳ: nói これ/それ/あれ + はなんですか。','Hỏi–đáp với 3 vật gần, 3 vật xa','Ghi âm']);
+D(40,'〜をください',[['phrase',19]],['Mẫu: N をください = cho tôi N','Ví dụ: しょるいをください。ビザをください。','Biến 5 từ công sở thành câu ください'],['Nói to 10 câu: 〇〇をください。','Đóng vai: xin đồng nghiệp đưa giấy tờ','Ghi âm']);
+D(41,'〜をおねがいします + chờ',[['phrase',20],['phrase',10]],['Mẫu: N をおねがいします = nhờ anh/chị (làm) N, lịch sự hơn ください','Học ちょっとまってください。(Xin chờ một chút)','So sánh ください và おねがいします qua 5 ví dụ'],['Nói: しょるいをおねがいします。コピーをおねがいします。','Nói ちょっとまってください。khi cần nghĩ','Ghi âm']);
+D(42,'Ôn tuần 6 + kiểm tra',[],['Ôn flashcard câu giao tiếp tuần 6','Viết 5 câu: です, じゃありません, か, ください, おねがいします','Tick "Tôi có thể…" của tuần 6'],['Hỏi–đáp 10 lượt với đồ vật trong văn phòng','Nhờ đồng nghiệp: 〇〇をおねがいします。ちょっとまってください。','Ghi âm đoạn hội thoại ngắn']);
+D(43,'Động từ: かきます・だします',[['verb',0],['verb',1]],['Đuôi ます = dạng lịch sự dùng ở công sở','Nghe かきます (viết) và だします (nộp), đọc theo 3 lần','Mẫu N を V ます: しょるいをかきます。しょるいをだします。'],['Nói 5 câu với かきます và だします (thay danh từ)','Làm động tác viết và nộp khi nói','Ghi âm']);
+D(44,'Động từ: まちます・おくります',[['verb',2],['verb',3]],['Nghe まちます (chờ) và おくります (gửi)','Mẫu: ここでまちます。メールをおくります。','Ôn かきます, だします bằng flashcard'],['Nói 5 câu với まちます và おくります','Nói liền 4 động từ đã học','Ghi âm']);
+D(45,'Động từ: もってきます・かくにんします',[['verb',4],['verb',5]],['Nghe もってきます (mang đến) và かくにんします (xác nhận)','Mẫu: パスポートをもってきます。ビザをかくにんします。','Ôn 4 động từ trước bằng flashcard'],['Nói 6 động từ liền nhau, mỗi động từ 1 danh từ','Nói 3 câu hoàn chỉnh với 3 động từ','Ghi âm']);
+D(46,'もらいます + N を V ます',[['verb',6]],['Học もらいます (nhận): カードをもらいます。','Lập bảng 7 động từ × danh từ phù hợp (しょるい, メール, パスポート…)','Đặt 7 câu N を V ます'],['Nói 7 câu N を V ます','Đóng vai kể: "tôi làm gì với hồ sơ" bằng 3 câu','Ghi âm']);
+D(47,'Vてください (1): かいて・だして',[],['Quy tắc dạng て: かきます→かいて, だします→だして','Mẫu: Vてください = xin hãy làm V','Ví dụ: フォームをかいてください。しょるいをだしてください。'],['Nói to 5 câu Vてください với かいて và だして','Đóng vai: hướng dẫn đồng nghiệp điền và nộp mẫu','Ghi âm']);
+D(48,'Vてください (2): 4 động từ còn lại',[],['Dạng て: まって, おくって, もってきて, かくにんして, (もらって)','Mẫu: ここでまってください。メールをおくってください。','Ôn tất cả 7 dạng て bằng thẻ động từ (mặt sau có dạng て)'],['Nói 7 câu Vてください, mỗi động từ 1 câu','Hướng dẫn đồng nghiệp: mang hộ chiếu → viết → nộp → chờ','Ghi âm']);
+D(49,'Ôn tuần 7 + kiểm tra',[],['Ôn 7 động từ và dạng て bằng flashcard','Viết 7 câu Vてください đúng thứ tự công việc','Tick "Tôi có thể…" của tuần 7'],['Nói trọn 7 câu Vてください liên tục','Ghi âm và nghe lại','Hướng dẫn 1 đồng nghiệp tưởng tượng làm 1 việc nhỏ (3 bước, chưa cần nối)']);
+D(50,'まず (trước tiên)',[['phrase',11]],['まず = trước tiên, mở đầu quy trình','Mẫu: まず、パスポートをもってきてください。','Đặt 5 câu mở đầu bằng まず'],['Nói 5 câu mở đầu bằng まず','Nhìn hình, mở đầu quy trình bằng まず','Ghi âm']);
+D(51,'つぎに (tiếp theo)',[['phrase',12]],['つぎに = tiếp theo','Nối 2 câu: まず…、つぎに…','Đặt 5 cặp câu まず + つぎに'],['Nói liền 2 bước: まず、フォームをかいてください。つぎに、サインをしてください。','Làm 5 cặp câu','Ghi âm']);
+D(52,'さいごに (cuối cùng)',[['phrase',15]],['さいごに = cuối cùng','Nối 3 câu: まず → つぎに → さいごに','Ví dụ: まず、かいてください。つぎに、だしてください。さいごに、まってください。'],['Nói trọn 3 bước 3 lần','Thử 3 quy trình khác nhau','Ghi âm']);
+D(53,'そのあと (sau đó)',[['phrase',13]],['そのあと = sau đó','Thay つぎに bằng そのあと trong 3 câu cũ','Ôn まず・つぎに・さいごに'],['Nói 4 bước: まず → つぎに → そのあと → さいごに','Làm 2 quy trình khác nhau','Ghi âm']);
+D(54,'それから (và sau đó)',[['phrase',14]],['それから = và sau đó (nối thêm bước)','So sánh つぎに / そのあと / それから: dùng được thay nhau trong nhiều tình huống','Viết 1 quy trình 5 bước bằng cả 5 từ nối'],['Nói quy trình 5 bước, ghi âm','Nghe lại, đếm xem ngắt câu có ổn không','Làm lại lần 2 cho trơn hơn']);
+D(55,'Vてから (sau khi …)',[['phrase',26]],['Mẫu: Vて + から = sau khi làm V, thì …','Ví dụ: かいてから、だしてください。','Tạo 5 câu Vてから'],['Nói 5 câu Vてから','Hướng dẫn: かくにんしてから、おくってください。','Ghi âm']);
+D(56,'Ôn tuần 8 + kiểm tra',[],['Ôn 5 từ nối và Vてから bằng flashcard','Viết 1 quy trình 3 bước, tự đọc to','Tick "Tôi có thể…" của tuần 8'],['Nói quy trình: まず、パスポートをもってきてください。つぎに、フォームをかいてください。さいごに、しょるいをだしてください。','Ghi âm, nghe lại, đánh dấu chỗ vấp','Làm lại cho trơn']);
+D(57,'Từ hồ sơ: しょるい・しんせい・ていしゅつ',[['docs',0],['docs',1],['docs',2]],WL('しょるい・しんせい・ていしゅつ'),WS('しょるい・しんせい・ていしゅつ',['Đặt câu: しょるいをていしゅつします。']));
+D(58,'Từ hồ sơ: きげん・ビザ・ワークパーミット',[['docs',3],['docs',4],['docs',5]],WL('きげん・ビザ・ワークパーミット'),WS('きげん・ビザ・ワークパーミット',['Đặt câu: ワークパーミットのきげんは〇がつ〇にちです。']));
+D(59,'Từ hồ sơ: thẻ tạm trú・gia hạn・kết quả',[['docs',6],['docs',7],['docs',8]],WL('いちじきょじゅうカード・こうしん・けっか'),WS('いちじきょじゅうカード・こうしん・けっか',['Đọc chậm いちじきょじゅうカード 5 lần (từ dài!)']));
+D(60,'Từ hồ sơ: người phụ trách・quầy・hộ chiếu',[['docs',9],['docs',10],['docs',11]],WL('たんとう・まどぐち・パスポート'),WS('たんとう・まどぐち・パスポート'));
+D(61,'Từ hồ sơ: ảnh・ký tên・giấy chứng nhận',[['docs',12],['docs',13],['docs',14]],WL('しゃしん・しょめい・しょうめいしょ'),WS('しゃしん・しょめい・しょうめいしょ'));
+D(62,'Ôn 15 từ hồ sơ + đặt câu',[],['Ôn 15 từ hồ sơ bằng flashcard, đảo thứ tự','Đặt 8 câu: しょるいを…, きげんは…, けっかを…','Hỏi đồng nghiệp Nhật 1–2 thuật ngữ công ty đang dùng [NEED INFO: thuật ngữ công ty chị đang dùng]'],['Nói 15 từ liên tục nhìn hình','Nói 5 câu có từ hồ sơ','Ghi âm']);
+D(63,'Ôn tuần 9 + kiểm tra',[],['Ôn tất cả từ hồ sơ + động từ + từ nối','Ghi thuật ngữ công ty thực tế vào sổ [NEED INFO: thuật ngữ công ty chị đang dùng]','Tick "Tôi có thể…" của tuần 9'],['Nói 1 câu cho mỗi từ hồ sơ','Ghi âm và nghe lại','Nhờ đồng nghiệp tiếng Nhật nghe 1 phút và góp ý (nếu chị muốn)']);
+D(64,'Trợ từ と (và)',[],['と = và, nối 2 danh từ: パスポートとしゃしん','Ví dụ: しょるいとパスポートをもってきてください。','Đặt 5 câu có と'],['Nói 5 câu có と','Liệt kê giấy tờ cần mang bằng と','Ghi âm']);
+D(65,'Trợ từ の (của)',[],['の = của, nối 2 danh từ: ビザのきげん','Ví dụ: いちじきょじゅうカードのけっか。ワークパーミットのしんせい。','Đặt 5 câu có の'],['Nói 5 cụm danh từ có の','Hỏi: ビザのきげんはいつですか。(chưa cần chính xác)','Ghi âm']);
+D(66,'Kịch bản A · câu 1–2',[['script',0],['script',1]],['Nghe câu 1: まず、パスポートとしゃしんをもってきてください。','Nghe câu 2: つぎに、フォームをかいてください。','Tìm trong 2 câu: từ nối, trợ từ と, động từ dạng て'],['Nói câu 1–2, mỗi câu 5 lần, nhìn chữ','Nói lại không nhìn chữ','Ghi âm']);
+D(67,'Kịch bản A · câu 3–4',[['script',2],['script',3]],['Nghe câu 3: しょめいをしてください。','Nghe câu 4: それから、しょるいをていしゅつしてください。','Ôn câu 1–2 trước khi nối'],['Nói câu 1–4 liên tục 3 lần','Nói câu 3–4 không nhìn chữ','Ghi âm']);
+D(68,'Kịch bản A · câu 5–6',[['script',4],['script',5]],['Nghe câu 5: きげんはじゅうにがつはつかです。','Nghe câu 6: さいごに、けっかをまってください。','Thay きげん (ngày 20/12) bằng ngày khác, nói 3 lần'],['Nói trọn 6 câu, nhìn chữ','Nói trọn 6 câu, không nhìn chữ','Ghi âm']);
+D(69,'Ôn Kịch bản A',[],['Ôn 6 câu A bằng flashcard (xem nghĩa, nói câu Nhật)','Ôn kịch bản: ghép đúng thứ tự 6 câu (bài tập kiểm tra)','Sửa chỗ hay vấp'],['Nói trọn Kịch bản A 3 lần, mỗi lần nhanh dần','Đóng vai: hướng dẫn 1 đồng nghiệp tưởng tượng nộp hồ sơ GPLĐ','Ghi âm lần cuối']);
+D(70,'Kiểm tra lớn: Kịch bản A',[],['Ôn nhanh 6 câu A','Ôn từ hồ sơ + thứ tự câu','Tick "Tôi có thể…" của tuần 10'],['Nói trọn Kịch bản A không nhìn chữ','Ghi âm và nghe lại','So với bản ghi âm ngày 68, tiến bộ thế nào?']);
+D(71,'4 câu cứu nguy',[['phrase',6],['phrase',7],['phrase',8],['phrase',9]],['Học 4 câu: もういちどおねがいします (nhắc lại) · ゆっくりおねがいします (nói chậm) · わかりません (không hiểu) · わかりました (đã hiểu)','Nghe từng câu 3 lần','Tình huống: đồng nghiệp nói nhanh, chị dùng câu nào?'],['Nói 4 câu cứu nguy 5 lần, giọng tự nhiên','Đóng vai: nghe 1 câu nhanh → もういちどおねがいします。','Ghi âm']);
+D(72,'Kịch bản B · câu 1–2',[['script',6],['script',7]],['Nghe câu B1: まず、ビザのきげんをかくにんします。','Nghe câu B2: つぎに、しょるいをかいてください。','So sánh với Kịch bản A: câu B1 là chị làm (〜ます), B2 là nhờ người khác'],['Nói câu B1–B2, mỗi câu 5 lần, nhìn chữ','Nói lại không nhìn chữ','Ghi âm']);
+D(73,'Kịch bản B · câu 3–4',[['script',8],['script',9]],['Nghe câu B3: それから、しょるいをていしゅつしてください。','Nghe câu B4: そのあと、けっかをまってください。','Ôn B1–B2'],['Nói B1–B4 liên tục 3 lần','Nói B3–B4 không nhìn chữ','Ghi âm']);
+D(74,'Kịch bản B · câu 5 + xác nhận lại',[['script',10],['script',11],['script',12]],['Nghe câu B5: さいごに、いちじきょじゅうカードをもらいます。','Học câu xác nhận lại: きげんはじゅうにがつはつかですね。 / だいじょうぶですか。 [cần xác nhận với đồng nghiệp Nhật]','Thử dùng: nói xong một bước, hỏi xác nhận'],['Nói trọn 5 câu B','Thêm câu xác nhận sau câu hạn','Ghi âm']);
+D(75,'Ghép A + B + cứu nguy',[],['Ôn A và B bằng flashcard','Lên danh sách khác biệt: A (nộp hồ sơ lần đầu) và B (gia hạn)','Tập chuyển kịch bản theo yêu cầu: "A" hoặc "B"'],['Đóng vai: đồng nghiệp ngắt lời, chị dùng câu cứu nguy rồi nói tiếp','Nói A rồi B liên tục','Ghi âm']);
+D(76,'Ôn tổng Kịch bản A, B',[],['Ôn toàn bộ kịch bản + từ hồ sơ + từ nối','Làm bài ôn ghép từ với hình','Tick "Tôi có thể…" của tuần 11'],['Nói A, B không nhìn chữ','Thêm xác nhận lại sau mỗi 2 câu','Ghi âm']);
+D(77,'Kiểm tra lớn: Kịch bản B',[],['Ôn nhanh B và cứu nguy','Ôn thứ tự câu A, B','Tick "Tôi có thể…" của tuần 11'],['Nói trọn B không nhìn chữ','Dùng ít nhất 1 câu cứu nguy trong lúc nói','Ghi âm và nghe lại']);
+D(78,'Nghe lại bản ghi âm',[],['Nghe lại bản ghi âm ngày 70 và 77','Ghi ra 5 lỗi hay gặp (phát âm, ngắt câu, thiếu trợ từ…)','Chọn 3 lỗi nặng nhất để sửa'],['Luyện lại 3 câu lỗi, mỗi câu 10 lần','Ghi âm lại 3 câu đó','So sánh bản cũ và mới']);
+D(79,'Sửa lỗi',[],['Sửa tiếp các lỗi còn lại','Hỏi 1 người tiếng Nhật (hoặc nghe giọng mẫu) so sánh','Ôn các từ hay quên bằng flashcard'],['Nói lại A và B với lỗi đã sửa','Ghi âm bản mới','Nghe và đánh dấu chỗ còn vấp']);
+D(80,'Viết Kịch bản C từ việc thật',[],['Chọn 1 việc thật mà chị hay hướng dẫn [NEED INFO: chị chọn việc thật nào làm Kịch bản C]','Viết kịch bản 5–7 câu: dùng まず・つぎに・それから・さいごに, kịch bản mẫu A, B để tham khảo','Kiểm tra từng câu với flashcard và danh sách từ'],['Nói thử câu 1–3 của Kịch bản C','Ghi lại chỗ chưa biết từ','Tra từ còn thiếu']);
+D(81,'Luyện Kịch bản C',[],['Hoàn thiện Kịch bản C, kiểm tra ngữ pháp','Tạo flashcard riêng cho từ mới (viết ra giấy)','Ôn kịch bản A, B nhanh'],['Nói trọn Kịch bản C nhìn chữ','Nói lại không nhìn chữ','Ghi âm']);
+D(82,'Role-play 1',[],['Ôn kịch bản A, B, C bằng flashcard','Chuẩn bị tình huống: đồng nghiệp hỏi về hồ sơ của họ','Nhắc lại 4 câu cứu nguy'],['Role-play: hướng dẫn đồng nghiệp (người thật hoặc tự đóng 2 vai) theo Kịch bản A','Dùng câu cứu nguy khi cần','Ghi âm cả buổi']);
+D(83,'Role-play 2 + ôn',[],['Nghe lại bản ghi âm role-play 1, ghi 3 điểm cần sửa','Ôn từ hồ sơ và từ nối bằng flashcard','Chuẩn bị bài kiểm tra cuối khoá'],['Role-play: Kịch bản B hoặc C, có người ngắt lời','Dùng câu xác nhận lại','Ghi âm và so với role-play 1']);
+D(84,'Kiểm tra cuối khoá 🎉',[],['Ôn nhanh tất cả: chữ cái, 17 từ, số, động từ, từ hồ sơ, kịch bản','Làm bài kiểm tra cuối khoá','Tick "Tôi có thể…" của tuần 12'],['Nói trọn Kịch bản A, B (hoặc C) không nhìn chữ','Ghi âm bản cuối cùng','Nghe lại bản ghi âm ngày 1 (nếu có) và bản hôm nay: chị đã đi được bao xa!']);
+
+/* =====================================================================
+   HỘI THOẠI TÌNH HUỐNG (shadowing)
+   T = đồng nghiệp Nhật (たなかさん), R = chị. {ten} = tên của chị (đổi trong tab Tiến độ).
+   Mỗi dòng: [ai nói, câu tiếng Nhật, nghĩa tiếng Việt]
+   Câu do Claude soạn, cần đồng nghiệp Nhật/giáo viên đọc lại [cần xác nhận].
+   ===================================================================== */
+var DIALOGS = [
+{id:'chao',day:14,em:'🌅',t:'Chào buổi sáng ở văn phòng',intro:'Sáng vào công ty, gặp đồng nghiệp Nhật lần đầu.',lines:[
+ ['T','おはようございます。','Chào buổi sáng.'],
+ ['R','おはようございます。','Chào buổi sáng.'],
+ ['T','おつかれさまです。','Chào chị (câu chào quen thuộc ở công sở).'],
+ ['R','おつかれさまです。','Chào anh.'],
+ ['T','はじめまして。たなかです。','Rất vui được gặp. Tôi là Tanaka.'],
+ ['R','はじめまして。{ten}です。ベトナムじんです。','Rất vui được gặp. Tôi là {ten}. Tôi là người Việt Nam.'],
+ ['T','よろしくおねがいします。','Mong được giúp đỡ.'],
+ ['R','よろしくおねがいします。','Mong được giúp đỡ.'],
+ ['T','じゃあ、あとで。','Vậy, lát nữa gặp lại.'],
+ ['R','はい、わかりました。','Vâng, tôi hiểu rồi.']]},
+{id:'hannop',day:35,em:'⏳',t:'Hỏi hạn nộp hồ sơ và xác nhận lại',intro:'Chị hỏi hạn nộp, nhắc lại để chắc chắn.',lines:[
+ ['R','たなかさん、すみません。','Anh Tanaka, xin lỗi (cho tôi hỏi).'],
+ ['T','はい、なんですか。','Vâng, chuyện gì vậy?'],
+ ['R','しょるいのしめきりは、いつですか。','Hạn nộp hồ sơ là khi nào ạ?'],
+ ['T','しめきりは、じゅうにがつはつかです。','Hạn chót là ngày 20 tháng 12.'],
+ ['R','じゅうにがつはつか、ですね。','Ngày 20 tháng 12, đúng không ạ?'],
+ ['T','はい、そうです。','Vâng, đúng vậy.'],
+ ['R','なんじまでですか。','Đến mấy giờ ạ?'],
+ ['T','ごじまでにおねがいします。','Nhờ chị nộp trước 5 giờ.'],
+ ['R','わかりました。ごじまでに、だします。','Tôi hiểu rồi. Tôi sẽ nộp trước 5 giờ.'],
+ ['T','よろしくおねがいします。','Nhờ chị nhé.'],
+ ['R','はい、ありがとうございます。','Vâng, cảm ơn anh.']]},
+{id:'hen',day:35,em:'📅',t:'Hẹn và đổi lịch đi nộp hồ sơ',intro:'Chị hẹn ngày giờ nộp hồ sơ, rồi đồng nghiệp xin đổi giờ.',lines:[
+ ['R','たなかさん、ていしゅつのひを、かくにんします。','Anh Tanaka, tôi xác nhận ngày nộp hồ sơ.'],
+ ['R','かようびは、どうですか。','Thứ Ba thì thế nào ạ?'],
+ ['T','かようびは、ちょっと…。もくようびはどうですか。','Thứ Ba thì hơi khó… Thứ Năm thì sao?'],
+ ['R','もくようび、ですね。なんじですか。','Thứ Năm nhé. Mấy giờ ạ?'],
+ ['T','じゅうじはんです。','10 giờ rưỡi.'],
+ ['R','じゅうじはん、ですね。わかりました。','10 giờ rưỡi nhé. Tôi hiểu rồi.'],
+ ['T','すみません、じゅうにじにかえてください。','Xin lỗi, nhờ chị đổi sang 12 giờ.'],
+ ['R','じゅうにじ、ですね。わかりました。','12 giờ nhé. Tôi hiểu rồi.'],
+ ['T','ありがとうございます。','Cảm ơn chị.'],
+ ['R','いいえ、だいじょうぶです。','Không có gì, không sao ạ.']]},
+{id:'giayto',day:42,em:'🗂️',t:'Nhờ đưa giấy tờ và photocopy',intro:'Chị xin hộ chiếu, ảnh và nhờ photocopy.',lines:[
+ ['R','おつかれさまです。たなかさん、ちょっとおねがいします。','Chào anh. Anh Tanaka, tôi nhờ anh một chút.'],
+ ['T','はい、なんですか。','Vâng, chuyện gì vậy?'],
+ ['R','パスポートとしゃしんをください。','Cho tôi hộ chiếu và ảnh.'],
+ ['T','はい、どうぞ。','Vâng, đây ạ.'],
+ ['R','ありがとうございます。しゃしんは、これですか。','Cảm ơn. Ảnh là cái này phải không ạ?'],
+ ['T','はい、そうです。','Vâng, đúng vậy.'],
+ ['R','コピーをおねがいします。','Nhờ anh photocopy giúp.'],
+ ['T','はい、ちょっとまってください。','Vâng, xin chờ một chút.'],
+ ['R','はい、まちます。','Vâng, tôi chờ.'],
+ ['T','どうぞ、コピーです。','Đây, bản photocopy.'],
+ ['R','ありがとうございます。','Cảm ơn anh.']]},
+{id:'ketqua',day:63,em:'✅',t:'Báo kết quả hồ sơ giấy phép lao động',intro:'Có kết quả giấy phép lao động, chị báo và nhắc bước tiếp theo.',lines:[
+ ['R','たなかさん、おつかれさまです。','Anh Tanaka, chào anh.'],
+ ['T','おつかれさまです。','Chào chị.'],
+ ['R','ワークパーミットのけっかが、きました。','Kết quả giấy phép lao động đã có rồi ạ.'],
+ ['T','そうですか。どうでしたか。','Vậy à. Thế nào ạ?'],
+ ['R','はい、だいじょうぶです。','Vâng, ổn ạ.'],
+ ['T','よかったです。つぎは、なんですか。','Tốt quá. Bước tiếp theo là gì ạ?'],
+ ['R','つぎに、いちじきょじゅうカードのしんせいをします。','Tiếp theo, tôi làm thủ tục thẻ tạm trú.'],
+ ['T','しょるいは、ありますか。','Hồ sơ có sẵn chưa ạ?'],
+ ['R','しょるいはあります。しゃしんをもってきてください。','Hồ sơ có rồi. Xin anh mang ảnh đến.'],
+ ['T','わかりました。あしたもってきます。','Tôi hiểu rồi. Ngày mai tôi mang đến.'],
+ ['R','ありがとうございます。よろしくおねがいします。','Cảm ơn anh. Nhờ anh nhé.']]},
+{id:'cuunguy',day:71,em:'🆘',t:'Nghe không kịp: dùng câu cứu nguy',intro:'Đồng nghiệp nói nhanh, chị dùng 4 câu cứu nguy để nghe rõ.',lines:[
+ ['T','あした、まどぐちでしょるいをていしゅつして、そのあとしゃしんをとって、さいごにしょめいをしてください。','Ngày mai, nộp hồ sơ ở quầy, sau đó chụp ảnh, cuối cùng ký tên nhé.'],
+ ['R','すみません。もういちどおねがいします。','Xin lỗi. Xin nhắc lại một lần nữa.'],
+ ['T','あした、まどぐちでしょるいをていしゅつしてください。','Ngày mai, hãy nộp hồ sơ ở quầy.'],
+ ['R','ゆっくりおねがいします。','Xin nói chậm lại.'],
+ ['T','はい。あした、まどぐちで、しょるいを、ていしゅつしてください。','Vâng. Ngày mai, ở quầy, hồ sơ, hãy nộp.'],
+ ['R','わかりました。あした、まどぐちで、しょるいをていしゅつします。','Tôi hiểu rồi. Ngày mai tôi nộp hồ sơ ở quầy.'],
+ ['T','そのあと、しゃしんをとってください。','Sau đó, hãy chụp ảnh.'],
+ ['R','わかりません。「とって」は、なんですか。','Tôi không hiểu. "とって" là gì ạ?'],
+ ['T','しゃしんです。カメラでとります。','Là ảnh. Chụp bằng máy ảnh.'],
+ ['R','わかりました。しゃしんですね。ありがとうございます。','Tôi hiểu rồi, là chụp ảnh nhé. Cảm ơn anh.'],
+ ['T','さいごに、しょめいをしてください。','Cuối cùng, hãy ký tên.'],
+ ['R','わかりました。しょめいですね。だいじょうぶです。','Tôi hiểu rồi, là ký tên nhé. Ổn ạ.']]},
+{id:'gpld',day:68,em:'🪪',t:'Hướng dẫn nộp hồ sơ giấy phép lao động',intro:'Kịch bản A mở rộng: chị hướng dẫn đồng nghiệp từng bước.',lines:[
+ ['R','たなかさん、ワークパーミットのしんせいを、せつめいします。','Anh Tanaka, tôi sẽ giải thích thủ tục xin giấy phép lao động.'],
+ ['T','はい、おねがいします。','Vâng, nhờ chị.'],
+ ['R','まず、パスポートとしゃしんをもってきてください。','Trước tiên, xin mang hộ chiếu và ảnh đến.'],
+ ['T','パスポートとしゃしん、ですね。わかりました。','Hộ chiếu và ảnh nhé. Tôi hiểu rồi.'],
+ ['R','つぎに、フォームをかいてください。','Tiếp theo, xin điền mẫu đơn.'],
+ ['T','フォームは、どこですか。','Mẫu đơn ở đâu ạ?'],
+ ['R','メールをおくります。ちょっとまってください。','Tôi sẽ gửi email. Xin chờ một chút.'],
+ ['T','はい、まちます。','Vâng, tôi chờ.'],
+ ['R','しょめいをしてください。それから、しょるいをていしゅつしてください。','Xin ký tên. Sau đó, xin nộp hồ sơ.'],
+ ['T','きげんは、いつですか。','Hạn là khi nào ạ?'],
+ ['R','きげんは、じゅうにがつはつかです。','Hạn là ngày 20 tháng 12.'],
+ ['T','じゅうにがつはつか、ですね。','Ngày 20 tháng 12, đúng không ạ?'],
+ ['R','はい、そうです。さいごに、けっかをまってください。','Vâng, đúng vậy. Cuối cùng, xin chờ kết quả.'],
+ ['T','わかりました。ありがとうございます。','Tôi hiểu rồi. Cảm ơn chị.'],
+ ['R','だいじょうぶですか。','Như vậy ổn chưa ạ?'],
+ ['T','はい、だいじょうぶです。','Vâng, ổn ạ.']]},
+{id:'giahan',day:74,em:'🔄',t:'Hướng dẫn gia hạn visa / thẻ tạm trú',intro:'Kịch bản B mở rộng: chị hướng dẫn quy trình gia hạn.',lines:[
+ ['R','たなかさん、ビザのこうしんを、せつめいします。','Anh Tanaka, tôi sẽ giải thích thủ tục gia hạn visa.'],
+ ['T','はい、おねがいします。','Vâng, nhờ chị.'],
+ ['R','まず、ビザのきげんをかくにんします。','Trước tiên, tôi kiểm tra hạn visa.'],
+ ['T','きげんは、じゅうにがつはつかです。','Hạn là ngày 20 tháng 12.'],
+ ['R','じゅうにがつはつか、ですね。つぎに、しょるいをかいてください。','Ngày 20 tháng 12 nhé. Tiếp theo, xin điền hồ sơ.'],
+ ['T','しょるいは、なんですか。','Hồ sơ là những giấy nào ạ?'],
+ ['R','フォームとしょうめいしょです。','Là mẫu đơn và giấy chứng nhận.'],
+ ['T','しょうめいしょ、ですね。わかりました。','Giấy chứng nhận nhé. Tôi hiểu rồi.'],
+ ['R','それから、しょるいをていしゅつしてください。','Sau đó, xin nộp hồ sơ.'],
+ ['T','まどぐちは、どこですか。','Quầy tiếp nhận ở đâu ạ?'],
+ ['R','まどぐちは、メールでおくります。','Tôi sẽ gửi vị trí quầy qua email.'],
+ ['T','ありがとうございます。そのあと、どうしますか。','Cảm ơn chị. Sau đó thì làm thế nào ạ?'],
+ ['R','そのあと、けっかをまってください。さいごに、いちじきょじゅうカードをもらいます。','Sau đó, xin chờ kết quả. Cuối cùng, nhận thẻ tạm trú.'],
+ ['T','わかりました。','Tôi hiểu rồi.'],
+ ['R','だいじょうぶですか。','Như vậy ổn chưa ạ?'],
+ ['T','はい、だいじょうぶです。ありがとうございます。','Vâng, ổn ạ. Cảm ơn chị.']]}
+];
+DIALOGS.sort(function(a,b){return a.day-b.day;});
+
+/* Romaji (Hepburn) cho từng câu, đúng thứ tự với DIALOGS[..].lines. は = wa, を = o khi là trợ từ. {ten} tự đổi từ tên katakana. [cần xác nhận] cùng với câu tiếng Nhật. */
+var ROMAJI = {
+chao:['Ohayō gozaimasu.','Ohayō gozaimasu.','Otsukaresama desu.','Otsukaresama desu.','Hajimemashite. Tanaka desu.','Hajimemashite. {ten} desu. Betonamu jin desu.','Yoroshiku onegai shimasu.','Yoroshiku onegai shimasu.','Jā, ato de.','Hai, wakarimashita.'],
+hannop:['Tanaka san, sumimasen.','Hai, nan desu ka.','Shorui no shimekiri wa, itsu desu ka.','Shimekiri wa, jūnigatsu hatsuka desu.','Jūnigatsu hatsuka, desu ne.','Hai, sō desu.','Nanji made desu ka.','Goji made ni onegai shimasu.','Wakarimashita. Goji made ni, dashimasu.','Yoroshiku onegai shimasu.','Hai, arigatō gozaimasu.'],
+hen:['Tanaka san, teishutsu no hi o, kakunin shimasu.','Kayōbi wa, dō desu ka.','Kayōbi wa, chotto… Mokuyōbi wa dō desu ka.','Mokuyōbi, desu ne. Nanji desu ka.','Jūji han desu.','Jūji han, desu ne. Wakarimashita.','Sumimasen, jūniji ni kaete kudasai.','Jūniji, desu ne. Wakarimashita.','Arigatō gozaimasu.','Iie, daijōbu desu.'],
+giayto:['Otsukaresama desu. Tanaka san, chotto onegai shimasu.','Hai, nan desu ka.','Pasupōto to shashin o kudasai.','Hai, dōzo.','Arigatō gozaimasu. Shashin wa, kore desu ka.','Hai, sō desu.','Kopī o onegai shimasu.','Hai, chotto matte kudasai.','Hai, machimasu.','Dōzo, kopī desu.','Arigatō gozaimasu.'],
+ketqua:['Tanaka san, otsukaresama desu.','Otsukaresama desu.','Wākupāmitto no kekka ga, kimashita.','Sō desu ka. Dō deshita ka.','Hai, daijōbu desu.','Yokatta desu. Tsugi wa, nan desu ka.','Tsugi ni, ichiji kyojū kādo no shinsei o shimasu.','Shorui wa, arimasu ka.','Shorui wa arimasu. Shashin o motte kite kudasai.','Wakarimashita. Ashita motte kimasu.','Arigatō gozaimasu. Yoroshiku onegai shimasu.'],
+cuunguy:['Ashita, madoguchi de shorui o teishutsu shite, sono ato shashin o totte, saigo ni shomei o shite kudasai.','Sumimasen. Mō ichido onegai shimasu.','Ashita, madoguchi de shorui o teishutsu shite kudasai.','Yukkuri onegai shimasu.','Hai. Ashita, madoguchi de, shorui o, teishutsu shite kudasai.','Wakarimashita. Ashita, madoguchi de, shorui o teishutsu shimasu.','Sono ato, shashin o totte kudasai.','Wakarimasen. “Totte” wa, nan desu ka.','Shashin desu. Kamera de torimasu.','Wakarimashita. Shashin desu ne. Arigatō gozaimasu.','Saigo ni, shomei o shite kudasai.','Wakarimashita. Shomei desu ne. Daijōbu desu.'],
+gpld:['Tanaka san, wākupāmitto no shinsei o, setsumei shimasu.','Hai, onegai shimasu.','Mazu, pasupōto to shashin o motte kite kudasai.','Pasupōto to shashin, desu ne. Wakarimashita.','Tsugi ni, fōmu o kaite kudasai.','Fōmu wa, doko desu ka.','Mēru o okurimasu. Chotto matte kudasai.','Hai, machimasu.','Shomei o shite kudasai. Sorekara, shorui o teishutsu shite kudasai.','Kigen wa, itsu desu ka.','Kigen wa, jūnigatsu hatsuka desu.','Jūnigatsu hatsuka, desu ne.','Hai, sō desu. Saigo ni, kekka o matte kudasai.','Wakarimashita. Arigatō gozaimasu.','Daijōbu desu ka.','Hai, daijōbu desu.'],
+giahan:['Tanaka san, biza no kōshin o, setsumei shimasu.','Hai, onegai shimasu.','Mazu, biza no kigen o kakunin shimasu.','Kigen wa, jūnigatsu hatsuka desu.','Jūnigatsu hatsuka, desu ne. Tsugi ni, shorui o kaite kudasai.','Shorui wa, nan desu ka.','Fōmu to shōmeisho desu.','Shōmeisho, desu ne. Wakarimashita.','Sorekara, shorui o teishutsu shite kudasai.','Madoguchi wa, doko desu ka.','Madoguchi wa, mēru de okurimasu.','Arigatō gozaimasu. Sono ato, dō shimasu ka.','Sono ato, kekka o matte kudasai. Saigo ni, ichiji kyojū kādo o moraimasu.','Wakarimashita.','Daijōbu desu ka.','Hai, daijōbu desu. Arigatō gozaimasu.']
+};
+/* kana (hiragana/katakana) → romaji Hepburn. Dùng cho tên katakana của chị (không xử lý trợ từ). */
+function kanaToRomaji(src){
+  var B={a:'a',i:'i',u:'u',e:'e',o:'o',ka:'ka',ki:'ki',ku:'ku',ke:'ke',ko:'ko',sa:'sa',si:'shi',su:'su',se:'se',so:'so',ta:'ta',ti:'chi',tu:'tsu',te:'te',to:'to',na:'na',ni:'ni',nu:'nu',ne:'ne',no:'no',ha:'ha',hi:'hi',hu:'fu',he:'he',ho:'ho',ma:'ma',mi:'mi',mu:'mu',me:'me',mo:'mo',ya:'ya',yu:'yu',yo:'yo',ra:'ra',ri:'ri',ru:'ru',re:'re',ro:'ro',wa:'wa',wo:'o',ga:'ga',gi:'gi',gu:'gu',ge:'ge',go:'go',za:'za',zi:'ji',zu:'zu',ze:'ze',zo:'zo',da:'da',di:'ji',du:'zu',de:'de',doo:'do',ba:'ba',bi:'bi',bu:'bu',be:'be',bo:'bo',pa:'pa',pi:'pi',pu:'pu',pe:'pe',po:'po',vu:'vu'};
+  var K='あいうえお かきくけこ さしすせそ たちつてと なにぬねの はひふへほ まみむめも やゆよ らりるれろ わを がぎぐげご ざじずぜぞ だぢづでど ばびぶべぼ ぱぴぷぺぽ ゔ'.replace(/ /g,'');
+  var Rm=['a','i','u','e','o','ka','ki','ku','ke','ko','sa','si','su','se','so','ta','ti','tu','te','to','na','ni','nu','ne','no','ha','hi','hu','he','ho','ma','mi','mu','me','mo','ya','yu','yo','ra','ri','ru','re','ro','wa','wo','ga','gi','gu','ge','go','za','zi','zu','ze','zo','da','di','du','de','do','ba','bi','bu','be','bo','pa','pi','pu','pe','po','vu'];
+  var map={};for(var x=0;x<K.length;x++)map[K[x]]=Rm[x];
+  var s=String(src).replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});
+  var out='',i=0,dbl=false,mac={a:'ā',i:'ī',u:'ū',e:'ē',o:'ō'};
+  function last(){return out.charAt(out.length-1);}
+  while(i<s.length){
+    var c=s[i],n=s[i+1],r;
+    if(c==='っ'){dbl=true;i++;continue;}
+    if(c==='ん'){out+=(n&&/[あいうえおやゆよ]/.test(n))?"n'":'n';i++;continue;}
+    if(c==='ー'){var l=last();if(mac[l])out=out.slice(0,-1)+mac[l];i++;continue;}
+    var rr=map[c];
+    if(!rr){out+=c;i++;continue;}
+    if(rr==='hu'&&n&&/[ぁぃぇぉ]/.test(n)){r='f'+({'ぁ':'a','ぃ':'i','ぇ':'e','ぉ':'o'})[n];i+=2;}
+    else if(n&&/[ゃゅょ]/.test(n)){
+      var base=rr==='si'?'sh':rr==='ti'?'ch':(rr==='zi'||rr==='di')?'j':rr.slice(0,-1)+'y';
+      r=base.replace(/(sh|ch|j)y$/,'$1')+({'ゃ':'a','ゅ':'u','ょ':'o'})[n];
+      i+=2;
+    }else{r=B[rr]||rr;i++;}
+    if(dbl){r=(/^ch/.test(r)?'t':r.charAt(0))+r;dbl=false;}
+    out+=r;
+  }
+  return out.replace(/o(?=u)/g,'ō').replace(/ōu/g,'ō').replace(/uu/g,'ū');
+}
+function romajiOf(dlgId,i){
+  var a=ROMAJI[dlgId],t=a&&a[i];if(!t)return '';
+  return t.replace(/\{ten\}/g,function(){var r=kanaToRomaji(S.name||'');return r?r.charAt(0).toUpperCase()+r.slice(1):'〇〇';});
+}
+
+/* =====================================================================
+   XÂY THẺ TỪ DỮ LIỆU
+   ===================================================================== */
+var DECKDEF = [
+  {key:'hira',  name:'Hiragana',       ico:'あ',  cat:'kana',   src:HIRA,   kind:'kana'},
+  {key:'kata',  name:'Katakana',       ico:'ア',  cat:'kana',   src:KATA,   kind:'kana'},
+  {key:'office',name:'Từ công sở',     ico:'💼',  cat:'office', src:OFFICE, kind:'word'},
+  {key:'docs',  name:'Từ hồ sơ',       ico:'🗂️', cat:'doc',    src:DOCS,   kind:'word'},
+  {key:'verb',  name:'Động từ',        ico:'🏃',  cat:'verb',   src:VERBS,  kind:'word'},
+  {key:'phrase',name:'Câu giao tiếp',  ico:'💬',  cat:'phrase', src:PHRASE, kind:'phrase'},
+  {key:'num',   name:'Số & thời gian', ico:'⏰',  cat:'time',   src:buildNum(), kind:'num'},
+  {key:'script',name:'Kịch bản A·B',   ico:'🎬',  cat:'phrase', src:SCRIPT, kind:'phrase'}
+];
+var CARDS = {}, DECK_CARDS = {}, DECK_BY = {};
+DECKDEF.forEach(function(dk){
+  DECK_BY[dk.key]=dk; DECK_CARDS[dk.key]=[];
+  dk.src.forEach(function(line,i){
+    var p = Array.isArray(line)?line:line.split('|'), c;
+    if(dk.kind==='kana'){
+      var special=/^[ーッっ]$/.test(p[0]);
+      c={jp:p[0],rd:p[0],ro:p[1],word:p[2],em:p[3],vi:(p[2]==='—'?p[4]:p[2]+' — '+p[4]),say:special?p[2]:p[0],wsay:p[2]==='—'?'':p[2],kind:'kana'};
+    }else if(dk.kind==='word'){
+      c={jp:p[0],rd:p[0],kj:p[1],ro:p[2],em:p[3],vi:p[4],ex:p[5]||'',say:p[0],kind:'word'};
+    }else if(dk.kind==='phrase'){
+      c={jp:p[0],rd:p[0],ro:p[1],em:p[2],vi:p[3],ex:p[4]||'',say:p[0],kind:'phrase'};
+    }else{
+      c={jp:p[0],rd:p[0],ro:'',em:p[2],vi:p[3],ex:p[4]||'',say:p[1],kind:'num'};
+    }
+    c.id=dk.key+':'+i; c.deck=dk.key; c.cat=dk.cat;
+    CARDS[c.id]=c; DECK_CARDS[dk.key].push(c);
+  });
+  // emoji duy nhất trong bộ?
+  var cnt={}; DECK_CARDS[dk.key].forEach(function(c){cnt[c.em]=(cnt[c.em]||0)+1;});
+  DECK_CARDS[dk.key].forEach(function(c){c.uniqEm=cnt[c.em]===1;});
+});
+function dayNew(d){
+  var out=[]; (DAYS[d]?DAYS[d].nw:[]).forEach(function(r){var a=r[1],b=r.length>2?r[2]:r[1];for(var i=a;i<=b;i++)out.push(r[0]+':'+i);});
+  return out;
+}
+var UNL = {};
+for(var _d=1;_d<=84;_d++){dayNew(_d).forEach(function(id){if(!(id in UNL))UNL[id]=_d;});}
+
+/* =====================================================================
+   TIỆN ÍCH
+   ===================================================================== */
+var INT=[1,3,7,14,30];
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pad(n){return String(n).padStart(2,'0');}
+function fmt(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseD(s){var a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]);}
+function T(){return fmt(new Date());}
+function addDays(s,n){var d=parseD(s);d.setDate(d.getDate()+n);return fmt(d);}
+function diffDays(a,b){return Math.round((parseD(a)-parseD(b))/864e5);}
+function vnDate(s){var d=parseD(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function weekOf(d){return Math.ceil(d/7);}
+function wcolor(w){return ['#F4A0AE','#F7B58C','#F2CC70','#9AD68F','#6FCDB9','#7FB8EE','#A99BF0','#C79AEA','#F28B96','#F5B97A','#6FCDB9','#F2A0CE'][w-1];}
+
+/* ---- lưu trữ (bọc try/catch) ---- */
+var LSKEY='hocNhat.v1', memStore=null;
+function defState(){return {v:1,cur:0,tab:'today',t:{},done:{},cards:{},tests:{},dates:[],can:{},rem:{time:'20:00',on:false},rev:false,openWeek:0,voice:'',rate:0.9,gain:2.5,name:'ロージー',dlg:{},pron:{},pronOff:false,pronSeen:false};}
+function load(){
+  var raw=null;
+  try{raw=localStorage.getItem(LSKEY);}catch(e){}
+  if(!raw)raw=memStore;
+  if(!raw)return defState();
+  try{var o=JSON.parse(raw);return Object.assign(defState(),o);}catch(e){return defState();}
+}
+function save(){
+  var s=JSON.stringify(S); memStore=s;
+  try{localStorage.setItem(LSKEY,s);}catch(e){}
+}
+var S=load();
+if(!S.m2){for(var _k in S.done){var _t=S.t[_k]||(S.t[_k]={});_t.p1=1;_t.sp=1;}S.m2=1;}
+
+/* ---- phát âm ---- */
+var jaVoice=null, warned=false;
+function jaVoices(){return ('speechSynthesis' in window)?speechSynthesis.getVoices().filter(function(v){return /^ja/i.test(v.lang);}):[];}
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  var vs=jaVoices();jaVoice=null;
+  if(S.voice)jaVoice=vs.filter(function(v){return v.name===S.voice;})[0]||null;
+  if(!jaVoice)jaVoice=vs.filter(function(v){return /google|natural|online/i.test(v.name);})[0]||vs[0]||null;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=function(){pickVoice();if(S.tab==='prog'&&!$('#ov').classList.contains('show'))render();};}
+function fillName(s){return String(s).replace(/\{ten\}/g,S.name||'〇〇');}
+/* ---- tiếng đọc tải sẵn (audio-data.js) phát bằng Web Audio, có độ to 1x–4x ---- */
+var AC=null,gainN=null,clipSrc=null,clipEnd=null,clipTok=0,bufCache={};
+function hasClip(t){return !!(window.AUDIO&&typeof AUDIO[t]==='string');}
+function audioCtx(){
+  if(AC)return AC;
+  try{
+    var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    AC=new C();
+    gainN=AC.createGain();gainN.gain.value=S.gain||2.5;
+    var cp=AC.createDynamicsCompressor();
+    cp.threshold.value=-14;cp.knee.value=12;cp.ratio.value=8;cp.attack.value=0.003;cp.release.value=0.2;
+    gainN.connect(cp);cp.connect(AC.destination);
+  }catch(e){AC=null;}
+  return AC;
+}
+/* ---- tốc độ đọc: 3 mức dùng chung cho cả app (S.rate) ---- */
+var RATES=[0.5,0.85,0.9,1];
+function nearRate(r){r=parseFloat(r);if(!(r>0))return 0.9;return RATES.reduce(function(b,x){return Math.abs(x-r)<Math.abs(b-r)?x:b;},0.9);}
+S.rate=nearRate(S.rate);
+function rateBarHTML(){
+  return '<div class="ratebar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0"><span class="note" style="margin:0">🔊 Tốc độ đọc:</span><div class="seg">'+RATES.map(function(r){return '<button data-a="rate" data-v="'+r+'" class="'+(S.rate===r?'on':'')+'">'+r+'x</button>';}).join('')+'</div></div>';
+}
+function refreshRateBars(){document.querySelectorAll('.ratebar').forEach(function(e){e.outerHTML=rateBarHTML();});}
+function setGain(g){S.gain=g;if(gainN)gainN.gain.value=g;}
+function b64buf(b64){var s=atob(b64),n=s.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=s.charCodeAt(i);return u.buffer;}
+function clipBuf(t){
+  if(bufCache[t])return Promise.resolve(bufCache[t]);
+  return new Promise(function(res,rej){
+    var r=AC.decodeAudioData(b64buf(AUDIO[t]),res,rej);
+    if(r&&r.then)r.then(res,rej);
+  }).then(function(b){bufCache[t]=b;return b;});
+}
+var clipEl=null,urlCache={};
+function clipUrl(t){return urlCache[t]||(urlCache[t]=URL.createObjectURL(new Blob([b64buf(AUDIO[t])],{type:'audio/mpeg'})));}
+function stopClip(){
+  clipTok++;
+  if(clipEl){try{clipEl.onended=null;clipEl.onerror=null;clipEl.pause();}catch(e){}try{clipEl._n.disconnect();}catch(e){}clipEl=null;}
+  if(clipSrc){try{clipSrc.onended=null;clipSrc.stop();}catch(e){}clipSrc=null;}
+  var f=clipEnd;clipEnd=null;if(f)f();
+}
+function cancelSpeech(){stopClip();if('speechSynthesis' in window)try{speechSynthesis.cancel();}catch(e){}}
+function playClip(text,o,fail){
+  var ac=audioCtx();if(!ac)return fail();
+  stopClip();
+  if('speechSynthesis' in window)try{speechSynthesis.cancel();}catch(e){}
+  var tok=++clipTok;
+  try{if(ac.state==='suspended')ac.resume();}catch(e){}
+  var r=o.rate||S.rate||0.9,k=Math.max(0.6,Math.min(1.15,r/0.9));
+  var done=false;
+  function fin(){if(done)return;done=true;if(clipEnd===fin)clipEnd=null;if(o.onend)o.onend();}
+  function viaBuffer(){
+    clipBuf(text).then(function(buf){
+      if(tok!==clipTok)return;
+      var src=ac.createBufferSource();src.buffer=buf;
+      src.playbackRate.value=k;src.connect(gainN);
+      src.onended=function(){if(clipSrc===src)clipSrc=null;fin();};clipEnd=fin;clipSrc=src;
+      src.start(0);
+    }).catch(function(){if(tok===clipTok)fail();});
+  }
+  /* tốc độ khác 0.9x: dùng thẻ audio để GIỮ NGUYÊN cao độ giọng (preservesPitch); lỗi thì quay về cách cũ */
+  if(Math.abs(k-1)>0.01&&window.Audio&&ac.createMediaElementSource){
+    try{
+      var el=new Audio(clipUrl(text));
+      el.preservesPitch=true;el.mozPreservesPitch=true;el.webkitPreservesPitch=true;
+      el.playbackRate=k;
+      el._n=ac.createMediaElementSource(el);el._n.connect(gainN);
+      var fell=false;
+      function fb(){if(fell||tok!==clipTok)return;fell=true;try{el.onended=null;el.pause();el._n.disconnect();}catch(e){}if(clipEl===el)clipEl=null;viaBuffer();}
+      el.onended=function(){if(clipEl===el)clipEl=null;try{el._n.disconnect();}catch(e){}fin();};
+      el.onerror=fb;clipEnd=fin;clipEl=el;
+      var pr=el.play();if(pr&&pr.catch)pr.catch(fb);
+      return;
+    }catch(e){clipEl=null;}
+  }
+  viaBuffer();
+}
+function speak(text,o){
+  o=o||{};
+  if(text&&hasClip(text)){
+    playClip(text,o,function(){speakTTS(text,o);});
+    return;
+  }
+  speakTTS(text,o);
+}
+function speakTTS(text,o){
+  o=o||{};
+  stopClip();
+  if(!('speechSynthesis' in window)){toast('Trình duyệt này chưa hỗ trợ phát âm.');if(o.onend)o.onend();return;}
+  if(!text){if(o.onend)o.onend();return;}
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='ja-JP';u.volume=1;u.pitch=1;u.rate=o.rate||S.rate||0.9;
+    if(!jaVoice)pickVoice();
+    if(jaVoice)u.voice=jaVoice;
+    else if(!warned){warned=true;toast('Máy chưa có giọng tiếng Nhật, giọng nghe có thể lạ. Cài thêm giọng ja-JP trong cài đặt máy.');}
+    if(o.onend){u.onend=o.onend;u.onerror=o.onend;}
+    setTimeout(function(){speechSynthesis.speak(u);},30);
+  }catch(e){if(o.onend)o.onend();}
+}
+function say(text){speak(text);}
+function toast(msg){
+  var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);
+  setTimeout(function(){t.remove();},3100);
+}
+function confetti(){
+  var em=['🌸','✨','🎉','🍀','⭐'];
+  for(var i=0;i<26;i++){
+    var s=document.createElement('span');s.className='conf';s.textContent=em[i%em.length];
+    s.style.left=Math.random()*100+'vw';s.style.animationDelay=(Math.random()*0.8)+'s';s.style.fontSize=(18+Math.random()*16)+'px';
+    document.body.appendChild(s);(function(x){setTimeout(function(){x.remove();},3400);})(s);
+  }
+}
+
+/* =====================================================================
+   TRẠNG THÁI HỌC
+   ===================================================================== */
+function firstIncomplete(){for(var i=1;i<=84;i++)if(!S.done[i])return i;return 84;}
+function isUnlocked(c){return !!S.cards[c.id]||(UNL[c.id]!=null&&UNL[c.id]<=firstIncomplete());}
+function dueIds(deck){
+  var t=T();
+  return Object.keys(S.cards).filter(function(id){return S.cards[id].due<=t&&(!deck||CARDS[id].deck===deck);}).sort(function(a,b){return S.cards[a].due<S.cards[b].due?-1:1;});
+}
+function introduce(d){dayNew(d).forEach(function(id){if(!S.cards[id])S.cards[id]={box:0,due:addDays(T(),1)};});}
+function rate(id,ok){
+  var c=S.cards[id]||(S.cards[id]={box:0,due:T()});
+  if(ok){c.box=Math.min(c.box+1,5);c.due=addDays(T(),INT[c.box-1]);}else{c.box=0;c.due=T();}
+}
+function noteDate(){var t=T();if(S.dates.indexOf(t)<0){S.dates.push(t);S.dates.sort();}}
+function streak(){
+  var set={};S.dates.forEach(function(x){set[x]=1;});
+  var d=T();if(!set[d])d=addDays(d,-1);var n=0;
+  while(set[d]){n++;d=addDays(d,-1);}
+  return n;
+}
+function doneCount(){var n=0;for(var i=1;i<=84;i++)if(S.done[i])n++;return n;}
+
+function blocksOf(d){
+  var Dd=DAYS[d], due=dueIds().length, learned=Object.keys(S.cards).length, nw=dayNew(d);
+  var r=[
+    {k:'r1',t:due?'Ôn '+due+' thẻ đến hạn bằng flashcard':'Hôm nay chưa có thẻ nào đến hạn ôn',act:due?'review':'',auto:!due},
+    {k:'r2',t:learned>=4?'Làm bài tập ôn 5 câu (chọn đáp án, nghe, ghép hình)':'Chưa đủ thẻ để ra bài tập ôn (từ ngày sau sẽ có)',act:learned>=4?'quiz':'',auto:learned<4}
+  ];
+  var l=[];
+  if(nw.length)l.push({k:'lc',t:'Xem '+nw.length+' thẻ mới: nhìn, nghe, nói theo',act:'cards'});
+  Dd.learn.forEach(function(x,i){l.push({k:'l'+i,t:x});});
+  l.push({k:'p1',t:'Luyện vận dụng khoảng 20 câu (nghe, chọn, điền, sắp xếp câu) rồi xem "Đầu ra hôm nay"',act:'prac'});
+  if(ghepOf(d).length)l.push({k:'p2',t:'Ghép câu: đọc to các câu ghép bên dưới, rồi chép lại từng câu (gõ hoặc sắp xếp từ)',act:'gh'});
+  if(d%7===0)l.push({k:'lt',t:'Làm bài kiểm tra tuần '+(d/7)+' (10 câu, đạt từ 8 câu đúng thì ô này tự tick)',act:'test'});
+  var s=Dd.speak.map(function(x,i){return {k:'s'+i,t:x};});
+  s.unshift({k:'sp',t:'Nghe và nói theo 3 câu giao tiếp hàng ngày bên dưới, mỗi câu 3 lần'});
+  var dg=dlgForDay(d);
+  if(dg)s.unshift({k:'sd',t:'Shadowing hội thoại "'+dg.t+'": nghe → nhại từng câu',act:'dlg',dv:dg.id});
+  return [
+    {k:'r',ico:'🔁',name:'Ôn lại',min:5,steps:r,bg:'#FFE3E0'},
+    {k:'l',ico:'📖',name:'Học bài mới',min:15,steps:l,bg:'#E1EDFF'},
+    {k:'s',ico:'🎤',name:'Nói',min:10,steps:s,bg:'#DDF4EA'}
+  ];
+}
+/* hội thoại: chọn bài luyện cho ngày d = bài đã mở, ít luyện nhất, mới nhất */
+function dlgForDay(d){
+  var av=DIALOGS.filter(function(x){return x.day<=d;});
+  if(!av.length)return null;
+  var nw=av.filter(function(x){return x.day===d;});
+  return nw.length?nw[0]:av[d%av.length];
+}
+function ticks(d){return S.t[d]||(S.t[d]={});}
+function blockDone(d,b){var t=S.t[d]||{};return b.steps.every(function(s){return t[s.k];});}
+function recalc(d){
+  var all=blocksOf(d).every(function(b){return blockDone(d,b);});
+  var was=!!S.done[d];
+  if(all){S.done[d]=1;}else{delete S.done[d];}
+  if(all&&!was){confetti();toast('Xong ngày '+d+'! Giỏi lắm chị 🎉');}
+}
+function tickStep(d,k){
+  var t=ticks(d);
+  if(t[k])delete t[k];else{t[k]=1;noteDate();if(k.charAt(0)==='l')introduce(d);}
+  recalc(d);save();render();
+}
+function tickBlock(d,bi){
+  var b=blocksOf(d)[bi],t=ticks(d);
+  if(blockDone(d,b)){b.steps.forEach(function(s){delete t[s.k];});}
+  else{b.steps.forEach(function(s){t[s.k]=1;});noteDate();if(b.k==='l')introduce(d);}
+  recalc(d);save();render();
+}
+function autoTick(d){
+  var t=ticks(d);
+  blocksOf(d).forEach(function(b){b.steps.forEach(function(s){if(s.auto&&!t[s.k])t[s.k]=1;});});
+}
+function setTick(d,k){var t=ticks(d);if(!t[k]){t[k]=1;}noteDate();recalc(d);save();}
+
+/* =====================================================================
+   GIAO DIỆN: các tab
+   ===================================================================== */
+var TABS=[['today','🏠','Hôm nay'],['road','🗺️','Lộ trình'],['cards','🃏','Flashcard'],['talk','💬','Hội thoại'],['test','📝','Kiểm tra'],['prog','📈','Tiến độ']];
+function renderTabs(){
+  var due=dueIds().length;
+  $('#tabs').innerHTML=TABS.map(function(t){
+    return '<button class="'+(S.tab===t[0]?'on':'')+'" data-a="tab" data-v="'+t[0]+'"><span class="i">'+t[1]+'</span>'+t[2]+(t[0]==='cards'&&due?'<span class="dot">'+due+'</span>':'')+'</button>';
+  }).join('');
+  $('#side').innerHTML='<div class="logo"><div class="lg jp">日</div><div><b>Tiếng Nhật công sở</b><small>12 tuần · 30 phút/ngày</small></div></div>'+
+    TABS.map(function(t){
+      return '<button class="sn'+(S.tab===t[0]?' on':'')+'" data-a="tab" data-v="'+t[0]+'"><span class="i">'+t[1]+'</span>'+t[2]+(t[0]==='cards'&&due?'<span class="dot">'+due+'</span>':'')+'</button>';
+    }).join('')+
+    '<div style="margin-top:14px;padding:0 6px"><button class="btn sm sec" style="width:100%" data-a="testvoice">🔊 Thử giọng đọc</button></div>';
+}
+function vRail(){
+  var d=S.cur,bl=blocksOf(d),due=dueIds().length,dg=dlgForDay(d);
+  var h='<div class="rc"><h4>Hôm nay · Ngày '+d+'/84</h4>';
+  bl.forEach(function(b){
+    var n=b.steps.filter(function(s){return (S.t[d]||{})[s.k];}).length;
+    h+='<div class="rl'+(blockDone(d,b)?' on':'')+'"><span class="d"></span>'+b.ico+' '+b.name+'<span style="margin-left:auto;color:var(--mute);font-weight:700">'+n+'/'+b.steps.length+'</span></div>';
+  });
+  h+='</div>';
+  h+='<div class="rc"><h4>🔔 Cần ôn</h4><div style="font-size:26px;font-weight:800">'+due+' <span style="font-size:13px;color:var(--mute);font-weight:600">thẻ đến hạn</span></div><div style="display:grid;gap:8px;margin-top:10px"><button class="btn sm" data-a="review"'+(due?'':' disabled')+'>Ôn thẻ ngay</button><button class="btn sm sec" data-a="quiz">Bài tập ôn 5 câu</button></div></div>';
+  h+='<div class="rc"><h4>🔥 Chuỗi ngày học</h4><div style="font-size:26px;font-weight:800">'+streak()+' <span style="font-size:13px;color:var(--mute);font-weight:600">ngày liên tục</span></div><div class="note">'+doneCount()+'/84 ngày xong · '+Object.keys(S.cards).length+' thẻ đã học</div></div>';
+  if(dg)h+='<div class="rc"><h4>🎙️ Shadowing hôm nay</h4><div style="font-weight:700">'+dg.em+' '+esc(dg.t)+'</div><button class="btn sm sky" style="margin-top:10px;width:100%" data-a="dlgopen" data-v="'+dg.id+'">Luyện ngay</button></div>';
+  return h;
+}
+function render(){
+  if(!S.cur||S.cur<1||S.cur>84)S.cur=firstIncomplete();
+  var h='';
+  if(S.tab==='today')h=vToday();
+  else if(S.tab==='road')h=vRoad();
+  else if(S.tab==='cards')h=vCards();
+  else if(S.tab==='talk')h=vTalk();
+  else if(S.tab==='test')h=vTest();
+  else h=vProg();
+  $('#app').innerHTML=h;
+  renderTabs();
+  $('#rail').innerHTML=vRail();
+}
+
+function tileHTML(c,lock){
+  var col=CATS[c.cat].c;
+  var long=c.rd.length>7;
+  if(long){
+    return '<div class="row" style="--c:'+col+';'+(lock?'opacity:.45':'')+'" data-a="say" data-t="'+esc(c.say)+'"><span class="em">'+(lock?'🔒':c.em)+'</span><div><div class="j jp">'+esc(c.rd)+'</div><div class="v">'+esc(c.vi)+'</div>'+(c.kind==='phrase'&&!lock?cardBtns(c.say):'')+'</div>'+(c.kind==='phrase'&&!lock?'':'<button aria-label="Nghe">🔊</button>')+'</div>';
+  }
+  var sub=c.kind==='kana'?c.ro:(c.ro||'');
+  var v=c.kind==='kana'?(c.word&&c.word!=='—'?c.word:''):c.vi;
+  return '<div class="tile" style="--c:'+col+';'+(lock?'opacity:.45':'')+'" data-a="say" data-t="'+esc(c.say)+'"><button aria-label="Nghe">🔊</button><div class="em">'+(lock?'🔒':c.em)+'</div><div class="j jp'+(c.rd.length>4?' s':'')+'">'+esc(c.rd)+'</div><div class="r">'+esc(sub)+'</div><div class="v">'+esc(v)+'</div></div>';
+}
+function cardsLayout(list,lockFn){
+  var anyLong=list.some(function(c){return c.rd.length>7;});
+  var inner=list.map(function(c){return tileHTML(c,lockFn?lockFn(c):false);}).join('');
+  return anyLong?'<div class="rows">'+inner+'</div>':'<div class="tiles">'+inner+'</div>';
+}
+
+/* ---- Hôm nay ---- */
+function vToday(){
+  var d=S.cur, Dd=DAYS[d], w=weekOf(d);
+  autoTick(d);recalc(d);save();
+  var blocks=blocksOf(d);
+  var pct=Math.round(doneCount()/84*100);
+  var C=2*Math.PI*34, off=C*(1-doneCount()/84);
+  var h='<div class="hero"><div class="heroRow"><div style="flex:1"><div class="sub">Ngày '+d+'/84 · Tuần '+w+'/12</div><h1>'+esc(Dd.t)+'</h1><div class="sub">'+esc(WEEKS[w].t)+'</div></div>'+
+    '<div class="ring"><svg width="84" height="84"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="#B9A8F7" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><b>'+pct+'%<small>khoá học</small></b></div></div>'+
+    '<div class="bar"><i style="width:'+(d/84*100).toFixed(1)+'%"></i></div>'+
+    '<div class="nav"><button data-a="prev"'+(d<=1?' disabled':'')+'>← Ngày trước</button><button data-a="next"'+(d>=84?' disabled':'')+'>Ngày sau →</button></div></div>';
+  h+='<div class="pad">';
+  // banner
+  var due=dueIds().length, last=S.dates.length?S.dates[S.dates.length-1]:null, gap=last?diffDays(T(),last):0;
+  if(last&&gap>=2)h+='<div class="banner warn"><span class="e">⏰</span><div><b>Chị đã nghỉ '+(gap-1)+' ngày</b><span>Ôn thẻ đến hạn trước khi học bài mới nhé.</span></div>'+(due?'<button data-a="review">Ôn ngay</button>':'')+'</div>';
+  else if(due)h+='<div class="banner"><span class="e">🔔</span><div><b>Hôm nay cần ôn '+due+' thẻ</b><span>Ôn đều từng chút, nhớ lâu hơn.</span></div><button data-a="review">Ôn ngay</button></div>';
+  if(d%7===0&&!S.done[d])h+='<div class="banner blue"><span class="e">📝</span><div><b>Hôm nay có bài kiểm tra tuần '+(d/7)+'</b><span>10 câu, đạt từ 8 câu đúng. Chưa đạt thì lặp lại tuần 2–3 ngày.</span></div><button data-a="stepact" data-v="test">Làm bài</button></div>';
+  if(S.done[d])h+='<div class="banner green"><span class="e">🌸</span><div><b>Xong ngày '+d+'!</b><span>'+(d<84?'Chị có thể nghỉ, hoặc sang ngày '+(d+1)+' nếu còn sức.':'Chị đã hoàn thành khoá học 12 tuần!')+'</span></div>'+(d<84?'<button data-a="next">Ngày '+(d+1)+'</button>':'')+'</div>';
+  // blocks
+  blocks.forEach(function(b,bi){
+    var done=blockDone(d,b), n=b.steps.filter(function(s){return (S.t[d]||{})[s.k];}).length;
+    h+='<div class="block'+(done?' done':'')+'"><div class="bh"><div class="bico" style="background:'+b.bg+'">'+(done?'✅':b.ico)+'</div><div><h3>'+b.name+'</h3><small>'+b.min+' phút</small></div><button class="cnt" data-a="block" data-v="'+bi+'" title="Tick cả phần">'+n+'/'+b.steps.length+(done?' ✓':'')+'</button></div><div class="steps">';
+    b.steps.forEach(function(s){
+      var on=(S.t[d]||{})[s.k];
+      h+='<div class="step'+(on?' on':'')+'" data-a="step" data-k="'+s.k+'"><div class="ck">'+(on?'✓':'')+'</div><div class="tx jp">'+esc(s.t)+'</div>'+(s.act?'<button class="mini p" data-a="stepact" data-v="'+s.act+'"'+(s.dv?' data-dv="'+s.dv+'"':'')+'>'+(s.act==='review'?'Ôn':s.act==='quiz'?'Làm':s.act==='prac'||s.act==='gh'?'Làm':s.act==='test'?'Làm':s.act==='dlg'?'Luyện':'Mở')+'</button>':'')+'</div>';
+    });
+    h+='</div>';
+    if(b.k==='l'){
+      var nw=dayNew(d);
+      if(nw.length){h+='<div style="padding:0 14px 6px;font-weight:800;font-size:13px;color:var(--mute)">Thẻ mới hôm nay ('+nw.length+')</div>'+cardsLayout(nw.map(function(id){return CARDS[id];}));}
+    }
+    if(b.k==='l')h+=ghepHTML(d)+outHTML(d);
+    if(b.k==='s')h+=dailyHTML(d);
+    h+='</div>';
+    if(bi<2)h+='<div class="link"></div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+/* ---- Lộ trình ---- */
+function vRoad(){
+  var fi=firstIncomplete();
+  var open=S.openWeek||weekOf(fi);
+  var h='<div class="hero"><h1>Lộ trình 12 tuần</h1><div class="sub">84 ngày · mỗi ngày 30 phút: Ôn 5′ → Học 15′ → Nói 10′</div></div><div class="pad">';
+  for(var w=1;w<=12;w++){
+    var a=(w-1)*7+1,b=w*7,dn=0;
+    for(var i=a;i<=b;i++)if(S.done[i])dn++;
+    var isOpen=open===w, W=WEEKS[w];
+    h+='<div class="week"><button class="wh" data-a="week" data-v="'+w+'"><div class="wn" style="--c:'+wcolor(w)+'"><small>Tuần</small><span>'+w+'</span></div><div><b>'+esc(W.t)+'</b><em>Ngày '+a+'–'+b+'</em></div><div class="pg">'+dn+'/7 '+(isOpen?'▴':'▾')+'</div></button>';
+    if(isOpen){
+      h+='<div class="wbody"><div class="io"><div><b>Đầu vào</b>'+esc(W.inn)+'</div><div><b>Đầu ra</b>'+esc(W.out)+'</div></div><div style="font-weight:800;font-size:13px;margin-bottom:2px">Cuối tuần chị sẽ làm được:</div>';
+      W.can.forEach(function(x,ci){
+        var on=(S.can[w]||{})[ci];
+        h+='<div class="can" data-a="can" data-w="'+w+'" data-i="'+ci+'"><div class="ck" style="'+(on?'background:var(--ok);border-color:var(--ok)':'')+'">'+(on?'✓':'')+'</div><div class="tx">'+esc(x)+'</div></div>';
+      });
+      h+='<div style="margin-top:8px">';
+      for(var d=a;d<=b;d++){
+        var t=d%7===0, big=[14,28,70,77,84].indexOf(d)>=0, nn=dayNew(d).length;
+        h+='<button class="dayrow'+(S.done[d]?' done':'')+(d===fi?' cur':'')+'" data-a="goday" data-v="'+d+'"><div class="dn">'+(S.done[d]?'✓':d)+'</div><div class="dt">'+esc(DAYS[d].t)+'<small>'+(nn?nn+' thẻ mới · ':'')+DAYS[d].learn.length+' việc học · '+DAYS[d].speak.length+' việc nói</small></div>'+(t?'<span class="badge'+(big?' big':'')+'">'+(big?'Kiểm tra lớn':'Kiểm tra')+'</span>':'')+'</button>';
+      }
+      h+='</div></div>';
+    }
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+
+/* ---- Flashcard ---- */
+function vCards(){
+  var due=dueIds().length;
+  var h='<div class="hero"><h1>Flashcard</h1><div class="sub">Chạm để lật · thẻ "Chưa nhớ" sẽ quay lại sớm hơn</div></div><div class="pad">';
+  h+='<div class="banner'+(due?'':' green')+'"><span class="e">'+(due?'🔔':'🎉')+'</span><div><b>'+(due?due+' thẻ đến hạn ôn':'Hết thẻ cần ôn hôm nay')+'</b><span>Lịch ôn: sau 1 → 3 → 7 → 14 → 30 ngày</span></div>'+(due?'<button data-a="review">Ôn hết</button>':'')+'</div>';
+  h+='<div class="set"><label class="can" data-a="rev" style="margin:0"><div class="ck" style="'+(S.rev?'background:var(--ok);border-color:var(--ok)':'')+'">'+(S.rev?'✓':'')+'</div><div class="tx">Xem chữ trước, đoán nghĩa (đảo mặt thẻ)</div></label></div>';
+  h+='<div class="decks">';
+  DECKDEF.forEach(function(dk){
+    var all=DECK_CARDS[dk.key], un=all.filter(isUnlocked).length, dd=dueIds(dk.key).length;
+    h+='<button class="deck" style="--c:'+CATS[dk.cat].c+'" data-a="deck" data-v="'+dk.key+'">'+(dd?'<span class="due">'+dd+'</span>':'')+'<div class="e jp">'+dk.ico+'</div><b>'+dk.name+'</b><small>'+un+'/'+all.length+' thẻ đã mở</small></button>';
+  });
+  return h+'</div></div>';
+}
+
+/* ---- Kiểm tra ---- */
+function vTest(){
+  var h='<div class="hero"><h1>Kiểm tra</h1><div class="sub">Bài tập ôn nhanh và kiểm tra cuối mỗi tuần</div></div><div class="pad">';
+  h+='<div class="card"><div style="display:flex;gap:12px;align-items:center"><div style="font-size:34px">⚡</div><div><b>Bài tập ôn nhanh</b><div class="note">5 câu từ các thẻ chị đã học: chọn đáp án, nghe, ghép hình</div></div></div><button class="btn full" style="margin-top:12px" data-a="quiz">Làm ngay</button></div>';
+  h+='<h2 class="t">Kiểm tra cuối tuần</h2><div class="sub2">10 câu, đạt từ 8 câu đúng. Chưa đạt: ôn lại tuần đó 2–3 ngày.</div><div class="card">';
+  for(var w=1;w<=12;w++){
+    var td=w*7, big=[14,28,70,77,84].indexOf(td)>=0, res=S.tests[w]||[], best=res.reduce(function(m,r){return Math.max(m,r.score);},-1), last=res[res.length-1];
+    h+='<div class="tr"><div class="wn" style="--c:'+wcolor(w)+';width:40px;height:40px"><span style="font-size:16px">'+w+'</span></div><div class="n">Tuần '+w+' · ngày '+td+(big?' <span class="badge big">lớn</span>':'')+'<small>'+(last?'Lần gần nhất '+vnDate(last.date)+': '+last.score+'/'+last.total:'Chưa làm')+'</small></div>'+(best>=0?'<span class="sc '+(best>=8?'ok':'no')+'">'+best+'/10</span>':'')+'<button class="btn sm sec" data-a="test" data-v="'+w+'">'+(last?'Làm lại':'Làm bài')+'</button></div>';
+  }
+  return h+'</div></div>';
+}
+
+/* ---- Tiến độ ---- */
+function vProg(){
+  var fi=firstIncomplete(), learned=Object.keys(S.cards).length;
+  var h='<div class="hero"><h1>Tiến độ</h1><div class="sub">Mỗi ô là một ngày. ★ là ngày có bài kiểm tra.</div></div><div class="pad">';
+  h+='<div class="stats"><div class="stat"><b>'+doneCount()+'</b><span>ngày đã xong</span></div><div class="stat"><b>🔥'+streak()+'</b><span>ngày liên tục</span></div><div class="stat"><b>'+learned+'</b><span>thẻ đã học</span></div></div>';
+  h+='<div class="card"><div class="g84">';
+  for(var d=1;d<=84;d++)h+='<button class="'+(S.done[d]?'done ':'')+(d===fi?'cur ':'')+(d%7===0?'t':'')+'" data-a="goday" data-v="'+d+'">'+d+'</button>';
+  h+='</div></div>';
+  h+='<div class="card"><b>Điểm các bài kiểm tra</b><div style="margin-top:6px">';
+  var any=false;
+  for(var w=1;w<=12;w++){(S.tests[w]||[]).forEach(function(r){any=true;var ok=r.score>=8;h+='<div class="tr"><div class="n">Tuần '+w+'<small>'+vnDate(r.date)+'</small></div><span class="sc '+(ok?'ok':'no')+'">'+r.score+'/'+r.total+' · '+(ok?'Đạt':'Ôn lại')+'</span></div>';});}
+  if(!any)h+='<div class="empty">Chưa có bài kiểm tra nào.</div>';
+  h+='</div></div>';
+  h+=pronAvgHTML();
+  var jv=jaVoices(),cv=jaVoice?jaVoice.name:'';
+  h+='<div class="card"><b>🔊 Âm thanh và hội thoại</b><div class="note" style="margin-top:4px">Hầu hết câu dùng tiếng đọc tải sẵn (giọng tiếng Nhật, nghe được cả khi máy không có giọng Nhật). Chưa đủ to thì kéo "Độ to" lên, hoặc tăng âm lượng Windows, dùng tai nghe. Câu có tên chị vẫn dùng giọng có sẵn trong máy.</div>'+
+    '<div class="set"><span>Độ to:</span><input type="range" id="gainR" min="1" max="4" step="0.25" value="'+(S.gain||2.5)+'"><b id="gainV">'+(S.gain||2.5)+'x</b><button class="btn sm" data-a="testvoice">🔊 Thử</button></div>'+
+    '<div class="set"><span>Giọng dự phòng:</span><select id="voiceSel">'+(jv.length?jv.map(function(v){return '<option value="'+esc(v.name)+'"'+(v.name===cv?' selected':'')+'>'+esc(v.name)+'</option>';}).join(''):'<option value="">Máy chưa có giọng tiếng Nhật</option>')+'</select></div>'+
+    '<div class="set"><span>Tên chị (katakana) trong hội thoại:</span><input type="text" id="nameI" value="'+esc(S.name)+'" size="10"></div>'+
+    '<div class="set"><button class="btn sm" data-a="testvoice">🔊 Thử giọng</button></div></div>';
+  h+='<div class="card"><b>🔔 Nhắc học mỗi ngày</b><div class="note" style="margin-top:4px">Trang web không tự nhắc khi đã đóng. Cách chắc nhất: xuất lịch nhắc (.ics) rồi thêm vào lịch điện thoại, mỗi ngày báo 1 lần trong 84 ngày.</div><div class="set"><span>Giờ học:</span><input type="time" id="remTime" value="'+esc(S.rem.time)+'"></div><div class="set"><button class="btn sm" data-a="ics">Xuất lịch nhắc (.ics)</button><button class="btn sm sec" data-a="remon">'+(S.rem.on?'Tắt nhắc khi mở app':'Bật nhắc khi đang mở app')+'</button></div><div class="note">Nhắc khi đang mở app chỉ chạy lúc trang còn mở.</div></div>';
+  h+='<div class="card"><b>💾 Sao lưu / Khôi phục</b><div class="note" style="margin-top:4px">Tiến độ lưu trong trình duyệt của máy này. Đổi máy hoặc xoá dữ liệu trình duyệt sẽ mất, nên thỉnh thoảng xuất file sao lưu.</div><div class="set"><button class="btn sm" data-a="export">Sao lưu (tải file)</button><button class="btn sm sec" data-a="import">Khôi phục từ file</button></div><div class="set"><button class="btn sm sec danger" data-a="reset">Xoá tiến độ, học lại từ đầu</button></div></div>';
+  return h+'</div>';
+}
+
+/* =====================================================================
+   OVERLAY: flashcard
+   ===================================================================== */
+var FC=null;
+function openOv(html,wide){var o=$('#ov');o.innerHTML='<div class="ovin'+(wide?' wide':'')+'">'+html+'</div>';o.classList.add('show');o.scrollTop=0;}
+function closeOv(){
+  var o=$('#ov');o.classList.remove('show');o.innerHTML='';FC=null;Q=null;
+  if(DL){DL.run++;DL=null;}
+  stopMic();
+  cancelSpeech();
+  render();
+}
+
+function startSession(ids,title,after){
+  ids=ids.filter(function(id){return CARDS[id];});
+  if(!ids.length){toast('Không có thẻ nào để ôn.');return;}
+  FC={q:shuffle(ids).slice(0,30),i:0,flip:false,ok:0,no:0,again:{},title:title,after:after};
+  renderFC();
+}
+function startReview(deck){startSession(dueIds(deck),deck?DECK_BY[deck].name+' · đến hạn':'Ôn thẻ đến hạn','r1');}
+function startNewCards(d){
+  introduce(d);save();
+  var ids=dayNew(d).filter(function(id){return CARDS[id];});
+  if(!ids.length){toast('Hôm nay không có thẻ mới.');return;}
+  FC={q:ids,i:0,flip:false,ok:0,no:0,again:{},title:'Thẻ mới ngày '+d,after:'lc:'+d,mode:'new'};
+  renderFC();
+}
+function faceFront(c){
+  var col=CATS[c.cat].c;
+  if(S.rev&&c.kind==='kana'){
+    return '<div class="ro" style="font-size:54px">'+esc(c.ro)+'</div><div class="vi0">Chữ này viết thế nào?</div><div class="hint">Chạm để lật</div>';
+  }
+  if(S.rev){
+    return '<div class="'+(c.rd.length>8?'bj l':c.rd.length>4?'bj m':'bj')+' jp">'+esc(c.rd)+'</div><div class="hint">Đây là gì? Chạm để lật</div>';
+  }
+  if(c.kind==='kana'){
+    return '<div class="bj jp">'+esc(c.rd)+'</div><div class="vi0">Chữ này đọc là gì?</div><div class="hint">Chạm để lật</div>';
+  }
+  return '<div class="big">'+c.em+'</div><div class="vi0">'+esc(c.vi)+'</div><div class="hint">Nói bằng tiếng Nhật, rồi chạm để lật</div>';
+}
+function faceBack(c){
+  var h='';
+  if(c.kind==='kana'){
+    h+='<div class="bj jp">'+esc(c.rd)+'</div><div class="ro" style="font-size:30px">'+esc(c.ro)+'</div><div class="big" style="font-size:64px">'+c.em+'</div><div class="ex jp">'+esc(c.vi)+'</div>';
+    h+='<button class="sound" data-a="say" data-t="'+esc(c.say)+'">🔊 Nghe</button>';
+    if(c.wsay)h+='<button class="sound" style="margin-top:0" data-a="say" data-t="'+esc(c.wsay)+'">🔊 Nghe từ ví dụ</button>';
+    return h;
+  }
+  if(S.rev)return '<div class="big" style="font-size:70px">'+c.em+'</div><div class="vi">'+esc(c.vi)+'</div>'+(c.ro?'<div class="ro">'+esc(c.ro)+'</div>':'')+(c.ex?'<div class="ex">'+esc(c.ex)+'</div>':'')+'<button class="sound" data-a="say" data-t="'+esc(c.say)+'">🔊 Nghe</button>';
+  h+='<div class="'+(c.rd.length>8?'bj l':c.rd.length>4?'bj m':'bj')+' jp">'+esc(c.rd)+'</div>';
+  if(c.kj)h+='<div class="kj jp">'+esc(c.kj)+'</div>';
+  if(c.ro)h+='<div class="ro">'+esc(c.ro)+'</div>';
+  if(c.kind==='kana')h+='<div class="ex jp">'+c.em+' '+esc(c.vi)+'</div>';
+  else{h+='<div class="vi">'+esc(c.vi)+'</div>';if(c.ex)h+='<div class="ex jp">'+esc(c.ex)+'</div>';}
+  h+='<button class="sound" data-a="say" data-t="'+esc(c.say)+'">🔊 Nghe</button>';
+  if(c.wsay)h+='<button class="sound" style="margin-top:0" data-a="say" data-t="'+esc(c.wsay)+'">🔊 Nghe từ ví dụ</button>';
+  return h;
+}
+function newFace(c){
+  var h='<div class="big" style="font-size:'+(c.kind==='kana'?'64px':'80px')+'">'+c.em+'</div>';
+  h+='<div class="'+(c.rd.length>8?'bj l':c.rd.length>4?'bj m':'bj')+' jp"'+(c.kind==='kana'?' style="font-size:60px"':'')+'>'+esc(c.rd)+'</div>';
+  if(c.kj)h+='<div class="kj jp">'+esc(c.kj)+'</div>';
+  if(c.ro)h+='<div class="ro">'+esc(c.ro)+'</div>';
+  h+='<div class="vi">'+esc(c.vi)+'</div>';
+  if(c.kind!=='kana'&&c.ex)h+='<div class="ex jp">'+esc(c.ex)+'</div>';
+  h+='<button class="sound" data-a="say" data-t="'+esc(c.say)+'">🔊 Nghe</button>';
+  if(c.wsay)h+='<button class="sound" style="margin-top:0" data-a="say" data-t="'+esc(c.wsay)+'">🔊 Nghe từ ví dụ</button>';
+  return h;
+}
+function renderNew(){
+  var F=FC,c=CARDS[F.q[F.i]],col=CATS[c.cat].c;
+  openOv('<div class="ovtop"><button class="x" data-a="closeov">✕</button><div class="pb"><i style="width:'+(F.i/F.q.length*100)+'%"></i></div><div class="pn">'+(F.i+1)+'/'+F.q.length+'</div></div>'+
+    '<div class="note" style="text-align:center">'+esc(F.title)+' · <span class="cat" style="--c:'+col+'">'+CATS[c.cat].n+'</span></div>'+
+    '<div class="fcwrap" style="cursor:default"><div class="fcin"><div class="face front" style="--c:'+col+'">'+newFace(c)+'</div></div></div>'+
+    '<button class="btn full" data-a="nextnew">Tiếp ➜</button>'+
+    '<div class="note" style="text-align:center;margin-top:10px">Nhìn, nghe, nói theo 2–3 lần rồi bấm Tiếp</div>');
+  setTimeout(function(){if(FC===F&&F.q[F.i]===c.id)say(c.say);},250);
+}
+function nextNew(){if(!FC||FC.mode!=='new')return;FC.i++;noteDate();save();renderFC();}
+function renderFC(){
+  var F=FC;if(!F)return;
+  if(F.mode==='new'&&F.i<F.q.length){renderNew();return;}
+  if(F.i>=F.q.length){
+    var tk=F.after;
+    if(tk==='r1'){setTick(S.cur,'r1');}
+    else if(tk&&tk.indexOf('lc:')===0){setTick(parseInt(tk.slice(3),10),'lc');}
+    save();
+    openOv('<div class="ovtop"><button class="x" data-a="closeov">✕</button><div class="pb"><i style="width:100%"></i></div></div><div class="res"><div class="big">🌸</div><h2>Xong rồi!</h2>'+(F.mode==='new'?'<p>Đã xem <b>'+F.q.length+'</b> thẻ mới.</p><p class="note">Ngày mai các thẻ này đến hạn ôn, lúc đó mới được hỏi lại.</p>':'<p>Nhớ rồi: <b>'+F.ok+'</b> · Chưa nhớ: <b>'+F.no+'</b></p><p class="note">Thẻ "Chưa nhớ" sẽ quay lại sớm hơn. Mỗi lần ôn đều giúp nhớ lâu hơn.</p>')+'<button class="btn full" data-a="closeov">Đóng</button></div>');
+    return;
+  }
+  var c=CARDS[F.q[F.i]], col=CATS[c.cat].c;
+  openOv('<div class="ovtop"><button class="x" data-a="closeov">✕</button><div class="pb"><i style="width:'+(F.i/F.q.length*100)+'%"></i></div><div class="pn">'+(F.i+1)+'/'+F.q.length+'</div></div>'+
+    '<div class="note" style="text-align:center">'+esc(F.title)+' · <span class="cat" style="--c:'+col+'">'+CATS[c.cat].n+'</span></div>'+
+    '<div class="fcwrap" data-a="flip"><div class="fcin'+(F.flip?' flip':'')+'" id="fcin"><div class="face front" style="--c:'+col+'">'+faceFront(c)+'</div><div class="face back" style="--c:'+col+'">'+faceBack(c)+'</div></div></div>'+
+    '<div class="rate"><button class="no" data-a="rateno"'+(F.flip?'':' disabled')+'>😅 Chưa nhớ</button><button class="yes" data-a="rateyes"'+(F.flip?'':' disabled')+'>😊 Nhớ rồi</button></div>'+
+    '<div class="note" style="text-align:center;margin-top:10px">'+(F.flip?'':'Lật thẻ rồi mới chấm được nhé')+'</div>');
+}
+function flipFC(){
+  if(!FC)return;FC.flip=!FC.flip;
+  var el=$('#fcin');if(el)el.classList.toggle('flip',FC.flip);
+  document.querySelectorAll('.rate button').forEach(function(b){b.disabled=!FC.flip;});
+  if(FC.flip){var c=CARDS[FC.q[FC.i]];setTimeout(function(){if(FC&&FC.flip)say(c.say);},250);}
+}
+function rateFC(ok){
+  var F=FC;if(!F||!F.flip)return;
+  var id=F.q[F.i];rate(id,ok);
+  if(ok)F.ok++;else{F.no++;F.again[id]=(F.again[id]||0)+1;if(F.again[id]<=2)F.q.splice(Math.min(F.i+4,F.q.length),0,id);}
+  noteDate();save();
+  F.i++;F.flip=false;renderFC();
+}
+
+/* ---- menu bộ thẻ ---- */
+function openDeck(key){
+  var dk=DECK_BY[key], list=DECK_CARDS[key], un=list.filter(isUnlocked), dd=dueIds(key).length;
+  var h='<div class="ovtop"><button class="x" data-a="closeov">✕</button><div style="font-weight:800;font-size:18px">'+dk.ico+' '+dk.name+'</div></div>';
+  h+='<div class="card"><div class="note">'+un.length+'/'+list.length+' thẻ đã mở · '+dd+' thẻ đến hạn</div><div style="display:grid;gap:8px;margin-top:10px">'+
+    '<button class="btn full" data-a="deckdue" data-v="'+key+'"'+(dd?'':' disabled')+'>🔔 Ôn thẻ đến hạn ('+dd+')</button>'+
+    '<button class="btn full sec" data-a="deckall" data-v="'+key+'"'+(un.length?'':' disabled')+'>🔀 Học lại các thẻ đã mở</button></div></div>';
+  h+='<div class="note" style="margin:4px 4px 8px">Chạm vào thẻ để nghe. 🔒 là thẻ chưa đến ngày học.</div>'+cardsLayout(list,function(c){return !isUnlocked(c);});
+  openOv(h);
+}
+
+/* =====================================================================
+   BÀI TẬP / KIỂM TRA
+   ===================================================================== */
+var Q=null;
+function poolFor(c,scope){
+  var all=DECK_CARDS[c.deck], p=all.filter(scope);
+  return p.length>=4?p:all;
+}
+function opts(c,scope,fn){
+  var ans=fn(c), seen={}, out=[ans];seen[ans]=1;
+  shuffle(poolFor(c,scope)).forEach(function(x){
+    if(x.id===c.id||out.length>=4)return;
+    var l=fn(x);if(!l||seen[l])return;seen[l]=1;out.push(l);
+  });
+  return out.length>=2?shuffle(out):null;
+}
+function makeQ(c,scope){
+  var kana=c.kind==='kana', types=kana?['ro','listen']:['vi','listen'];
+  if(c.uniqEm&&!kana)types.push('img');
+  var t=types[Math.floor(Math.random()*types.length)], q={type:t,c:c}, o;
+  if(t==='ro'){q.prompt='Chữ này đọc là gì?';q.big=c.jp;q.say=c.say;q.ans=c.ro;o=opts(c,scope,function(x){return x.ro;});}
+  else if(t==='vi'){q.prompt='Nghĩa là gì?';q.big=c.rd;q.say=c.say;q.ans=c.vi;o=opts(c,scope,function(x){return x.vi;});}
+  else if(t==='listen'){q.prompt='Nghe rồi chọn đúng';q.say=c.say;q.ans=c.rd;o=opts(c,scope,function(x){return x.rd;});q.jpOpts=1;}
+  else{q.prompt='Hình này là gì?';q.bigE=c.em;q.ans=c.rd;o=opts(c,scope,function(x){return x.rd;});q.jpOpts=1;}
+  if(!o)return null;q.opts=o;return q;
+}
+function makeMatch(cards){
+  var seenE={},seenR={},pick=[];
+  shuffle(cards).forEach(function(c){
+    if(pick.length>=4||c.kind==='kana'||!c.uniqEm||seenE[c.em]||seenR[c.rd])return;
+    seenE[c.em]=1;seenR[c.rd]=1;pick.push(c);
+  });
+  if(pick.length<4)return null;
+  return {type:'match',prompt:'Ghép hình với từ đúng',pairs:pick,right:shuffle(pick),m:{sel:null,done:{},errs:0}};
+}
+function makeFill(f){return {type:'fill',prompt:'Điền từ còn thiếu',sentence:f.s,vi:f.vi,ans:f.a,opts:shuffle(f.o),jpOpts:1,say:f.s.replace(/【　】/g,f.a).replace(/　/g,'')};}
+function buildQuiz(cards,n,scope,fillMax,withMatch){
+  var qs=[],fills=FILLS.filter(function(f){return f.d<=fillMax;});
+  var nf=fills.length?Math.min(2,Math.floor(n/4),fills.length):0;
+  var mq=withMatch?makeMatch(cards):null;
+  var take=n-nf-(mq?1:0);
+  for(var i=0;i<cards.length&&qs.length<take;i++){var q=makeQ(cards[i],scope);if(q)qs.push(q);}
+  shuffle(fills).slice(0,nf).forEach(function(f){qs.push(makeFill(f));});
+  if(mq)qs.push(mq);
+  return shuffle(qs);
+}
+function weightedPick(arr,wf){
+  return arr.map(function(x){return {x:x,k:Math.pow(Math.random(),1/Math.max(wf(x),.01))};}).sort(function(a,b){return b.k-a.k;}).map(function(o){return o.x;});
+}
+function startQuick(){
+  var ids=Object.keys(S.cards);
+  if(ids.length<4){toast('Chưa đủ thẻ đã học để ra bài tập ôn.');return;}
+  var due={};dueIds().forEach(function(id){due[id]=1;});
+  var cards=weightedPick(ids.map(function(id){return CARDS[id];}),function(c){return due[c.id]?4:1;});
+  var maxD=0;ids.forEach(function(id){maxD=Math.max(maxD,UNL[id]||0);});
+  var scope=function(c){return !!S.cards[c.id];};
+  var qs=buildQuiz(cards,5,scope,maxD,false);
+  if(!qs.length){toast('Chưa tạo được câu hỏi.');return;}
+  Q={qs:qs,i:0,score:0,ans:null,kind:'quick',cur:S.cur,total:qs.length};renderQ();
+}
+function startTest(w){
+  var td=w*7, cards=[];
+  for(var id in CARDS)if(UNL[id]!=null&&UNL[id]<=td)cards.push(CARDS[id]);
+  if(cards.length<6){toast('Tuần này chưa có đủ thẻ để kiểm tra. Học thêm vài ngày nhé.');return;}
+  var pick=weightedPick(cards,function(c){return UNL[c.id]>td-7?4:(c.kind==='kana'&&td>28?0.12:1);});
+  var scope=function(c){return UNL[c.id]!=null&&UNL[c.id]<=td;};
+  var qs=buildQuiz(pick,10,scope,td,td>=14);
+  Q={qs:qs,i:0,score:0,ans:null,kind:'test',week:w,total:qs.length};renderQ();
+}
+/* =====================================================================
+   BÀI TẬP VẬN DỤNG (khoảng 20 câu/ngày) + CÂU GIAO TIẾP HÀNG NGÀY
+   ===================================================================== */
+var PRT={'は':'wa','を':'o','へ':'e'};
+function jpOf(m){return m.replace(/[\/%]/g,'');}
+function toksOf(m){return m.split('/').map(function(t){return t.replace(/%/g,'');});}
+function romConv(x){
+  return kanaToRomaji(x.replace(/ティ|てぃ/g,'Ⓣ').replace(/ディ|でぃ/g,'Ⓓ')).replace(/Ⓣ/g,'ti').replace(/Ⓓ/g,'di').replace(/oo/g,'ō').replace(/。/g,'.').replace(/、/g,',').replace(/？/g,'?');
+}
+function romOf(m){
+  var out=[];
+  m.split('/').forEach(function(t){
+    var p=t.indexOf('%'),pre=p>=0?t.slice(0,p):t,part=p>=0?t.charAt(p+1):'',post=p>=0?t.slice(p+2):'';
+    var b=romConv(pre);if(b)out.push(b);
+    if(p>=0){out.push(PRT[part]||romConv(part));if(post)out[out.length-1]+=romConv(post);}
+  });
+  var s=out.join(' ').replace(/(su|ta|sen)ka(?=[.?,]|$)/g,'$1 ka').replace(/betonamu/g,'Betonamu').replace(/(konnichi|konban) wa/g,'$1wa').replace(/\b[Tt]anakasan/g,'Tanaka san');
+  return s.replace(/(^|[.?!] )([a-zāīūēō])/g,function(m,a,b){return a+b.toUpperCase();});
+}
+var _DA=null;
+function dailyAll(){
+  if(_DA)return _DA;
+  _DA=[];
+  for(var d=1;d<DAILY.length;d++)DAILY[d].forEach(function(x,i){
+    var a=x.split('|');
+    _DA.push({d:d,i:i,jp:jpOf(a[0]),tok:toksOf(a[0]),ro:romOf(a[0]),vi:a[1]});
+  });
+  return _DA;
+}
+function dailyOf(d){return dailyAll().filter(function(p){return p.d===d;});}
+var _SE=null;
+function sentAll(){
+  if(_SE)return _SE;
+  _SE=SENT.map(function(s){return {d:s[0],jp:jpOf(s[1]),tok:toksOf(s[1]),ro:romOf(s[1]),vi:s[2]};});
+  return _SE;
+}
+var _FD=null,_RM=null;
+function firstDayMap(){
+  if(_FD)return _FD;
+  _FD={};_RM={};
+  function put(jp,d,ro){if(!(jp in _FD)||_FD[jp]>d)_FD[jp]=d;if(ro&&!_RM[jp])_RM[jp]=ro;}
+  dailyAll().forEach(function(p){put(p.jp,p.d,p.ro);});
+  sentAll().forEach(function(p){put(p.jp,p.d,p.ro);});
+  for(var id in CARDS){var c=CARDS[id];
+    if((c.deck==='phrase'||c.deck==='script')&&UNL[id]!=null){
+      var r=c.ro?c.ro.charAt(0).toUpperCase()+c.ro.slice(1)+'.':'';
+      put(c.jp,UNL[id],r);
+    }}
+  return _FD;
+}
+function roOfJp(jp){firstDayMap();return _RM[jp]||'';}
+function sitAvail(d){
+  var fd=firstDayMap();
+  return SIT.filter(function(s){return Math.max(fd[s[1]]||999,fd[s[2]]||999,fd[s[3]]||999)<=d;});
+}
+
+/* Đầu ra hôm nay */
+function outLines(d){
+  var w=weekOf(d),L=[],nw=dayNew(d).map(function(id){return CARDS[id];});
+  if(nw.length){
+    var kana=nw[0].kind==='kana',nm=nw.slice(0,kana?10:5).map(function(c){return kana?c.jp:c.rd;}).join(kana?' ':'・');
+    L.push((kana?'Đọc và nhận ra các chữ: ':'Nhận ra, nghe hiểu và nói được: ')+nm+(nw.length>(kana?10:5)?' …':''));
+  }else L.push('Ôn chắc những gì đã học trong tuần '+w);
+  L.push('Nói được 3 câu giao tiếp hàng ngày của hôm nay (xem phần Nói)');
+  var cs=WEEKS[w].can,ix=Math.min(cs.length-1,Math.floor(((d-1)%7)*cs.length/7));
+  L.push('Hướng tới mục tiêu tuần '+w+': '+cs[ix]);
+  return L;
+}
+function outHTML(d){
+  return '<div class="outbox"><b>🎯 Đầu ra hôm nay</b><ul>'+outLines(d).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
+}
+function dailyHTML(d){
+  var h='<div class="dly"><div class="dlyh">💬 3 câu giao tiếp hàng ngày <small>(câu do Claude soạn, [cần xác nhận] với người Nhật)</small></div>';
+  dailyOf(d).forEach(function(p){
+    h+='<div class="row" style="--c:#F2A0CE" data-a="say" data-t="'+esc(p.jp)+'"><span class="em">🔊</span><div><div class="j jp">'+esc(p.jp)+'</div><div class="r">'+esc(p.ro)+'</div><div class="v">'+esc(p.vi)+'</div>'+cardBtns(p.jp)+'</div></div>';
+  });
+  return h+'</div>';
+}
+
+/* ---- Tạo câu hỏi ---- */
+function mix3(ans,list){
+  var seen={},out=[ans];seen[ans]=1;
+  shuffle(list).forEach(function(x){if(x&&!seen[x]&&out.length<4){seen[x]=1;out.push(x);}});
+  return out.length>=2?shuffle(out):null;
+}
+function mkCard(c,scope,t){
+  var q={type:t,c:c,key:c.id,sig:c.id+':'+t},o;
+  if(t==='ro'){if(!c.ro)return null;q.prompt='Chữ này đọc là gì?';q.big=c.jp;q.say=c.say;q.ans=c.ro;o=opts(c,scope,function(x){return x.ro;});}
+  else if(t==='listen'){q.prompt='Nghe rồi chọn đúng';q.say=c.say;q.ans=c.rd;o=opts(c,scope,function(x){return x.rd;});q.jpOpts=1;}
+  else if(t==='vi'){q.prompt='Nghĩa là gì?';q.big=c.rd;q.say=c.say;q.ans=c.vi;o=opts(c,scope,function(x){return x.vi;});}
+  else if(t==='img'){if(!c.uniqEm||c.kind==='kana')return null;q.prompt='Hình này là gì?';q.bigE=c.em;q.ans=c.rd;o=opts(c,scope,function(x){return x.rd;});q.jpOpts=1;}
+  else if(t==='r2j'){if(!c.ro)return null;q.prompt='Chữ nào đọc là:';q.big=c.ro;q.say=c.say;q.speakAns=1;q.ans=c.jp;o=opts(c,scope,function(x){return x.jp;});q.jpOpts=1;}
+  else if(t==='lw'){
+    if(!c.wsay)return null;
+    var mean=function(x){return x.vi.indexOf(' — ')>=0?x.vi.split(' — ')[1]:x.vi;};
+    q.prompt='Nghe từ rồi chọn nghĩa';q.say=c.wsay;q.auto=1;q.ans=mean(c);o=opts(c,scope,mean);
+  }
+  else if(t==='lv'){q.prompt='Nghe rồi chọn nghĩa';q.say=c.say;q.auto=1;q.ans=c.vi;o=opts(c,scope,function(x){return x.vi;});}
+  else if(t==='v2j'){q.prompt='Chọn từ/câu tiếng Nhật đúng';q.ctx=c.em+' '+c.vi;q.say=c.say;q.speakAns=1;q.ans=c.rd;o=opts(c,scope,function(x){return x.rd;});q.jpOpts=1;}
+  else return null;
+  if(!o)return null;q.opts=o;return q;
+}
+function cardQs(c,scope){
+  var T=c.kind==='kana'?['ro','listen','r2j','lw']:['vi','listen','img','lv','v2j'],out=[];
+  T.forEach(function(t){var q=mkCard(c,scope,t);if(q)out.push(q);});
+  return out;
+}
+function kanaWordQ(c,d){
+  var w=c.wsay;
+  if(!w||c.kind!=='kana'||w.length<2||w.length>5)return null;
+  var have={};
+  for(var id in CARDS){var x=CARDS[id];if(x.kind==='kana'&&UNL[id]!=null&&UNL[id]<=d)have[x.jp]=1;}
+  var tok=w.split('');
+  for(var i=0;i<tok.length;i++){if(!have[tok[i]]&&!/[ゃゅょっー]/.test(tok[i]))return null;}
+  var mean=c.vi.indexOf(' — ')>=0?c.vi.split(' — ')[1]:'';
+  return mkOrder({jp:w,tok:tok,ro:c.ro?c.ro:'',vi:c.em+' '+mean},'ordk:'+c.id,'Sắp xếp chữ thành từ');
+}
+function mkOrder(p,key,prompt){
+  var ix=tok_ix(p.tok.length),tries=0;
+  while(tries++<6&&ix.map(function(i){return p.tok[i];}).join('/')===p.tok.join('/'))ix=shuffle(ix);
+  return {type:'order',prompt:prompt||'Sắp xếp thành câu đúng',ctx:p.vi,tok:p.tok,pool:ix,pick:[],chk:null,say:p.jp,info:p.ro,key:key,sig:key};
+}
+function tok_ix(n){var a=[];for(var i=0;i<n;i++)a.push(i);return shuffle(a);}
+function phraseQs(p,pool){
+  var others=pool.filter(function(x){return x.jp!==p.jp;});
+  var out=[],o;
+  o=mix3(p.vi,others.map(function(x){return x.vi;}));
+  if(o)out.push({type:'lv',prompt:'Nghe rồi chọn nghĩa',say:p.jp,auto:1,ans:p.vi,opts:o,info:p.ro,key:'ph:'+p.jp,sig:'ph:lv:'+p.jp});
+  o=mix3(p.jp,others.map(function(x){return x.jp;}));
+  if(o)out.push({type:'v2j',prompt:'Chọn câu tiếng Nhật đúng',ctx:p.vi,say:p.jp,speakAns:1,ans:p.jp,opts:o,jpOpts:1,info:p.ro,key:'ph:'+p.jp,sig:'ph:v2j:'+p.jp});
+  return out;
+}
+function sitQ(s){
+  var o=shuffle([s[1],s[2],s[3]]);
+  return {type:'sit',prompt:'Tình huống: chọn câu đáp đúng',ctx:s[0],say:s[1],speakAns:1,ans:s[1],opts:o,jpOpts:1,info:roOfJp(s[1]),key:'sit:'+s[1],sig:'sit:'+s[1]};
+}
+function buildPractice(d){
+  var scope=function(c){return UNL[c.id]!=null&&UNL[c.id]<=d;};
+  var cards=[],nwSet={};
+  dayNew(d).forEach(function(id){nwSet[id]=1;});
+  for(var id in CARDS)if(scope(CARDS[id]))cards.push(CARDS[id]);
+  var G={ord:[],sit:[],fill:[],phT:[],phO:[],nw:[],old:[]};
+  // thẻ mới và thẻ cũ (lấy mẫu cho nhẹ)
+  cards.filter(function(c){return nwSet[c.id];}).forEach(function(c){
+    cardQs(c,scope).forEach(function(q){G.nw.push(q);});
+    var kq=kanaWordQ(c,d);if(kq)G.ord.push(kq);
+  });
+  shuffle(cards.filter(function(c){return !nwSet[c.id];})).slice(0,14).forEach(function(c){
+    cardQs(c,scope).forEach(function(q){G.old.push(q);});
+  });
+  // câu giao tiếp hàng ngày
+  var dp=dailyAll().filter(function(p){return p.d<=d;});
+  dp.forEach(function(p){
+    if(p.d===d||(p.d>=d-2&&Math.random()<0.5)||Math.random()<0.12){
+      phraseQs(p,dp).forEach(function(q){(p.d===d?G.phT:G.phO).push(q);});
+    }
+  });
+  // sắp xếp câu
+  dp.concat(sentAll().filter(function(s){return s.d<=d;})).forEach(function(p){
+    if(p.tok.length>=2&&p.tok.length<=7&&(p.d===d||Math.random()<0.3))G.ord.push(mkOrder(p,'ord:'+p.jp));
+  });
+  // tình huống, điền từ
+  sitAvail(d).forEach(function(s){G.sit.push(sitQ(s));});
+  FILLS.concat(FILLS2).filter(function(f){return f.d<=d;}).forEach(function(f){var q=makeFill(f);q.key=q.sig='fill:'+f.s+f.a;G.fill.push(q);});
+  var out=[],used={},sigs={};
+  function can(q){return !sigs[q.sig]&&(used[q.key]||0)<3;}
+  function push(q){out.push(q);sigs[q.sig]=1;used[q.key]=(used[q.key]||0)+1;}
+  function take(arr,n,pr){
+    var a=shuffle(arr);
+    if(pr)a.sort(function(x,y){return (pr(y)||0)-(pr(x)||0);});
+    for(var i=0;i<a.length&&n>0&&out.length<20;i++){if(can(a[i])){push(a[i]);n--;}}
+  }
+  take(G.ord,3);
+  take(G.sit,3,function(q){var f=firstDayMap()[q.ans];return f===d?2:f>=d-6?1:0;});
+  take(G.fill,2);
+  take(G.phT,3);
+  take(G.phO,2);
+  take(G.nw,7);
+  take(G.old,4);
+  if(out.length<20){take(G.nw.concat(G.old,G.phT,G.phO,G.ord,G.sit,G.fill),20-out.length);}
+  var mq=makeMatch(cards.filter(function(c){return c.kind!=='kana';}));
+  if(mq&&out.length>=19){out=out.slice(0,19);out.push(mq);}
+  return shuffle(out);
+}
+function startPractice(d){
+  var qs=buildPractice(d);
+  if(qs.length<5){toast('Chưa đủ nội dung để ra bài vận dụng.');return;}
+  Q={qs:qs,i:0,score:0,ans:null,kind:'prac',cur:d,total:qs.length};renderQ();
+}
+function renderOrder(z,q,h){
+  var done=q.chk!==null;
+  h+='<div class="ctx">'+esc(q.ctx)+'</div><div class="ordbox'+(done?(q.chk?' okb':' nob'):'')+'">';
+  if(!q.pick.length)h+='<span class="note">Chạm các mảnh bên dưới theo đúng thứ tự</span>';
+  q.pick.forEach(function(ix,pos){h+='<button class="tk jp" data-a="oDel" data-v="'+pos+'"'+(done?' disabled':'')+'>'+esc(q.tok[ix])+'</button>';});
+  h+='</div><div class="pool">';
+  q.pool.forEach(function(ix){h+='<button class="tk jp" data-a="oAdd" data-v="'+ix+'"'+(done||q.pick.indexOf(ix)>=0?' disabled':'')+'>'+esc(q.tok[ix])+'</button>';});
+  h+='</div>';
+  if(!done){
+    if(q.pick.length===q.tok.length)h+='<button class="btn full" data-a="oChk">Kiểm tra</button>';
+    else if(q.pick.length)h+='<div style="text-align:center"><button class="sound" data-a="oClr">↺ Xoá làm lại</button></div>';
+  }else{
+    h+='<div class="fb"><b class="'+(q.chk?'g':'r')+'">'+(q.chk?'Đúng rồi! ✅':'Chưa đúng ❌')+'</b>'+(q.chk?'':'<div>Đáp án: <b class="jp">'+esc(q.say)+'</b></div>')+(q.info?'<div class="note" style="margin-top:4px">'+esc(q.info)+'</div>':'')+'</div><div style="text-align:center"><button class="sound" data-a="say" data-t="'+esc(q.say)+'">🔊 Nghe</button></div><button class="btn full" style="margin-top:12px" data-a="qnext">'+(z.i+1>=z.qs.length?'Xem kết quả':'Câu tiếp')+'</button>';
+  }
+  openOv(h);
+}
+function pracResultHTML(z){
+  var sc=z.score,total=z.qs.length,good=sc/total>=0.8;
+  return '<div class="ovtop"><button class="x" data-a="closeov">✕</button></div><div class="res"><div class="big">'+(good?'🌟':'💪')+'</div><h2>'+sc+'/'+total+' câu đúng</h2><p>'+(good?'Chị vận dụng rất tốt!':'Không sao, chị làm lại vào ngày mai hoặc sau khi ôn thẻ.')+'</p>'+outHTML(z.cur)+'<button class="btn full" data-a="closeov" style="margin-top:12px">Đóng</button></div>';
+}
+
+/* =====================================================================
+   GHÉP CÂU: câu ghép chỉ từ những gì đã học tới ngày d (đọc + chép lại)
+   ===================================================================== */
+// Chuỗi câu ngắn cho ngày 1-26: [ngày mở, câu (/ tách mảnh, % trước trợ từ), nghĩa]
+var GCH = [
+ [1,"こんにち%は。/さようなら。","Xin chào. Tạm biệt."],
+ [1,"こんばん%は。/さようなら。","Chào buổi tối. Tạm biệt."],
+ [2,"おはよう/ございます。/おげんき/ですか。","Chào buổi sáng. Anh/chị khỏe không ạ?"],
+ [2,"はい、/げんき/です。/また/あした。","Vâng, tôi khỏe. Hẹn mai gặp lại."],
+ [2,"こんにち%は。/おげんき/ですか。/はい、/げんき/です。","Xin chào. Anh/chị khỏe không ạ? Vâng, tôi khỏe."],
+ [3,"おつかれさま/でした。/おさき/に/しつれい/します。","Vất vả rồi. Tôi xin phép về trước."],
+ [4,"ありがとう/ございます。/どういたしまして。","Cảm ơn. Không có gì ạ."],
+ [4,"ほんとう/に/ありがとう/ございます。/どういたしまして。","Thật sự cảm ơn anh/chị. Không có gì ạ."],
+ [5,"しつれい/します。/おはよう/ございます。","Xin phép. Chào buổi sáng."],
+ [5,"いただきます。/ごちそうさま/でした。","Xin mời. Cảm ơn bữa ăn."],
+ [6,"すみません。/だいじょうぶ/です。","Xin lỗi. Không sao ạ."],
+ [6,"ごめん/なさい。/だいじょうぶ/です。","Xin lỗi. Không sao ạ."],
+ [7,"はい。/いいえ。/そう/ですか。","Vâng. Không. Vậy à."],
+ [8,"おつかれさま/です。/おかえりなさい。","Vất vả rồi ạ. Anh/chị về rồi ạ."],
+ [8,"ただいま/もどりました。/おかえりなさい。","Tôi đã quay lại. Anh/chị về rồi ạ."],
+ [9,"いって/きます。/いってらっしゃい。","Tôi đi đây. Anh/chị đi nhé."],
+ [10,"はい、/おねがい/します。/よろしく/おねがい/します。","Vâng, nhờ anh/chị. Mong được giúp đỡ."],
+ [10,"こちら/こそ、/よろしく/おねがい/します。/ありがとう/ございます。","Tôi mới là người mong được giúp đỡ. Cảm ơn."],
+ [11,"おなまえ%は/なん/ですか。/おなまえ%を/おしえて/ください。","Tên anh/chị là gì ạ? Xin cho tôi biết tên."],
+ [12,"はじめまして。/よろしく/おねがい/します。","Chào lần đầu gặp. Mong được giúp đỡ."],
+ [12,"はじめまして。/おあい/できて/うれしい/です。","Chào lần đầu gặp. Rất vui được gặp."],
+ [13,"はじめまして。/わたし%は/ベトナム/じん/です。/よろしく/おねがい/します。","Chào lần đầu gặp. Tôi là người Việt Nam. Mong được giúp đỡ."],
+ [14,"にほんご%を/べんきょう/して/います。/がんばります。","Tôi đang học tiếng Nhật. Tôi sẽ cố gắng."],
+ [15,"コーヒー%を/ください。/ありがとう/ございます。","Cho tôi cà phê. Cảm ơn."],
+ [15,"トイレ%は/どこ/ですか。/すみません。","Nhà vệ sinh ở đâu ạ? Xin lỗi (cho tôi hỏi)."],
+ [16,"スーパー%は/どこ/ですか。/ありがとう/ございます。","Siêu thị ở đâu ạ? Cảm ơn."],
+ [17,"ひとり/です。/バス%は/いつ/きますか。","Một người ạ. Khi nào xe buýt đến ạ?"],
+ [18,"メニュー%を/ください。/これ%を/ください。","Cho tôi thực đơn. Cho tôi cái này."],
+ [19,"ラーメン%を/ください。/おいしい/です。","Cho tôi mì ramen. Ngon quá."],
+ [20,"ありがとう、/おいしかった/です。/ごちそうさま/でした。","Cảm ơn, rất ngon. Cảm ơn bữa ăn."],
+ [22,"ここ%に/サイン%を/おねがい/します。/サイン%を/しました。","Nhờ ký tên vào đây. Tôi đã ký tên rồi."],
+ [23,"パスポート%を/みせて/ください。/ビザ%は/だいじょうぶ/です。","Xin cho xem hộ chiếu. Visa ổn ạ."],
+ [24,"コピー%を/おねがい/します。/メール%を/みました。","Nhờ photocopy giúp. Tôi đã xem email."],
+ [25,"プリント%を/どうぞ。/ありがとう/ございます。","Mời cầm bản in. Cảm ơn."],
+ [26,"データ%を/おくります。/フォーム%を/ください。","Tôi gửi dữ liệu. Cho tôi mẫu đơn."]
+];
+var G_NOUN={'ビザ':'visa','パスポート':'hộ chiếu','メール':'email','ファイル':'tệp','コピー':'bản photocopy','プリント':'bản in','ミーティング':'cuộc họp','スケジュール':'lịch trình','カード':'thẻ','サイン':'chữ ký','パソコン':'máy tính','レポート':'báo cáo','フォーム':'mẫu đơn','システム':'hệ thống','データ':'dữ liệu','ルール':'quy tắc','しょるい':'hồ sơ','きげん':'hạn','ワークパーミット':'giấy phép lao động','いちじきょじゅうカード':'thẻ tạm trú','けっか':'kết quả','たんとう':'người phụ trách','まどぐち':'quầy tiếp nhận','しゃしん':'ảnh','しょうめいしょ':'giấy chứng nhận','しんせい':'việc đăng ký'};
+var G_VERB=[
+ {ms:'かきます',te:'かいて',v:'viết',teD:47,o:['しょるい','フォーム','レポート']},
+ {ms:'だします',te:'だして',v:'nộp',teD:47,o:['しょるい','フォーム','レポート','パスポート','しゃしん','しょうめいしょ']},
+ {ms:'おくります',te:'おくって',v:'gửi',teD:48,o:['メール','ファイル','しょるい','データ','レポート','しゃしん']},
+ {ms:'もってきます',te:'もってきて',v:'mang đến',teD:48,o:['パスポート','しゃしん','しょるい','カード','しょうめいしょ','パソコン'],split:'もって/きます',splitTe:'もって/きて'},
+ {ms:'かくにんします',te:'かくにんして',v:'kiểm tra',teD:48,o:['ビザ','しょるい','きげん','けっか','メール','ファイル','スケジュール','データ'],split:'かくにん/します',splitTe:'かくにん/して'},
+ {ms:'もらいます',te:'もらって',v:'nhận',teD:48,o:['カード','しょるい','メール','ビザ','しょうめいしょ','ワークパーミット']},
+ {ms:'まちます',te:'まって',v:'chờ',teD:48,o:['けっか']}
+];
+var G_PAIR=[['しょるい','かいて','だして'],['フォーム','かいて','だして'],['レポート','かいて','おくって'],['メール','かいて','おくって'],['しょるい','かくにんして','だして'],['しょるい','かくにんして','おくって'],['メール','かくにんして','おくって'],['ファイル','かくにんして','おくって'],['データ','かくにんして','おくって']];
+var G_TEV={};G_VERB.forEach(function(v){G_TEV[v.te]=v;});
+function viV(v,n){return v.v==='mang đến'?'mang '+G_NOUN[n]+' đến':v.v+' '+G_NOUN[n];}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var _MU={};
+function minUnl(rd){if(rd in _MU)return _MU[rd];var m=999;for(var id in CARDS)if(CARDS[id].rd===rd&&UNL[id]!=null&&UNL[id]<m)m=UNL[id];_MU[rd]=m;return m;}
+function ghObj(jp,vi,tok,newest,tpl){return {jp:jpOf(tok),tok:toksOf(tok),ro:romOf(tok),vi:vi,newest:newest,tpl:tpl};}
+function genGhepT(d){
+  var R=mulberry(d*7919+13),out=[],seen={};
+  function pick(a){return a[Math.floor(R()*a.length)];}
+  var nouns=Object.keys(G_NOUN).filter(function(n){return minUnl(n)<=d;});
+  var verbs=G_VERB.filter(function(v){return minUnl(v.ms)<=d;});
+  var nU=function(n){return minUnl(n);};
+  function objsOf(v){return v.o.filter(function(n){return nU(n)<=d;});}
+  var tpls=[];
+  if(d>=27&&nouns.length)tpls.push({id:'kore',min:27,f:function(){var n=pick(nouns),w=(d>=39?pick(['これ','それ','あれ']):'これ');return [w+'%は/'+n+'/です。','Đây'.replace('Đây',w==='これ'?'Đây':w==='それ'?'Đó':'Kia')+' là '+G_NOUN[n]+'.',nU(n)];}});
+  if(d>=37&&nouns.length)tpls.push({id:'ja',min:37,f:function(){var n=pick(nouns);return ['これ%は/'+n+'/じゃ/ありません。','Đây không phải là '+G_NOUN[n]+'.',nU(n)];}});
+  if(d>=38&&nouns.length)tpls.push({id:'ka',min:38,f:function(){var n=pick(nouns);return ['これ%は/'+n+'/ですか。','Đây có phải là '+G_NOUN[n]+' không ạ?',nU(n)];}});
+  var objN=nouns.filter(function(n){return ['ミーティング','ルール','システム','たんとう','まどぐち','しんせい','きげん','けっか'].indexOf(n)<0;});
+  if(d>=40&&objN.length)tpls.push({id:'kudasai',min:40,f:function(){var n=pick(objN);return [n+'%を/ください。','Cho tôi '+G_NOUN[n]+'.',nU(n)];}});
+  if(d>=41&&objN.length)tpls.push({id:'onegai',min:41,f:function(){var n=pick(objN);return [n+'%を/おねがい/します。','Nhờ anh/chị lo giúp: '+G_NOUN[n]+'.',nU(n)];}});
+  var vv=verbs.filter(function(v){return objsOf(v).length;});
+  if(d>=43&&vv.length)tpls.push({id:'masu',min:43,f:function(){var v=pick(vv),n=pick(objsOf(v));return [n+'%を/'+(v.split||v.ms)+'。','Tôi '+viV(v,n)+'.',Math.max(nU(n),minUnl(v.ms))];}});
+  var tv=vv.filter(function(v){return d>=v.teD;});
+  if(d>=47&&tv.length)tpls.push({id:'te',min:47,f:function(){var v=pick(tv),n=pick(objsOf(v));return [n+'%を/'+(v.splitTe||v.te)+'/ください。','Xin hãy '+viV(v,n)+'.',Math.max(nU(n),minUnl(v.ms))];}});
+  if(d>=51&&tv.length>1)tpls.push({id:'mazu',min:51,f:function(){
+    var a=pick(tv),b=pick(tv),n1=pick(objsOf(a)),n2=pick(objsOf(b));
+    return ['まず、/'+n1+'%を/'+(a.splitTe||a.te)+'/ください。/つぎ/に、/'+n2+'%を/'+(b.splitTe||b.te)+'/ください。','Trước tiên, xin hãy '+viV(a,n1)+'. Tiếp theo, xin hãy '+viV(b,n2)+'.',Math.max(nU(n1),nU(n2),minUnl(a.ms),minUnl(b.ms))];}});
+  var pairs=G_PAIR.filter(function(p){return nU(p[0])<=d&&G_TEV[p[1]]&&G_TEV[p[2]]&&minUnl(G_TEV[p[1]].ms)<=d&&minUnl(G_TEV[p[2]].ms)<=d&&d>=48;});
+  if(d>=55&&pairs.length)tpls.push({id:'kara',min:55,f:function(){var p=pick(pairs),a=G_TEV[p[1]],b=G_TEV[p[2]];return [p[0]+'%を/'+(a.splitTe||a.te)+'/から、/'+(b.splitTe||b.te)+'/ください。','Xin hãy '+viV(a,p[0])+' rồi '+b.v+'.',Math.max(nU(p[0]),55)];}});
+  if(d>=64&&tv.length)tpls.push({id:'to',min:64,f:function(){var v=pick(tv),l=objsOf(v);if(l.length<2)return null;var a=pick(l),b=pick(l);if(a===b)return null;return [a+'%と/'+b+'%を/'+(v.splitTe||v.te)+'/ください。','Xin hãy '+(v.v==='mang đến'?'mang '+G_NOUN[a]+' và '+G_NOUN[b]+' đến':v.v+' '+G_NOUN[a]+' và '+G_NOUN[b])+'.',Math.max(nU(a),nU(b),64)];}});
+  if(d>=65&&nU('きげん')<=d)tpls.push({id:'no',min:65,f:function(){
+    var ns=['ビザ','ワークパーミット','いちじきょじゅうカード','カード'].filter(function(n){return nU(n)<=d;});if(!ns.length)return null;
+    var n=pick(ns),k=pick(['きげん','けっか']);if(nU(k)>d)return null;
+    return k==='きげん'?[n+'%の/きげん%を/かくにん/して/ください。','Xin hãy kiểm tra hạn của '+G_NOUN[n]+'.',Math.max(nU(n),65)]:[n+'%の/けっか%を/まって/ください。','Xin hãy chờ kết quả của '+G_NOUN[n]+'.',Math.max(nU(n),65)];}});
+  var mon=[],day=[];
+  for(var i=0;i<12;i++){var m=['いちがつ','にがつ','さんがつ','しがつ','ごがつ','ろくがつ','しちがつ','はちがつ','くがつ','じゅうがつ','じゅういちがつ','じゅうにがつ'][i];if(minUnl(m)<=d)mon.push([m,i+1]);}
+  [['ついたち',1],['ふつか',2],['みっか',3],['よっか',4],['いつか',5],['むいか',6],['なのか',7],['ようか',8],['ここのか',9],['とおか',10],['はつか',20]].forEach(function(x){if(minUnl(x[0])<=d)day.push(x);});
+  if(d>=34&&mon.length&&day.length)tpls.push({id:'shime',min:34,f:function(){var m=pick(mon),a=pick(day);return ['しめきり%は/'+m[0]+'/'+a[0]+'/です。','Hạn chót là ngày '+a[1]+' tháng '+m[1]+'.',Math.max(minUnl(m[0]),minUnl(a[0]))];}});
+  var hrs=[['いちじ',1],['にじ',2],['さんじ',3],['よじ',4],['ごじ',5],['ろくじ',6],['しちじ',7],['はちじ',8],['くじ',9],['じゅうじ',10],['じゅういちじ',11],['じゅうにじ',12]].filter(function(x){return minUnl(x[0])<=d;});
+  if(d>=31&&hrs.length&&nU('ミーティング')<=d)tpls.push({id:'mtg',min:31,f:function(){var h=pick(hrs);return ['ミーティング%は/'+h[0]+'/です。','Cuộc họp lúc '+h[1]+' giờ.',minUnl(h[0])];}});
+  if(d>=31&&hrs.length)tpls.push({id:'made',min:31,f:function(){var h=pick(hrs);return [h[0]+'/まで/に/おねがい/します。','Nhờ anh/chị (làm) trước '+h[1]+' giờ.',minUnl(h[0])];}});
+  // chuỗi cầu nối cho ngày 27+: ghép 2 mẫu
+  if(!tpls.length)return [];
+  for(var t=0;t<90&&out.length<50;t++){
+    var tp=pick(tpls),r=tp.f();if(!r)continue;
+    var o=ghObj(null,r[1],r[0],r[2],tp.id);o.tpl=tp.id;o.tmin=tp.min;
+    if(seen[o.jp])continue;seen[o.jp]=1;out.push(o);
+  }
+  GCH.forEach(function(c){if(c[0]<=d&&c[0]>=20&&R()<0.5){var o=ghObj(null,c[2],c[1],c[0],'chain');o.tmin=0;if(!seen[o.jp]){seen[o.jp]=1;out.push(o);}}});
+  out.forEach(function(o){o.sc=((o.newest>=d-2)?2:(o.newest>=d-6)?1:0)+(o.tmin>=d-4?1.5:0)+R();});
+  out.sort(function(a,b){return b.sc-a.sc;});
+  var pickd=[],used={};
+  out.forEach(function(o){if(pickd.length<5&&!used[o.tpl]&&o.tok.length<=10){used[o.tpl]=1;pickd.push(o);}});
+  out.forEach(function(o){if(pickd.length<5&&pickd.indexOf(o)<0&&o.tok.length<=10)pickd.push(o);});
+  return pickd;
+}
+function ghepOf(d){
+  if(_GH[d])return _GH[d];
+  var r;
+  if(d<27){
+    var av=GCH.filter(function(c){return c[0]<=d;}).sort(function(a,b){return b[0]-a[0];}).slice(0,5);
+    r=av.map(function(c){return {jp:jpOf(c[1]),tok:toksOf(c[1]),ro:romOf(c[1]),vi:c[2],tpl:'chain'};});
+  }else r=genGhepT(d);
+  return _GH[d]=r;
+}
+var _GH={};
+function ghepHTML(d){
+  var g=ghepOf(d).slice(0,3);if(!g.length)return '';
+  var h='<div class="dly"><div class="dlyh">🧩 Ghép câu: đọc to <small>(chỉ dùng chữ, từ, mẫu câu chị đã học tới ngày '+d+'; [cần xác nhận] với người Nhật)</small></div>';
+  g.forEach(function(p){h+='<div class="row" style="--c:#7BA7F0" data-a="say" data-t="'+esc(p.jp)+'"><span class="em">🔊</span><div><div class="j jp">'+esc(p.jp)+'</div><div class="r">'+esc(p.ro)+'</div><div class="v">'+esc(p.vi)+'</div>'+cardBtns(p.jp)+'</div></div>';});
+  return h+'</div>';
+}
+function startGhep(d){
+  var g=ghepOf(d);if(!g.length){toast('Chưa có câu ghép cho ngày này.');return;}
+  var qs=g.map(function(p){return {type:'type',prompt:'Chép lại câu bằng kana (gõ, hoặc bấm "Sắp xếp từ")',ctx:p.vi,say:p.jp,ans:p.jp,info:p.ro,tok:p.tok,key:'gh:'+p.jp,sig:'gh:'+p.jp,chk:null,hint:false};});
+  Q={qs:qs,i:0,score:0,ans:null,kind:'gh',cur:d,total:qs.length};renderQ();
+}
+function normJp(s){return String(s||'').replace(/[\s　。、．，,.！？!?]/g,'');}
+function renderType(z,q,h){
+  var done=q.chk!==null;
+  h+='<div class="ctx">'+esc(q.ctx)+'</div>';
+  if(q.hint||done)h+='<div class="note" style="text-align:center">'+esc(q.info)+'</div>';
+  h+='<input id="tin" class="tin jp" type="text" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ câu bằng kana"'+(done?' disabled':'')+' value="'+esc(q.val||'')+'">';
+  if(!done){
+    h+='<button class="btn full" data-a="tChk">Kiểm tra</button><div style="text-align:center;margin-top:6px"><button class="sound" data-a="tHint">💡 Xem romaji</button> <button class="sound" data-a="tOrd">🧩 Sắp xếp từ</button></div>';
+  }else{
+    h+='<div class="fb"><b class="'+(q.chk?'g':'r')+'">'+(q.chk?'Đúng rồi! ✅':'Chưa đúng ❌')+'</b>'+(q.chk?'':'<div>Đáp án: <b class="jp">'+esc(q.ans)+'</b></div>')+'</div><div style="text-align:center"><button class="sound" data-a="say" data-t="'+esc(q.say)+'">🔊 Nghe</button></div><button class="btn full" style="margin-top:12px" data-a="qnext">'+(z.i+1>=z.qs.length?'Xem kết quả':'Câu tiếp')+'</button>';
+  }
+  openOv(h);
+  if(!done){var el=document.getElementById('tin');if(el)setTimeout(function(){try{el.focus();}catch(e){}},50);}
+}
+function toOrder(q){
+  var o=mkOrder({jp:q.ans,tok:q.tok,ro:q.info,vi:q.ctx},q.key,'Sắp xếp thành câu đúng');
+  q.type='order';q.pool=o.pool;q.pick=[];q.chk=null;q.prompt=o.prompt;
+}
+function ghResultHTML(z){
+  var sc=z.score,t=z.qs.length;
+  return '<div class="ovtop"><button class="x" data-a="closeov">✕</button></div><div class="res"><div class="big">'+(sc===t?'🌟':'💪')+'</div><h2>'+sc+'/'+t+' câu chép đúng</h2><p>'+(sc===t?'Chị chép rất chắc!':'Chị đọc to các câu sai thêm vài lần nhé.')+'</p><button class="btn full" data-a="closeov" style="margin-top:12px">Đóng</button></div>';
+}
+
+function qLabelClass(q,l){return 'opt'+(q.jpOpts?' j':'')+(q.jpOpts&&String(l).length>9?' jp':'')+(q.jpOpts&&String(l).length>14?' L':'');}
+function renderQ(){
+  var z=Q;if(!z)return;
+  if(z.i>=z.qs.length){finishQ();return;}
+  var q=z.qs[z.i];
+  var h='<div class="ovtop"><button class="x" data-a="closeov">✕</button><div class="pb"><i style="width:'+(z.i/z.qs.length*100)+'%"></i></div><div class="pn">'+(z.i+1)+'/'+z.qs.length+'</div></div><div class="qp">'+esc(q.prompt)+'</div>';
+  if(q.type==='match'){
+    h+='<div class="mt">';
+    q.pairs.forEach(function(c){h+='<button data-a="mL" data-v="'+c.id+'" class="'+(q.m.done[c.id]?'ok':q.m.sel===c.id?'sel':'')+'" style="font-size:34px"'+(q.m.done[c.id]?' disabled':'')+'>'+c.em+'</button>';});
+    q.right.forEach(function(c){h+='<button data-a="mR" data-v="'+c.id+'" class="jp '+(q.m.done[c.id]?'ok':'')+'" style="font-size:'+(c.rd.length>6?14:18)+'px"'+(q.m.done[c.id]?' disabled':'')+'>'+esc(c.rd)+'</button>';});
+    h+='</div>';
+    if(Object.keys(q.m.done).length===4)h+='<div class="fb"><b class="'+(q.m.errs?'r':'g')+'">'+(q.m.errs?'Xong, nhưng có '+q.m.errs+' lần ghép sai':'Đúng hết! ✅')+'</b></div><button class="btn full" style="margin-top:12px" data-a="qnext">Câu tiếp</button>';
+    else h+='<div class="note" style="text-align:center;margin-top:12px">Chạm một hình, rồi chạm từ tương ứng</div>';
+    openOv(h);return;
+  }
+  if(q.type==='order'){renderOrder(z,q,h);return;}
+  if(q.type==='type'){renderType(z,q,h);return;}
+  if(q.ctx)h+='<div class="ctx">'+esc(q.ctx)+'</div>';
+  if(q.type==='fill'){h+='<div class="sent jp">'+esc(q.sentence)+'</div><div class="note" style="text-align:center">'+esc(q.vi)+'</div>';}
+  else if(q.bigE){h+='<div class="qbig e">'+q.bigE+'</div>';}
+  else if(q.big){var L=q.big.length;h+='<div class="qbig jp '+(L>12?'l':L>4?'m':'')+'">'+esc(q.big)+'</div>';}
+  if(q.say&&q.type!=='fill'&&(q.type==='listen'||q.auto||q.big))h+='<div style="text-align:center"><button class="sound" data-a="say" data-t="'+esc(q.say)+'">🔊 '+(q.type==='listen'||q.auto?'Nghe':'Nghe lại')+'</button></div>';
+  h+='<div class="opts">';
+  q.opts.forEach(function(l,idx){
+    var cls=qLabelClass(q,l), dis='';
+    if(z.ans!==null){dis=' disabled';if(l===q.ans)cls+=' ok';else if(idx===z.ans)cls+=' no';}
+    h+='<button class="'+cls+'" data-a="qans" data-v="'+idx+'"'+dis+'>'+esc(l)+'</button>';
+  });
+  h+='</div>';
+  if(z.ans!==null){
+    var ok=q.opts[z.ans]===q.ans;
+    h+='<div class="fb"><b class="'+(ok?'g':'r')+'">'+(ok?'Đúng rồi! ✅':'Chưa đúng ❌')+'</b>'+(ok?'':'<div>Đáp án: <b class="jp">'+esc(q.ans)+'</b></div>')+(q.info?'<div class="note" style="margin-top:4px">'+esc(q.info)+'</div>':'')+(q.c?'<div class="note jp" style="margin-top:4px">'+q.c.em+' '+esc(q.c.rd)+(q.c.ro?' ('+esc(q.c.ro)+')':'')+' — '+esc(q.c.vi)+'</div>':'')+'</div><button class="btn full" style="margin-top:12px" data-a="qnext">'+(z.i+1>=z.qs.length?'Xem kết quả':'Câu tiếp')+'</button>';
+  }
+  openOv(h);
+  if((q.type==='listen'||q.auto)&&z.ans===null)setTimeout(function(){if(Q===z)say(q.say);},300);
+}
+function answerQ(idx){
+  var z=Q,q=z.qs[z.i];if(z.ans!==null)return;
+  z.ans=idx;
+  var ok=q.opts[idx]===q.ans;if(ok)z.score++;
+  if(q.c&&q.c.id&&S.cards[q.c.id]&&z.kind==='quick')rate(q.c.id,ok);
+  renderQ();
+  if(q.type==='fill'||q.speakAns)say(q.say);
+}
+function finishQ(){
+  var z=Q,total=z.qs.length,sc=z.score,h;
+  noteDate();
+  if(z.kind==='gh'){setTick(z.cur,'p2');save();openOv(ghResultHTML(z));return;}
+  if(z.kind==='prac'){setTick(z.cur,'p1');save();openOv(pracResultHTML(z));return;}
+  if(z.kind==='quick'){
+    setTick(z.cur,'r2');
+    var good=sc/total>=0.8;
+    h='<div class="ovtop"><button class="x" data-a="closeov">✕</button></div><div class="res"><div class="big">'+(good?'🌟':'💪')+'</div><h2>'+sc+'/'+total+' câu đúng</h2><p>'+(good?'Rất tốt! Chị nhớ bài khá chắc.':'Không sao, thẻ sai sẽ quay lại sớm để ôn thêm.')+'</p><button class="btn full" data-a="closeov">Đóng</button></div>';
+  }else{
+    var w=z.week,pass=sc>=Math.ceil(total*0.8);
+    (S.tests[w]=S.tests[w]||[]).push({date:T(),score:sc,total:total});
+    if(pass){setTick(w*7,'lt');}
+    else{var tt=ticks(w*7);delete tt.lt;recalc(w*7);}
+    h='<div class="ovtop"><button class="x" data-a="closeov">✕</button></div><div class="res"><div class="big">'+(pass?'🎉':'📚')+'</div><h2>'+sc+'/'+total+' · '+(pass?'Đạt':'Chưa đạt')+'</h2><p>'+(pass?'Chị sang tuần '+(w<12?w+1:'mới')+' được rồi.':'Nên ôn lại tuần '+w+' (ngày '+((w-1)*7+1)+'–'+(w*7)+') 2–3 ngày, rồi làm lại bài này.')+'</p>'+(pass?'':'<button class="btn full" style="margin-bottom:10px" data-a="gotoweek" data-v="'+w+'">Xem lộ trình tuần '+w+'</button>')+'<button class="btn full '+(pass?'':'sec')+'" data-a="closeov">Đóng</button></div>';
+    if(pass)confetti();
+  }
+  save();openOv(h);
+}
+
+/* =====================================================================
+   HỘI THOẠI + SHADOWING
+   ===================================================================== */
+var DL=null;
+function dlgById(id){return DIALOGS.filter(function(x){return x.id===id;})[0];}
+function dlgOpenOk(d){return d.day<=firstIncomplete()||!!(S.dlg[d.id]&&S.dlg[d.id].n>0);}
+function vTalk(){
+  var h='<div class="hero"><h1>Hội thoại tình huống</h1><div class="sub">Luyện shadowing: nghe → nhại → đóng vai đồng nghiệp</div></div><div class="pad">';
+  h+='<div class="banner blue"><span class="e">ℹ️</span><div><b>Các câu do Claude soạn</b><span>Nên nhờ đồng nghiệp Nhật hoặc giáo viên đọc lại trước khi dùng thật [cần xác nhận].</span></div></div>';
+  DIALOGS.forEach(function(d){
+    var ok=dlgOpenOk(d),p=S.dlg[d.id]||{};
+    h+='<div class="dcard'+(ok?'':' lock')+'"><div class="e">'+(ok?d.em:'🔒')+'</div><div style="min-width:0"><b>'+esc(d.t)+'</b><small>'+esc(d.intro)+'</small><small>'+d.lines.length+' câu · '+(ok?(p.n?'đã luyện '+p.n+' lần':'chưa luyện'):'mở từ ngày '+d.day)+'</small></div>'+(ok?'<button class="btn sm" data-a="dlgopen" data-v="'+d.id+'">Luyện</button>':'')+'</div>';
+  });
+  return h+'</div>';
+}
+function ckHTML(on){return '<div class="ck" style="'+(on?'background:var(--ok);border-color:var(--ok)':'')+'">'+(on?'✓':'')+'</div>';}
+function ctlHTML(){
+  return rateBarHTML()+
+    '<label class="can" data-a="dlro" style="margin:0">'+ckHTML(!S.hideRo)+'<div class="tx">Hiện romaji</div></label>'+
+    '<label class="can" data-a="dlvi" style="margin:0">'+ckHTML(!DL.hideVi)+'<div class="tx">Hiện nghĩa</div></label>'+
+    '<label class="can" data-a="dlrecopt" style="margin:0">'+ckHTML(DL.rec)+'<div class="tx">Ghi âm khi chị nói</div></label>'+
+    (srSupported()?'<label class="can" data-a="dlpron" style="margin:0">'+ckHTML(!S.pronOff&&!DL.prBlocked)+'<div class="tx">Chấm điểm phát âm</div></label>':'');
+}
+/* ---- chấm điểm phát âm (mức tương đối: chỉ so chữ nhận dạng được với câu đúng) ---- */
+function srSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition);}
+function pronOn(){return srSupported()&&!S.pronOff&&DL&&!DL.prBlocked;}
+function normJa(s){
+  s=String(s||'').normalize('NFKC');
+  s=s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96);});
+  return Array.from(s.replace(/[\s、。，．,.!?！？「」『』（）()・…~〜ー-]/g,function(c){return c==='ー'?c:'';}));
+}
+function lcsMark(a,b){
+  var n=a.length,m=b.length,t=[],i,j;
+  for(i=0;i<=n;i++){t.push(new Array(m+1).fill(0));}
+  for(i=1;i<=n;i++)for(j=1;j<=m;j++)t[i][j]=a[i-1]===b[j-1]?t[i-1][j-1]+1:Math.max(t[i-1][j],t[i][j-1]);
+  var mk=new Array(n).fill(false);i=n;j=m;
+  while(i>0&&j>0){if(a[i-1]===b[j-1]){mk[i-1]=true;i--;j--;}else if(t[i-1][j]>=t[i][j-1])i--;else j--;}
+  return {mk:mk,l:t[n][m]};
+}
+function scoreSpeech(target,cands){
+  var a=normJa(target),best=null;
+  (cands||[]).forEach(function(c){
+    var b=normJa(c);if(!b.length||!a.length)return;
+    var r=lcsMark(a,b),pct=Math.round(100*r.l/Math.max(a.length,b.length));
+    if(!best||pct>best.pct)best={pct:pct,mk:r.mk,a:a,heard:c};
+  });
+  return best;
+}
+function scoreHTML(sc){
+  var h=sc.a.map(function(ch,k){return '<span class="'+(sc.mk[k]?'g':'r')+'">'+esc(ch)+'</span>';}).join('');
+  return h+'<span class="pc">'+sc.pct+'% · app nghe được: '+esc(sc.heard)+(sc.pct>=85?' 👏':' · đỏ = chưa khớp, chị nói lại nhé')+'</span>';
+}
+var sr=null,srR=null;
+function srStart(){
+  try{
+    var C=window.SpeechRecognition||window.webkitSpeechRecognition;
+    sr=new C();sr.lang='ja-JP';sr.interimResults=false;sr.continuous=true;sr.maxAlternatives=5;
+    var R=srR={res:[],err:null,end:false};
+    sr.onresult=function(e){for(var k=e.resultIndex;k<e.results.length;k++){var alts=[];for(var j=0;j<e.results[k].length;j++)alts.push(e.results[k][j].transcript);R.res.push(alts);}};
+    sr.onerror=function(e){R.err=e.error||'error';};
+    sr.onend=function(){R.end=true;};
+    sr.start();return true;
+  }catch(e){sr=null;srR=null;return false;}
+}
+async function srFinish(){
+  var r=srR,s=sr;sr=null;srR=null;
+  if(!r||!s)return null;
+  try{s.stop();}catch(e){}
+  var t0=Date.now();
+  while(!r.end&&Date.now()-t0<2000)await new Promise(function(z){setTimeout(z,60);});
+  var c=[];
+  for(var k=0;k<5;k++){var parts=r.res.map(function(a){return a[k]!==undefined?a[k]:a[0];});if(parts.length)c.push(parts.join(''));}
+  return {cands:c,err:r.err};
+}
+function addScore(sc){var d=T(),p=S.pron[d]||(S.pron[d]={s:0,n:0});p.s+=sc.pct;p.n++;save();}
+function showScore(i,sc){
+  var e=$('#sc'+i);if(!e)return;
+  e.innerHTML=scoreHTML(sc);e.classList.add('show');addScore(sc);
+}
+/* nút "Đọc thử" trên thẻ câu (câu hàng ngày, ghép câu, thẻ câu giao tiếp) */
+function tryOK(){return srSupported();}
+function tryBtn(text){return tryOK()?'<button class="trybtn" data-a="try" data-t="'+esc(text)+'" aria-label="Đọc thử">🎙️ Đọc thử</button>':'';}
+function trySc(){return tryOK()?'<div class="bsc"></div>':'';}
+/* hàng nút trên thẻ câu: loa 3 mức + Đọc thử + khung điểm */
+function cardBtns(text){
+  return '<div class="rb">'+RATES.map(function(r){return '<button class="rbtn'+(S.rate===r?' on':'')+'" data-a="sayr" data-v="'+r+'" data-t="'+esc(text)+'" aria-label="Nghe tốc độ '+r+'">🔊 '+r+'x</button>';}).join('')+tryBtn(text)+'</div>'+trySc();
+}
+var tryEl=null,tryTimer=null;
+function tryReset(){clearTimeout(tryTimer);if(tryEl){tryEl.classList.remove('rec');tryEl.textContent='🎙️ Đọc thử';}tryEl=null;}
+async function tryRead(btn){
+  if(tryEl){var was=(tryEl===btn),cur=tryEl;tryReset();await tryFinish(cur,was);return;}
+  if(!tryOK())return;
+  cancelSpeech();
+  if(!srStart()){toast('Chưa chấm điểm được trên trình duyệt này.');return;}
+  if(!S.pronSeen){S.pronSeen=true;save();toast('Chấm phát âm chỉ là tham khảo: cần mạng, chỉ đo máy nghe ra đúng chữ, không chấm cao độ.');}
+  tryEl=btn;btn.classList.add('rec');btn.textContent='⏹ Đang nghe… bấm để xong';
+  if(sr){var oe=sr.onerror;sr.onerror=function(e){oe&&oe(e);if(tryEl===btn&&(e.error==='not-allowed'||e.error==='service-not-allowed')){tryReset();tryFinish(btn,true);}};}
+  tryTimer=setTimeout(function(){var b=tryEl;if(b){tryReset();tryFinish(b,true);}},9000);
+}
+async function tryFinish(btn,score){
+  var o=await srFinish(),row=btn.closest('.row,.tile'),box=row&&row.querySelector('.bsc');
+  if(!o||!box||!score)return;
+  var sc=o.cands.length?scoreSpeech(fillName(btn.dataset.t),o.cands):null;
+  if(sc){box.innerHTML=scoreHTML(sc);box.classList.add('show');addScore(sc);}
+  else if(o.err==='not-allowed'||o.err==='service-not-allowed'){box.innerHTML='🔒 Trình duyệt đang chặn micro. Chị bấm biểu tượng ổ khoá cạnh địa chỉ web, chọn <b>Micrô</b> rồi <b>Cho phép</b>, sau đó bấm Đọc thử lại. (Nên mở app bằng file Mo-app-hoc-tieng-Nhat.bat để trình duyệt nhớ lựa chọn.)';box.classList.add('show');}
+  else if(o.err==='network')toast('Chấm điểm cần mạng, lần này bỏ qua.');
+  else{box.innerHTML='Chưa nghe thấy giọng chị, thử lại nhé.';box.classList.add('show');}
+}
+function pronNote(){
+  if(S.pronSeen||!srSupported())return '';
+  return '<div class="prnote">ℹ️ <b>Chấm phát âm chỉ là tham khảo.</b> App chỉ đo được máy có nhận ra đúng chữ chị nói hay không. App <b>không</b> chấm được cao độ hay độ tự nhiên. Cần có mạng: giọng chị được gửi tới máy chủ của Google/Microsoft để nhận dạng. App chỉ gửi âm thanh câu tiếng Nhật, không gửi tên hay dữ liệu cá nhân. Không muốn thì bỏ tick "Chấm điểm phát âm".</div>';
+}
+function pronAvgHTML(){
+  var ds=Object.keys(S.pron||{}).sort().reverse().slice(0,7);
+  var h='<div class="card"><b>🎯 Điểm phát âm trung bình</b>';
+  if(!ds.length)return h+'<div class="note" style="margin-top:4px">Chưa có điểm. Vào mục Hội thoại, chọn Shadowing hoặc Đóng vai, nói theo khi app mời.</div><div class="note">Điểm chỉ cho biết máy nghe ra đúng chữ bao nhiêu %, không đo cao độ hay độ tự nhiên.</div></div>';
+  h+='<div style="margin-top:6px">';
+  ds.forEach(function(d){var p=S.pron[d],a=Math.round(p.s/p.n);h+='<div class="tr"><div class="n">'+vnDate(d)+'<small>'+p.n+' câu</small></div><span class="sc '+(a>=70?'ok':'no')+'">'+a+'%</span></div>';});
+  return h+'</div><div class="note">Điểm chỉ cho biết máy nghe ra đúng chữ bao nhiêu %, không đo cao độ hay độ tự nhiên.</div></div>';
+}
+function openDlg(id){
+  var d=dlgById(id);if(!d)return;
+  DL={id:id,run:0,rec:false,recs:{},recIdx:-1,hideVi:false};
+  var h='<div class="ovtop"><button class="x" data-a="closeov">✕</button><div style="font-weight:800;font-size:18px">'+d.em+' '+esc(d.t)+'</div></div>'+
+    '<div class="note">'+esc(d.intro)+' · Chị là <b>R</b>, đồng nghiệp là <b>T</b> (たなかさん).</div>'+
+    '<div class="dctl" id="dctl">'+ctlHTML()+'</div>'+
+    '<div class="dmodes"><button class="btn sm sky" data-a="dlmode" data-v="listen">▶ Nghe cả bài</button><button class="btn sm" data-a="dlmode" data-v="shadow">🗣️ Shadowing</button><button class="btn sm red" data-a="dlmode" data-v="role">🎭 Đóng vai (chị là R)</button><button class="btn sm sec" data-a="dlstop">⏹ Dừng</button></div>'+
+    pronNote()+'<div class="dlst" id="dlst">Chọn một chế độ luyện ở trên. Shadowing: app đọc một câu, chị nói theo ngay.</div><div class="pb"><i id="dlbar"></i></div>'+
+    '<div class="chat'+(S.hideRo?' hidero':'')+'" id="chat">'+d.lines.map(function(L,i){
+      var who=L[0];
+      return '<div class="bub '+who+'" id="b'+i+'"><div class="who">'+(who==='T'?'たなかさん (T)':'Chị (R)')+'</div><div class="bj jp">'+esc(fillName(L[1]))+'</div><div class="br">'+esc(romajiOf(d.id,i))+'</div><div class="bsc" id="sc'+i+'"></div><div class="bv">'+esc(fillName(L[2]))+'</div><div class="bbtn"><button data-a="dlline" data-v="'+i+'">🔊 Nghe</button><button data-a="dlslow" data-v="'+i+'">🐢 Chậm</button><button data-a="dlmic" data-v="'+i+'" id="mic'+i+'">🎙️ Ghi âm</button><button data-a="dlplay" data-v="'+i+'" id="pl'+i+'" style="display:none">▶ Nghe bản ghi</button></div></div>';
+    }).join('')+'</div>';
+  openOv(h,true);
+}
+function setStatus(t,cls){var e=$('#dlst');if(e){e.textContent=t;e.className='dlst'+(cls?' '+cls:'');}}
+function setCur(i){
+  document.querySelectorAll('.bub.cur').forEach(function(b){b.classList.remove('cur');});
+  var b=$('#b'+i);if(b){b.classList.add('cur');try{b.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}}
+}
+function lineText(i){var d=dlgById(DL.id);return fillName(d.lines[i][1]);}
+/* micro */
+var micStream=null,mr=null,mrChunks=[];
+function stopMic(){
+  try{if(mr&&mr.state!=='inactive')mr.stop();}catch(e){}
+  if(micStream){micStream.getTracks().forEach(function(t){t.stop();});micStream=null;}
+  mr=null;
+}
+function recStart(){
+  return new Promise(function(res){
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){toast('Trình duyệt chưa hỗ trợ ghi âm.');return res(false);}
+    (micStream?Promise.resolve(micStream):navigator.mediaDevices.getUserMedia({audio:true})).then(function(s){
+      micStream=s;mrChunks=[];mr=new MediaRecorder(s);
+      mr.ondataavailable=function(e){if(e.data&&e.data.size)mrChunks.push(e.data);};
+      mr.start();res(true);
+    }).catch(function(){toast('Chưa cho phép micro. Chị vẫn luyện nghe và nhại được.');res(false);});
+  });
+}
+function recStop(){
+  return new Promise(function(res){
+    if(!mr||mr.state==='inactive')return res(null);
+    mr.onstop=function(){res(mrChunks.length?URL.createObjectURL(new Blob(mrChunks,{type:mr.mimeType||'audio/webm'})):null);};
+    mr.stop();
+  });
+}
+function refreshRec(i){
+  if(!DL)return;
+  var m=$('#mic'+i),p=$('#pl'+i);
+  if(m){m.className=(DL.recIdx===i)?'rec':'';m.textContent=DL.recIdx===i?'⏹ Dừng ghi':'🎙️ Ghi âm';}
+  if(p)p.style.display=DL.recs[i]?'':'none';
+}
+function toggleMic(i){
+  if(!DL)return;
+  if(DL.recIdx===i){DL.recIdx=-1;recStop().then(function(u){if(u&&DL)DL.recs[i]=u;refreshRec(i);});refreshRec(i);return;}
+  if(DL.recIdx>=0)return;
+  stopSeq(true);
+  recStart().then(function(ok){if(ok&&DL){DL.recIdx=i;refreshRec(i);setStatus('🎙️ Đang ghi âm… bấm "Dừng ghi" khi xong','speak');}});
+}
+/* chạy bài */
+function wait(ms,tok,bar){
+  return new Promise(function(res){
+    var t0=Date.now();
+    (function tick(){
+      if(!DL||DL.run!==tok)return res(false);
+      var el=Date.now()-t0;
+      if(bar){var b=$('#dlbar');if(b)b.style.width=Math.min(100,el/ms*100)+'%';}
+      if(el>=ms)return res(true);
+      setTimeout(tick,80);
+    })();
+  });
+}
+function speakP(text,rate){
+  return new Promise(function(res){
+    var t0=Date.now(),done=false,fb;
+    function fin(){if(done)return;done=true;clearTimeout(fb);res(Date.now()-t0);}
+    fb=setTimeout(fin,text.length*650/rate+3500);
+    speak(text,{rate:rate,onend:fin});
+  });
+}
+async function pauseUser(ms,tok,i){
+  setStatus('🗣️ Đến lượt chị: nói theo!','speak');
+  var rec=false;
+  if(DL&&DL.rec)rec=await recStart();
+  var pr=false;
+  if(pronOn()){pr=srStart();if(pr&&!S.pronSeen){S.pronSeen=true;save();}}
+  await wait(ms,tok,true);
+  if(rec){var u=await recStop();if(u&&DL){DL.recs[i]=u;refreshRec(i);}}
+  if(pr){
+    var o=await srFinish();
+    if(o&&DL&&DL.run===tok){
+      var sc=o.cands.length?scoreSpeech(lineText(i),o.cands):null;
+      if(sc)showScore(i,sc);
+      else if(o.err==='not-allowed'||o.err==='service-not-allowed'){DL.prBlocked=true;$('#dctl').innerHTML=ctlHTML();toast('Chưa cho phép micro để chấm điểm. Chị vẫn luyện bình thường.');}
+      else if(o.err==='network'){toast('Chấm điểm cần mạng, lần này bỏ qua.');}
+      else setStatus('Chưa nghe thấy giọng chị, câu sau chị nói to hơn nhé.','speak');
+    }
+  }
+  var b=$('#dlbar');if(b)b.style.width='0';
+}
+function stopSeq(silent){
+  if(!DL)return;
+  DL.run++;
+  cancelSpeech();
+  var b=$('#dlbar');if(b)b.style.width='0';
+  if(!silent)setStatus('Đã dừng. Chọn chế độ để luyện tiếp.');
+}
+async function runSeq(mode){
+  if(!DL)return;
+  if(DL.recIdx>=0){toast('Đang ghi âm, bấm "Dừng ghi" trước nhé.');return;}
+  var d=dlgById(DL.id),tok=++DL.run,n=d.lines.length;
+  cancelSpeech();
+  for(var i=0;i<n;i++){
+    if(!DL||DL.run!==tok)return;
+    var L=d.lines[i],txt=fillName(L[1]);
+    setCur(i);
+    if(mode==='role'&&L[0]==='R'){
+      await pauseUser(Math.max(2400,txt.length*320/S.rate+1400),tok,i);
+      if(!DL||DL.run!==tok)return;
+      setStatus('🔊 Nghe mẫu để so sánh');
+      await speakP(txt,S.rate);
+      if(!DL||DL.run!==tok)return;
+      await wait(600,tok);
+    }else{
+      setStatus(mode==='role'?'👂 Đồng nghiệp nói…':'🔊 Nghe…');
+      var ms=await speakP(txt,S.rate);
+      if(!DL||DL.run!==tok)return;
+      if(mode==='shadow')await pauseUser(Math.max(1800,ms*1.3+700),tok,i);
+      else await wait(500,tok);
+    }
+  }
+  if(!DL||DL.run!==tok)return;
+  finishSeq(mode);
+}
+function finishSeq(mode){
+  var p=S.dlg[DL.id]||(S.dlg[DL.id]={n:0});
+  p.n=(p.n||0)+1;p.last=T();noteDate();
+  if(mode!=='listen'){
+    var has=blocksOf(S.cur)[2].steps.some(function(s){return s.k==='sd';});
+    if(has)setTick(S.cur,'sd');
+  }
+  save();
+  setStatus('🎉 Xong cả bài! Chị đã luyện '+p.n+' lần. Nghe lại bản ghi âm của mình nhé.');
+  confetti();
+}
+
+/* =====================================================================
+   NHẮC NHỞ, SAO LƯU
+   ===================================================================== */
+var remTimer=null;
+function scheduleRem(){
+  clearTimeout(remTimer);
+  if(!S.rem.on||!('Notification' in window)||Notification.permission!=='granted')return;
+  var p=S.rem.time.split(':'),now=new Date(),t=new Date();
+  t.setHours(+p[0],+p[1],0,0);if(t<=now)t.setDate(t.getDate()+1);
+  remTimer=setTimeout(function(){
+    try{new Notification('Đến giờ học tiếng Nhật 🌸',{body:'Hôm nay cần ôn '+dueIds().length+' thẻ. Học 30 phút thôi nhé!'});}catch(e){}
+    scheduleRem();
+  },t-now);
+}
+function download(name,type,text){
+  var a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:type}));
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(u);a.remove();},500);
+}
+function makeICS(){
+  var p=S.rem.time.split(':'),st=new Date();st.setHours(+p[0],+p[1],0,0);if(st<new Date())st.setDate(st.getDate()+1);
+  var en=new Date(st.getTime()+30*60000);
+  function f(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';}
+  var u=new Date(),stamp=u.getUTCFullYear()+pad(u.getUTCMonth()+1)+pad(u.getUTCDate())+'T'+pad(u.getUTCHours())+pad(u.getUTCMinutes())+'00Z';
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hoc tieng Nhat//VI','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:hoctiengnhat-'+Date.now()+'@local','DTSTAMP:'+stamp,'DTSTART:'+f(st),'DTEND:'+f(en),'RRULE:FREQ=DAILY;COUNT=84','SUMMARY:Học tiếng Nhật 30 phút','DESCRIPTION:Ôn thẻ 5 phút - Học bài mới 15 phút - Nói 10 phút','BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:Đến giờ học tiếng Nhật','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+}
+
+/* =====================================================================
+   SỰ KIỆN
+   ===================================================================== */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-a]');if(!el)return;
+  var a=el.dataset.a,v=el.dataset.v;
+  if(a==='tab'){S.tab=v;save();render();window.scrollTo(0,0);}
+  else if(a==='prev'){S.cur=Math.max(1,S.cur-1);save();render();window.scrollTo(0,0);}
+  else if(a==='next'){S.cur=Math.min(84,S.cur+1);save();render();window.scrollTo(0,0);}
+  else if(a==='goday'){S.cur=+v;S.tab='today';save();render();window.scrollTo(0,0);}
+  else if(a==='step'){if(e.target.closest('.mini'))return;tickStep(S.cur,el.dataset.k);}
+  else if(a==='block'){tickBlock(S.cur,+v);}
+  else if(a==='stepact'){
+    e.stopPropagation();
+    if(v==='review')startReview();else if(v==='quiz')startQuick();else if(v==='test')startTest(Math.ceil(S.cur/7));else if(v==='cards')startNewCards(S.cur);else if(v==='dlg')openDlg(el.dataset.dv);else if(v==='prac')startPractice(S.cur);else if(v==='gh')startGhep(S.cur);
+  }
+  else if(a==='dlgopen'){openDlg(v);}
+  else if(a==='testvoice'){speak('おはようございます。きょうも、がんばりましょう。',{rate:S.rate});}
+  else if(a==='sayr'){e.stopPropagation();S.rate=nearRate(v);save();refreshRateBars();document.querySelectorAll('.rbtn').forEach(function(b){b.classList.toggle('on',parseFloat(b.dataset.v)===S.rate);});speak(el.dataset.t,{rate:S.rate});}
+  else if(a==='rate'){S.rate=nearRate(v);save();refreshRateBars();}
+  else if(a==='dlro'){if(DL){S.hideRo=!S.hideRo;save();$('#chat').classList.toggle('hidero',!!S.hideRo);$('#dctl').innerHTML=ctlHTML();}}
+  else if(a==='dlvi'){if(DL){DL.hideVi=!DL.hideVi;$('#chat').classList.toggle('hidevi',DL.hideVi);$('#dctl').innerHTML=ctlHTML();}}
+  else if(a==='dlrecopt'){if(DL){DL.rec=!DL.rec;$('#dctl').innerHTML=ctlHTML();}}
+  else if(a==='dlpron'){if(DL){S.pronOff=!S.pronOff;DL.prBlocked=false;save();$('#dctl').innerHTML=ctlHTML();}}
+  else if(a==='dlmode'){document.querySelectorAll('.bsc').forEach(function(x){x.classList.remove('show');x.innerHTML='';});runSeq(v);}
+  else if(a==='dlstop'){stopSeq();}
+  else if(a==='dlline'){if(DL){stopSeq(true);setCur(+v);speak(lineText(+v),{rate:S.rate});}}
+  else if(a==='dlslow'){if(DL){stopSeq(true);setCur(+v);speak(lineText(+v),{rate:0.6});}}
+  else if(a==='dlmic'){toggleMic(+v);}
+  else if(a==='dlplay'){if(DL&&DL.recs[+v]){try{new Audio(DL.recs[+v]).play();}catch(x){}}}
+  else if(a==='review'){startReview();}
+  else if(a==='quiz'){startQuick();}
+  else if(a==='test'){startTest(+v);}
+  else if(a==='say'){e.stopPropagation();say(el.dataset.t);}
+  else if(a==='try'){e.stopPropagation();tryRead(el);}
+  else if(a==='week'){S.openWeek=(S.openWeek===+v)?-1:+v;save();render();}
+  else if(a==='can'){var w=el.dataset.w,i=el.dataset.i;S.can[w]=S.can[w]||{};if(S.can[w][i])delete S.can[w][i];else S.can[w][i]=1;save();render();}
+  else if(a==='rev'){S.rev=!S.rev;save();render();}
+  else if(a==='deck'){openDeck(v);}
+  else if(a==='deckdue'){startReview(v);}
+  else if(a==='deckall'){startSession(DECK_CARDS[v].filter(isUnlocked).map(function(c){return c.id;}),DECK_BY[v].name,'');}
+  else if(a==='closeov'){closeOv();}
+  else if(a==='flip'){flipFC();}
+  else if(a==='nextnew'){nextNew();}
+  else if(a==='rateyes'){rateFC(true);}
+  else if(a==='rateno'){rateFC(false);}
+  else if(a==='qans'){answerQ(+v);}
+  else if(a==='qnext'){Q.i++;Q.ans=null;renderQ();}
+  else if(a==='mL'){var q=Q.qs[Q.i];q.m.sel=v;renderQ();}
+  else if(a==='mR'){
+    var q2=Q.qs[Q.i],m=q2.m;
+    if(!m.sel)return;
+    if(m.sel===v){m.done[v]=1;m.sel=null;say(CARDS[v].say);if(Object.keys(m.done).length===4&&!m.errs)Q.score++;}
+    else{m.errs++;m.sel=null;}
+    renderQ();
+  }
+  else if(a==='oAdd'){var oq=Q.qs[Q.i];if(oq.chk===null&&oq.pick.indexOf(+v)<0){oq.pick.push(+v);renderQ();}}
+  else if(a==='oDel'){var oq2=Q.qs[Q.i];if(oq2.chk===null){oq2.pick.splice(+v,1);renderQ();}}
+  else if(a==='oClr'){var oq3=Q.qs[Q.i];if(oq3.chk===null){oq3.pick=[];renderQ();}}
+  else if(a==='oChk'){var oq4=Q.qs[Q.i];if(oq4.chk===null){oq4.chk=oq4.pick.map(function(i){return oq4.tok[i];}).join('/')===oq4.tok.join('/');if(oq4.chk)Q.score++;renderQ();say(oq4.say);}}
+  else if(a==='tChk'){var tq=Q.qs[Q.i];if(tq.chk===null){tq.val=document.getElementById('tin').value;tq.chk=normJp(tq.val)===normJp(tq.ans);if(tq.chk)Q.score++;renderQ();say(tq.say);}}
+  else if(a==='tHint'){var hq=Q.qs[Q.i];hq.val=document.getElementById('tin').value;hq.hint=true;renderQ();}
+  else if(a==='tOrd'){toOrder(Q.qs[Q.i]);renderQ();}
+  else if(a==='gotoweek'){S.openWeek=+v;S.tab='road';save();closeOv();}
+  else if(a==='ics'){S.rem.time=($('#remTime')||{value:S.rem.time}).value||S.rem.time;save();download('nhac-hoc-tieng-nhat.ics','text/calendar;charset=utf-8',makeICS());toast('Đã tạo file lịch. Mở file này trên điện thoại để thêm vào lịch.');}
+  else if(a==='remon'){
+    S.rem.time=($('#remTime')||{value:S.rem.time}).value||S.rem.time;
+    if(S.rem.on){S.rem.on=false;save();scheduleRem();render();return;}
+    if(!('Notification' in window)){toast('Trình duyệt này không hỗ trợ thông báo. Dùng lịch .ics nhé.');return;}
+    Notification.requestPermission().then(function(p){if(p==='granted'){S.rem.on=true;save();scheduleRem();toast('Đã bật nhắc lúc '+S.rem.time+' (khi app còn mở).');}else toast('Chị chưa cho phép thông báo.');render();});
+  }
+  else if(a==='export'){download('hoc-tieng-nhat-sao-luu-'+T()+'.json','application/json',JSON.stringify(S,null,1));toast('Đã tải file sao lưu.');}
+  else if(a==='import'){
+    var inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
+    inp.onchange=function(){
+      var f=inp.files[0];if(!f)return;var r=new FileReader();
+      r.onload=function(){
+        try{
+          var o=JSON.parse(r.result);
+          if(!o||o.v!==1||typeof o.cards!=='object'||typeof o.t!=='object')throw 0;
+          if(!confirm('Khôi phục sẽ ghi đè tiến độ hiện tại. Tiếp tục?'))return;
+          S=Object.assign(defState(),o);save();render();toast('Đã khôi phục tiến độ.');
+        }catch(x){toast('File sao lưu không đúng, chưa khôi phục.');}
+      };
+      r.readAsText(f);
+    };
+    inp.click();
+  }
+  else if(a==='reset'){
+    if(confirm('Xoá toàn bộ tiến độ và học lại từ ngày 1? Không hoàn lại được. Nên bấm Sao lưu trước.')){S=defState();save();render();toast('Đã xoá tiến độ.');}
+  }
+});
+document.addEventListener('change',function(e){
+  var id=e.target&&e.target.id;
+  if(id==='remTime'){S.rem.time=e.target.value||S.rem.time;save();scheduleRem();}
+  else if(id==='voiceSel'){S.voice=e.target.value;save();pickVoice();speak('おはようございます。',{rate:S.rate});}
+  else if(id==='nameI'){S.name=e.target.value.trim()||'ロージー';save();}
+});
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='gainR'){var g=parseFloat(e.target.value);setGain(g);var gv=$('#gainV');if(gv)gv.textContent=g+'x';save();}
+  else if(e.target&&e.target.id==='rateR'){S.rate=parseFloat(e.target.value);var v=$('#rateV');if(v)v.textContent=S.rate+'x';save();}
+});
+
+render();
+scheduleRem();
+</script>
+</body>
+</html>
