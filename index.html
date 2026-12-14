@@ -1098,7 +1098,10 @@ function playClip(text,o,fail){
       var src=ac.createBufferSource();src.buffer=buf;
       src.playbackRate.value=k;src.connect(gainN);
       src.onended=function(){if(clipSrc===src)clipSrc=null;fin();};clipEnd=fin;clipSrc=src;
-      src.start(0);
+      /* chờ loa/trình duyệt "thức" xong rồi mới phát, và lùi 0.2 giây để đầu câu không bị cắt */
+      function go(){if(tok!==clipTok)return;try{src.start(ac.currentTime+0.2);}catch(e){fail();}}
+      if(ac.state==='running')go();
+      else{var rp;try{rp=ac.resume();}catch(e){}if(rp&&rp.then)rp.then(go,go);else setTimeout(go,150);}
     }).catch(function(){if(tok===clipTok)fail();});
   }
   /* tốc độ khác 0.9x: dùng thẻ audio để GIỮ NGUYÊN cao độ giọng (preservesPitch); lỗi thì quay về cách cũ */
